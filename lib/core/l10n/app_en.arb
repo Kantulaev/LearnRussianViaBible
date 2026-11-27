@@ -1,0 +1,242 @@
+{
+  "@@locale": "en",
+  "appTitle": "LearnRussianViaBible",
+  "tabLearn": "Learn",
+  "tabReader": "Reader",
+  "tabProfile": "Profile",
+  "tabSettings": "Settings",
+  "levelLabel": "Level {level}",
+  "@levelLabel": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "xpLabel": "{xp} XP",
+  "@xpLabel": {
+    "placeholders": {
+      "xp": {
+        "type": "int"
+      }
+    }
+  },
+  "streakDays": "{count}d",
+  "@streakDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "dailyGoalProgress": "Daily {current}/{goal} XP",
+  "@dailyGoalProgress": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "goal": {
+        "type": "int"
+      }
+    }
+  },
+  "learningPairBadge": "{bridge} -> {target}",
+  "@learningPairBadge": {
+    "placeholders": {
+      "bridge": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "unitTitleFormat": "Unit {number}: {title}",
+  "@unitTitleFormat": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "startLesson": "Start",
+  "practiceAgain": "Practice",
+  "lockedLesson": "Complete previous lesson to unlock",
+  "legendaryLesson": "Legendary",
+  "continueButton": "Continue",
+  "checkButton": "Check",
+  "skipButton": "Skip",
+  "gotItButton": "Got it",
+  "tryAgainButton": "Try again",
+  "listenNormal": "Normal 1.0x",
+  "listenSlow": "Slow 0.65x",
+  "transliterationToggle": "Translit",
+  "stressMarksToggle": "Stress",
+  "hintToggle": "Hint",
+  "exerciseDiscoveryTitle": "Discover the Verse",
+  "exerciseDiscoveryHint": "Tap any highlighted word to hear pronunciation and see its meaning.",
+  "exerciseWordBankTitle": "Build the Translation",
+  "exerciseClozeTitle": "Fill in the Missing Word",
+  "exerciseMatchTitle": "Tap Matching Pairs",
+  "exerciseListenTitle": "Listen and Build",
+  "exerciseListenSelectTitle": "What did you hear?",
+  "feedbackCorrectTitle": "Well done!",
+  "feedbackIncorrectTitle": "Not quite",
+  "feedbackCorrectAnswerLabel": "Correct answer:",
+  "mistakeReviewBanner": "Reviewing Mistake Bank",
+  "outOfHeartsTitle": "Out of Hearts",
+  "outOfHeartsBody": "Practice your saved mistakes to restore hearts or wait for automatic regeneration.",
+  "practiceMistakesButton": "Practice Mistakes",
+  "lessonCompleteTitle": "Lesson Complete!",
+  "lessonCompleteSubtitle": "You grew in Scripture and language mastery.",
+  "earnedXpLabel": "XP Earned",
+  "accuracyLabel": "Accuracy",
+  "streakUpdatedLabel": "Streak",
+  "levelUpBadge": "Level Up! Level {level}",
+  "@levelUpBadge": {
+    "placeholders": {
+      "level": {
+        "type": "int"
+      }
+    }
+  },
+  "readerTitle": "Parallel Reader",
+  "selectBook": "Book",
+  "selectChapter": "Chapter",
+  "chapterNumber": "Chapter {number}",
+  "@chapterNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "playLessonFromChapter": "Play Lesson from This Chapter",
+  "sideBySideMode": "Side by Side",
+  "stackedMode": "Stacked",
+  "offlineBadge": "Offline",
+  "cachedBadge": "Cached",
+  "streamedBadge": "Streamed",
+  "starterSeedBadge": "Starter Seed",
+  "loadingChapter": "Streaming parallel chapter...",
+  "retryButton": "Retry",
+  "offlineLoadError": "Could not load chapter. Check connection or download an offline translation in Settings.",
+  "profileTitle": "Your Journey",
+  "totalXpLabel": "Total XP",
+  "currentStreakLabel": "Current Streak",
+  "longestStreakLabel": "Longest Streak",
+  "versesPracticedLabel": "Verses Practiced",
+  "weeklyActivityTitle": "7-Day XP Activity",
+  "achievementsTitle": "Achievements",
+  "mistakeBankTitle": "Mistake Bank",
+  "mistakeBankCount": "{count, plural, =0{No saved mistakes! You're sharp.} =1{1 verse ready to review} other{{count} verses ready to review}}",
+  "@mistakeBankCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "reviewMistakesButton": "Review Mistakes (+1 Heart)",
+  "settingsTitle": "Settings & Translations",
+  "appearanceSection": "Appearance & Language",
+  "themeModeLabel": "Theme",
+  "themeSystem": "System",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "uiLanguageLabel": "App Interface Language",
+  "studyPrefsSection": "Study & Audio",
+  "defaultTranslitLabel": "Show Transliteration by Default",
+  "defaultStressLabel": "Show Stress Marks (Starter Words)",
+  "ttsSpeedLabel": "Default Speech Speed",
+  "dailyGoalLabel": "Daily XP Goal",
+  "translationsSection": "Bible Translations (HelloAO)",
+  "bridgeTranslationLabel": "Bridge Language (You Know)",
+  "targetTranslationLabel": "Target Language (You Learn)",
+  "searchTranslationsHint": "Search 1,500+ translations or languages...",
+  "filterAll": "All",
+  "filterDownloaded": "Offline",
+  "onlineStreamingMode": "Online Streaming (0 MB)",
+  "downloadedOfflineMode": "Downloaded Offline",
+  "downloadOffline": "Download Offline",
+  "cancelDownload": "Cancel",
+  "deleteOffline": "Delete Offline Copy",
+  "setAsBridge": "Set Bridge",
+  "setAsTarget": "Set Target",
+  "activeBridgeTag": "Bridge",
+  "activeTargetTag": "Target",
+  "streamCacheTitle": "Streamed Chapter Cache",
+  "clearCacheButton": "Clear Cache",
+  "cacheClearedMessage": "Streamed chapter cache cleared.",
+  "refreshCatalog": "Refresh Catalog",
+  "booksAndVersesCount": "{books} books · {verses} verses",
+  "@booksAndVersesCount": {
+    "placeholders": {
+      "books": {
+        "type": "int"
+      },
+      "verses": {
+        "type": "int"
+      }
+    }
+  },
+  "wordBreakdownTitle": "Word Breakdown",
+  "transliterationLabel": "Transliteration",
+  "closeButton": "Close",
+  "unitCreation": "Creation",
+  "unitTheWord": "In the Beginning Was the Word",
+  "unitBeatitudes": "The Beatitudes",
+  "unitGoodShepherd": "The Good Shepherd",
+  "lessonNum": "Lesson {num}",
+  "@lessonNum": {
+    "placeholders": {
+      "num": {
+        "type": "int"
+      }
+    }
+  },
+  "versesRange": "Verses {start}–{end}",
+  "@versesRange": {
+    "placeholders": {
+      "start": {
+        "type": "int"
+      },
+      "end": {
+        "type": "int"
+      }
+    }
+  },
+  "tabFriends": "Friends",
+  "signInTitle": "Welcome to LearnRussianViaBible",
+  "signInSubtitle": "Learn languages through parallel Bible texts. Sign in with Google to save your progress and study with friends.",
+  "signInWithGoogle": "Continue with Google",
+  "signOutButton": "Sign Out",
+  "signedInAsLabel": "Google Account",
+  "googleOnlyNotice": "Protected by Google Sign-In · Cloud synced on Firebase Spark Free Tier",
+  "authErrorGeneric": "Could not sign in with Google. Please try again.",
+  "authErrorDesktopUnsupported": "Interactive Google Sign-In popup is unavailable on this desktop build. Run on Web, Android, iOS, or macOS.",
+  "friendsTitle": "Friends & Leaderboard",
+  "myFriendCodeLabel": "Your Friend Code",
+  "copyCodeButton": "Copy Code",
+  "codeCopiedMessage": "Friend code copied!",
+  "addFriendLabel": "Add Friend by Code",
+  "friendCodeHint": "Enter code (e.g. SL7K4M9Q)",
+  "findFriendButton": "Find",
+  "sendRequestButton": "Send Request",
+  "requestSentMessage": "Friend request sent!",
+  "friendNotFoundMessage": "No user found with this friend code.",
+  "cannotAddSelfMessage": "That is your own friend code.",
+  "alreadyFriendsMessage": "Already in your friends list.",
+  "pendingRequestsTitle": "Friend Requests",
+  "acceptButton": "Accept",
+  "declineButton": "Decline",
+  "leaderboardTitle": "Friends Progress",
+  "noFriendsYet": "Share your friend code or enter a friend's code above to compare streaks and XP!",
+  "youLabel": "You",
+  "cloudSyncBadge": "Synced",
+  "cloudSyncNowButton": "Sync Now",
+  "syncCompleteMessage": "Progress synced with Google account."
+}

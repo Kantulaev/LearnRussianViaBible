@@ -1,0 +1,478 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../../core/audio/audio_providers.dart';
+import '../../../core/l10n/generated/app_localizations.dart';
+import '../../../core/theme/liquid_glass.dart';
+import '../../learning_path/providers/progression_provider.dart';
+import '../data/lesson_models.dart';
+import '../providers/lesson_controller.dart';
+import 'widgets/cloze_exercise_widget.dart';
+import 'widgets/lesson_feedback_sheet.dart';
+import 'widgets/lesson_reward_screen.dart';
+import 'widgets/listening_exercise_widget.dart';
+import 'widgets/matching_pairs_exercise_widget.dart';
+import 'widgets/verse_intro_card.dart';
+import 'widgets/word_bank_exercise_widget.dart';
+
+/// Full-screen interactive Duolingo-style Lesson runner supporting all 5
+/// dynamically generated parallel-verse exercises, TTS, Mistake Bank retries,
+/// and reward celebration.
+class LessonScreen extends ConsumerStatefulWidget {
+  const LessonScreen({
+    super.key,
+    required this.args,
+  });
+
+  final LessonLaunchArgs args;
+
+  @override
+  ConsumerState<LessonScreen> createState() => _LessonScreenState();
+}
+
+class _LessonScreenState extends ConsumerState<LessonScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      ref.read(lessonSessionProvider.notifier).start(widget.args);
+    });
+  }
+
+  void _handleGradedSubmit({
+    required bool isCorrect,
+    required String correctAnswer,
+  }) {
+    if (!kIsWeb &&
+        (defaultTargetPlatform == TargetPlatform.iOS ||
+            defaultTargetPlatform == TargetPlatform.android)) {
+      if (isCorrect) {
+        HapticFeedback.mediumImpact();
+      } else {
+        HapticFeedback.heavyImpact();
+      }
+    }
+    ref.read(lessonSessionProvider.notifier).submitResult(
+          isCorrect: isCorrect,
+          correctAnswerText: correctAnswer,
+        );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final glass = context.glass;
+    final session = ref.watch(lessonSessionProvider);
+    final notifier = ref.read(lessonSessionProvider.notifier);
+    final progression = ref.watch(progressionProvider);
+    final audio = ref.watch(audioServiceProvider);
+
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: AmbientBackground(
+        child: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints:
+                  const BoxConstraints(maxWidth: GlassTokens.maxContentWidth),
+              child: session.isCompleted
+                  ? LessonRewardScreen(
+                      xpEarned: session.xpEarned,
+                      accuracy: session.accuracy,
+                      streakDays: progression.currentStreak,
+                      previousLevel: session.previousLevel,
+                      newLevel: session.newLevel,
+                      onDone: () {
+                        audio.stop();
+                        context.pop();
+                      },
+                    )
+                  : Column(
+                      children: [
+                        // Top bar with Close, Glass progress bar, Hearts
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 12, 16, 8),
+                          child: Row(
+                            children: [
+                              GlassIconButton(
+                                icon: LucideIcons.x,
+                                size: 40,
+                                iconSize: 18,
+                                onPressed: () {
+                                  audio.stop();
+                                  context.pop();
+                                },
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: GlassContainer(
+                                  height: 14,
+                                  padding: const EdgeInsets.all(2),
+                                  borderRadius: const BorderRadius.all(
+                                    Radius.circular(GlassTokens.radiusPill),
+                                  ),
+                                  showShadow: false,
+                                  child: FractionallySizedBox(
+                                    alignment: Alignment.centerLeft,
+                                    widthFactor: session.progress,
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(
+                                          GlassTokens.radiusPill,
+                                        ),
+                                        gradient: LinearGradient(
+                                          colors: [
+                                            glass.accentSapphire,
+                                            glass.accentEmerald,
+                                          ],
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 12),
+                              GlassContainer(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 10,
+                                  vertical: 6,
+                                ),
+                                borderRadius: const BorderRadius.all(
+                                  Radius.circular(GlassTokens.radiusPill),
+                                ),
+                                tintColor: glass.accentCoral,
+                                tintOpacity: 0.16,
+                                showShadow: false,
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(
+                                      LucideIcons.heart,
+                                      size: 16,
+                                      color: glass.accentCoral,
+                                    ),
+                                    const SizedBox(width: 5),
+                                    Text(
+                                      '${progression.hearts}',
+                                      style: Theme.of(context)
+                                          .textTheme
+                                          .labelMedium
+                                          ?.copyWith(
+                                            fontWeight: FontWeight.w800,
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+
+                        // Inline learner toggles: Translit, Stress, Hint
+                        Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 4,
+                          ),
+                          child: SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              children: [
+                                if (widget.args.isMistakeReview)
+                                  Padding(
+                                    padding: const EdgeInsets.only(right: 8),
+                                    child: GlassContainer(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                        vertical: 6,
+                                      ),
+                                      borderRadius: const BorderRadius.all(
+                                        Radius.circular(GlassTokens.radiusPill),
+                                      ),
+                                      tintColor: glass.accentCoral,
+                                      tintOpacity: 0.2,
+                                      showShadow: false,
+                                      child: Text(
+                                        l10n.mistakeReviewBanner,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .labelSmall
+                                            ?.copyWith(
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                      ),
+                                    ),
+                                  ),
+                                _ToggleChip(
+                                  icon: LucideIcons.type,
+                                  label: l10n.transliterationToggle,
+                                  active: session.showTransliteration,
+                                  activeColor: glass.accentSapphire,
+                                  onTap: notifier.toggleTransliteration,
+                                ),
+                                const SizedBox(width: 8),
+                                _ToggleChip(
+                                  icon: LucideIcons.sparkles,
+                                  label: l10n.stressMarksToggle,
+                                  active: session.showStressMarks,
+                                  activeColor: glass.accentViolet,
+                                  onTap: notifier.toggleStressMarks,
+                                ),
+                                const SizedBox(width: 8),
+                                _ToggleChip(
+                                  icon: LucideIcons.lightbulb,
+                                  label: l10n.hintToggle,
+                                  active: session.showHint,
+                                  activeColor: glass.accentAmber,
+                                  onTap: notifier.toggleHint,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+
+                        // Main body
+                        Expanded(
+                          child: Stack(
+                            children: [
+                              _buildBody(
+                                context,
+                                session: session,
+                                notifier: notifier,
+                                audio: audio,
+                              ),
+                              if (session.isFeedbackVisible)
+                                Positioned(
+                                  left: 0,
+                                  right: 0,
+                                  bottom: 0,
+                                  child: LessonFeedbackSheet(
+                                    isCorrect: session.isLastAnswerCorrect,
+                                    correctAnswer: session.lastCorrectAnswer,
+                                    onContinue: notifier.continueAfterFeedback,
+                                  ),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBody(
+    BuildContext context, {
+    required LessonSessionState session,
+    required LessonSessionNotifier notifier,
+    required dynamic audio,
+  }) {
+    final l10n = AppLocalizations.of(context);
+    final glass = context.glass;
+
+    if (session.isLoading) {
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CircularProgressIndicator(color: glass.accentSapphire),
+            const SizedBox(height: 14),
+            Text(
+              l10n.loadingChapter,
+              style: Theme.of(context)
+                  .textTheme
+                  .bodyMedium
+                  ?.copyWith(color: glass.textSecondary),
+            ),
+          ],
+        ),
+      );
+    }
+
+    if (session.errorMessage != null || session.exercises.isEmpty) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: GlassCard(
+            tintColor: glass.accentCoral,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(LucideIcons.wifiOff, color: glass.accentCoral, size: 32),
+                const SizedBox(height: 12),
+                Text(
+                  l10n.offlineLoadError,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+                const SizedBox(height: 16),
+                GlassButton(
+                  tintColor: glass.accentSapphire,
+                  onPressed: () => notifier.start(widget.args),
+                  child: Text(l10n.retryButton),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+    }
+
+    final exercise = session.currentExercise!;
+    return SingleChildScrollView(
+      padding: EdgeInsets.fromLTRB(
+        16,
+        12,
+        16,
+        session.isFeedbackVisible ? 190 : 32,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (session.showHint && exercise.hintText != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 12),
+              child: GlassContainer(
+                tintColor: glass.accentAmber,
+                tintOpacity: 0.16,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                borderRadius: const BorderRadius.all(
+                  Radius.circular(GlassTokens.radiusMd),
+                ),
+                showShadow: false,
+                child: Row(
+                  children: [
+                    Icon(
+                      LucideIcons.lightbulb,
+                      size: 16,
+                      color: glass.accentAmber,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        exercise.hintText!,
+                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                              color: glass.textPrimary,
+                              fontWeight: FontWeight.w600,
+                            ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          AnimatedSwitcher(
+            duration: const Duration(milliseconds: 260),
+            switchInCurve: Curves.easeOutCubic,
+            switchOutCurve: Curves.easeInCubic,
+            child: KeyedSubtree(
+              key: ValueKey('${exercise.id}_${session.currentIndex}'),
+              child: switch (exercise) {
+                VerseDiscoveryExercise() => VerseIntroCard(
+                    exercise: exercise,
+                    targetLanguageCode: session.targetLanguageCode,
+                    audioService: audio,
+                    showTransliteration: session.showTransliteration,
+                    showStressMarks: session.showStressMarks,
+                    onContinue: notifier.completeDiscovery,
+                  ),
+                WordBankExercise() => WordBankExerciseWidget(
+                    exercise: exercise,
+                    targetLanguageCode: session.targetLanguageCode,
+                    audioService: audio,
+                    showTransliteration: session.showTransliteration,
+                    showStressMarks: session.showStressMarks,
+                    isLocked: session.isFeedbackVisible,
+                    onCheck: _handleGradedSubmit,
+                  ),
+                ClozeExercise() => ClozeExerciseWidget(
+                    exercise: exercise,
+                    targetLanguageCode: session.targetLanguageCode,
+                    audioService: audio,
+                    showTransliteration: session.showTransliteration,
+                    showStressMarks: session.showStressMarks,
+                    isLocked: session.isFeedbackVisible,
+                    onCheck: _handleGradedSubmit,
+                  ),
+                MatchingPairsExercise() => MatchingPairsExerciseWidget(
+                    exercise: exercise,
+                    targetLanguageCode: session.targetLanguageCode,
+                    audioService: audio,
+                    showTransliteration: session.showTransliteration,
+                    showStressMarks: session.showStressMarks,
+                    isLocked: session.isFeedbackVisible,
+                    onComplete: _handleGradedSubmit,
+                  ),
+                ListeningExercise() => ListeningExerciseWidget(
+                    exercise: exercise,
+                    targetLanguageCode: session.targetLanguageCode,
+                    audioService: audio,
+                    showTransliteration: session.showTransliteration,
+                    showStressMarks: session.showStressMarks,
+                    isLocked: session.isFeedbackVisible,
+                    onCheck: _handleGradedSubmit,
+                  ),
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ToggleChip extends StatelessWidget {
+  const _ToggleChip({
+    required this.icon,
+    required this.label,
+    required this.active,
+    required this.activeColor,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String label;
+  final bool active;
+  final Color activeColor;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final glass = context.glass;
+    return GlassButton(
+      tintColor: active ? activeColor : null,
+      tintOpacity: active ? 0.24 : 0.0,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+      borderRadius: const BorderRadius.all(
+        Radius.circular(GlassTokens.radiusPill),
+      ),
+      onPressed: onTap,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(
+            icon,
+            size: 14,
+            color: active ? activeColor : glass.textSecondary,
+          ),
+          const SizedBox(width: 5),
+          Text(
+            label,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: active ? glass.textPrimary : glass.textSecondary,
+                  fontWeight: FontWeight.w700,
+                ),
+          ),
+        ],
+      ),
+    );
+  }
+}

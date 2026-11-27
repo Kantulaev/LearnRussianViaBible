@@ -1,0 +1,42 @@
+{
+  "firestore": {
+    "rules": "firestore.rules"
+  },
+  "hosting": {
+    "site": "learnrussianviabible",
+    "public": "build/web",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "biblegame-98364",
+          "appId": "1:732064209835:android:a25cdaae7fadf91a6c90ee",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "biblegame-98364",
+          "configurations": {
+            "android": "1:732064209835:android:a25cdaae7fadf91a6c90ee",
+            "ios": "1:732064209835:ios:7c3a52c2755de0466c90ee",
+            "macos": "1:732064209835:ios:7c3a52c2755de0466c90ee",
+            "web": "1:732064209835:web:6c3408ea7a57184e6c90ee"
+          }
+        }
+      }
+    }
+  }
+}

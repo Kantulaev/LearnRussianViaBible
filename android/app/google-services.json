@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "732064209835",
+    "project_id": "biblegame-98364",
+    "storage_bucket": "biblegame-98364.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:732064209835:android:a25cdaae7fadf91a6c90ee",
+        "android_client_info": {
+          "package_name": "com.biblegame.bible_game"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCV6PwMcdXe7bZ0vulDmz5nBEbUOPjKSRA"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
