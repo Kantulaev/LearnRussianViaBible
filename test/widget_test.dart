@@ -103,6 +103,7 @@ void main() {
 
     expect(find.byType(GlassBottomNavBar), findsOneWidget);
     expect(tester.takeException(), isNull);
+    await tester.pump(const Duration(seconds: 1));
 
     auth.dispose();
     await db.close();
@@ -218,10 +219,11 @@ void main() {
     await tester.pump();
     await tester.dragFrom(const Offset(760, 500), const Offset(0, -600));
     await tester.pump();
-    expect(find.text('Berean Standard Bible'), findsOneWidget);
-    expect(find.text('Синодальный перевод'), findsOneWidget);
+    expect(find.text('Новый перевод (BTI)'), findsOneWidget);
+    expect(find.text('BSB · Berean Standard Bible'), findsOneWidget);
 
     expect(tester.takeException(), isNull);
+    await tester.pump(const Duration(milliseconds: 300));
     auth.dispose();
     await db.close();
   });

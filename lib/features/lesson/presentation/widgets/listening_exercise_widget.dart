@@ -6,6 +6,7 @@ import '../../../../core/language/script_helper.dart';
 import '../../../../core/l10n/generated/app_localizations.dart';
 import '../../../../core/theme/liquid_glass.dart';
 import '../../data/lesson_models.dart';
+import '../../domain/flexible_answer_validator.dart';
 
 /// 5. Listening Practice: plays target-language verse/clause via TTS at normal
 /// (`1.0x`) and slow ("turtle", `0.65x`) speeds, then lets user assemble chips or
@@ -68,16 +69,17 @@ class _ListeningExerciseWidgetState extends State<ListeningExerciseWidget> {
     if (widget.isLocked) return;
     if (widget.exercise.useChipAssembly) {
       if (_selectedChipIndices.isEmpty) return;
-      final built = _selectedChipIndices
+      final builtWords = _selectedChipIndices
           .map((i) => widget.exercise.wordBankChips[i])
-          .map((w) => w.replaceAll('\u0301', '').toLowerCase())
-          .join(' ');
-      final expected = widget.exercise.expectedTargetWords
-          .map((w) => w.replaceAll('\u0301', '').toLowerCase())
-          .join(' ');
+          .toList();
+      final res = FlexibleAnswerValidator.validateWordBank(
+        userWords: builtWords,
+        expectedWords: widget.exercise.expectedTargetWords,
+        canonicalAnswer: widget.exercise.audioText,
+      );
       widget.onCheck(
-        isCorrect: built == expected,
-        correctAnswer: widget.exercise.audioText,
+        isCorrect: res.isCorrect,
+        correctAnswer: res.feedbackNote ?? res.canonicalAnswer,
       );
     } else {
       if (_selectedBridgeOption == null) return;

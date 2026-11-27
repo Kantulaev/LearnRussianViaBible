@@ -1,21 +1,21 @@
 import 'package:dio/dio.dart';
 
 import '../../../core/storage/app_database.dart';
-import 'hello_ao_api_client.dart';
+import 'bolls_api_client.dart';
 import 'models/bible_models.dart';
 import 'starter_seed.dart';
 
-/// Repository coordinating offline full-Bible DB, streamed chapter cache,
-/// live HelloAO API streaming, and minimal starter seed fallback.
+/// Repository coordinating offline full-Bible DB (single-file Bolls ZIP/JSON),
+/// streamed chapter cache, and minimal Genesis 1:1–5 starter seed fallback.
 class BibleRepository {
   BibleRepository({
-    required HelloAoBibleApiClient apiClient,
+    required BollsApiClient apiClient,
     required AppDatabase database,
   }) : this._internal(apiClient, database);
 
   BibleRepository._internal(this._apiClient, this._db);
 
-  final HelloAoBibleApiClient _apiClient;
+  final BollsApiClient _apiClient;
   final AppDatabase _db;
 
   static const Duration _catalogTtl = Duration(days: 7);
@@ -35,7 +35,7 @@ class BibleRepository {
     }
 
     try {
-      final fetched = await _apiClient.fetchAvailableTranslations(
+      final fetched = await _apiClient.fetchBestTranslationsPerLanguage(
         cancelToken: cancelToken,
       );
       if (fetched.isNotEmpty) {
@@ -58,37 +58,16 @@ class BibleRepository {
     bool forceRefresh = false,
     CancelToken? cancelToken,
   }) async {
-    if (!forceRefresh) {
-      final cached = await _db.getBooks(translationId);
-      if (cached != null && cached.isNotEmpty) {
-        return cached;
-      }
+    final cached = await _db.getBooks(translationId);
+    if (cached != null && cached.isNotEmpty) {
+      return cached;
     }
-
-    try {
-      final books = await _apiClient.fetchBooks(
-        translationId,
-        cancelToken: cancelToken,
-      );
-      if (books.isNotEmpty) {
-        await _db.saveBooks(translationId, books);
-        return books;
-      }
-    } catch (_) {
-      final cached = await _db.getBooks(translationId);
-      if (cached != null && cached.isNotEmpty) {
-        return cached;
-      }
-    }
-
     return StarterSeed.defaultBooksFor(translationId);
   }
 
-  /// Resolves a chapter using:
-  /// 1. Full offline translation store
-  /// 2. Streamed chapter local cache
-  /// 3. Live HelloAO API (and caches locally)
-  /// 4. Minimal Genesis 1:1–5 offline starter seed on first launch without network
+  /// Resolves a chapter strictly from local JSON storage (no per-chapter API calls):
+  /// 1. Full offline translation store (downloaded ZIP -> JSON in Settings)
+  /// 2. Minimal Genesis 1:1–5 starter seed fallback so first launch works immediately
   Future<BibleChapter> getChapter({
     required String translationId,
     required String bookId,
@@ -98,6 +77,7 @@ class BibleRepository {
   }) async {
     final normalizedBook = bookId.toUpperCase();
 
+    // 1. Downloaded offline JSON translation.
     final offline = await _db.getOfflineChapter(
       translationId,
       normalizedBook,
@@ -105,32 +85,15 @@ class BibleRepository {
     );
     if (offline != null) return offline;
 
-    final cached = await _db.getStreamedChapter(
-      translationId,
-      normalizedBook,
-      chapterNumber,
-    );
-    if (cached != null) return cached;
-
-    try {
-      final fetched = await _apiClient.fetchChapter(
-        translationId: translationId,
-        bookId: normalizedBook,
-        chapterNumber: chapterNumber,
-        fallbackBookName: fallbackBookName,
-        cancelToken: cancelToken,
-      );
-      if (fetched.verses.isNotEmpty) {
-        await _db.saveStreamedChapter(fetched);
-      }
-      return fetched;
-    } catch (error) {
-      if (normalizedBook == 'GEN' && chapterNumber == 1) {
-        final seed = StarterSeed.getGenesisStarterChapter(translationId);
-        if (seed != null) return seed;
-      }
-      rethrow;
+    // 2. Minimal starter seed fallback for Genesis 1:1-5.
+    if (normalizedBook == 'GEN' && chapterNumber == 1) {
+      final seed = StarterSeed.getGenesisStarterChapter(translationId);
+      if (seed != null) return seed;
     }
+
+    throw BibleApiException(
+      'Translation $translationId is not downloaded yet. Please download it in Settings.',
+    );
   }
 
   /// Fetches bridge and target chapters concurrently and aligns every verse
@@ -199,9 +162,8 @@ class BibleRepository {
     void Function(double progress, int receivedBytes, int totalBytes)? onProgress,
     CancelToken? cancelToken,
   }) async {
-    final bundle = await _apiClient.downloadCompleteTranslation(
+    final bundle = await _apiClient.downloadTranslationBundle(
       translationId: translation.id,
-      apiLink: translation.simpleCompleteTranslationApiLink,
       cancelToken: cancelToken,
       onReceiveProgress: (received, total) {
         if (onProgress == null) return;

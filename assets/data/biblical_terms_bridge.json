@@ -1,0 +1,1428 @@
+{
+  "version": "1.0.0",
+  "bridgeLanguage": "en",
+  "targetLanguage": "ru",
+  "entryCount": 110,
+  "entries": [
+    {
+      "id": "jesus",
+      "category": "person",
+      "russianLemma": "Иисус",
+      "russianStressed": "Иису́с",
+      "russianStems": [
+        "иисус"
+      ],
+      "englishEquivalent": "Jesus",
+      "transliteration": "Iisús",
+      "shortNote": "Borrowed directly from Greek 'Iēsous' (preserving double 'и'), so it starts with an 'ee' sound instead of English 'J'."
+    },
+    {
+      "id": "christ",
+      "category": "concept",
+      "russianLemma": "Христос",
+      "russianStressed": "Христо́с",
+      "russianStems": [
+        "христ"
+      ],
+      "englishEquivalent": "Christ",
+      "transliteration": "Khristós",
+      "shortNote": "Keeps the Greek nominative ending '-os' in the base form, but drops '-os' in all oblique cases: Христа́, Христу́, Христо́м."
+    },
+    {
+      "id": "john",
+      "category": "person",
+      "russianLemma": "Иоанн",
+      "russianStressed": "Иоа́нн",
+      "russianStems": [
+        "иоанн"
+      ],
+      "englishEquivalent": "John",
+      "transliteration": "Ioánn",
+      "shortNote": "Retains the biblical Greek form 'Ioannes'. In everyday Russian, the same name evolved into 'Ива́н' (Ivan)."
+    },
+    {
+      "id": "james_jacob",
+      "category": "person",
+      "russianLemma": "Иаков",
+      "russianStressed": "Иа́ков",
+      "russianStems": [
+        "иаков"
+      ],
+      "englishEquivalent": "Jacob / James",
+      "transliteration": "Iákov",
+      "shortNote": "Russian uses one name (Иа́ков) for both Old Testament Jacob and New Testament James, matching the original Greek 'Iakobos'."
+    },
+    {
+      "id": "peter",
+      "category": "person",
+      "russianLemma": "Пётр",
+      "russianStressed": "Пётр",
+      "russianStems": [
+        "пётр",
+        "петр"
+      ],
+      "englishEquivalent": "Peter",
+      "transliteration": "Pyotr",
+      "shortNote": "The vowel 'ё' is fleeting and disappears in all other cases, shifting the stem to 'Петр-': Петра́, Петру́, Петро́м."
+    },
+    {
+      "id": "paul",
+      "category": "person",
+      "russianLemma": "Павел",
+      "russianStressed": "Па́вел",
+      "russianStems": [
+        "павел",
+        "павл"
+      ],
+      "englishEquivalent": "Paul",
+      "transliteration": "Pável",
+      "shortNote": "Contains a fleeting vowel 'е' that drops in oblique cases: Па́вла, Па́влу, Па́влом."
+    },
+    {
+      "id": "moses",
+      "category": "person",
+      "russianLemma": "Моисей",
+      "russianStressed": "Моисе́й",
+      "russianStems": [
+        "моисе"
+      ],
+      "englishEquivalent": "Moses",
+      "transliteration": "Moiséy",
+      "shortNote": "From the Greek Septuagint 'Mōysēs', pronounced with three clear syllables: Mo-i-séy."
+    },
+    {
+      "id": "abraham",
+      "category": "person",
+      "russianLemma": "Авраам",
+      "russianStressed": "Авраа́м",
+      "russianStems": [
+        "авраам"
+      ],
+      "englishEquivalent": "Abraham",
+      "transliteration": "Avraám",
+      "shortNote": "Byzantine Greek pronounced beta as 'v', so English 'b' frequently corresponds to Russian 'в' in biblical names."
+    },
+    {
+      "id": "sarah",
+      "category": "person",
+      "russianLemma": "Сарра",
+      "russianStressed": "Са́рра",
+      "russianStems": [
+        "сарр",
+        "сара",
+        "сары",
+        "саре",
+        "сару",
+        "сарой"
+      ],
+      "englishEquivalent": "Sarah",
+      "transliteration": "Sárra",
+      "shortNote": "Spelled with double 'р' in traditional Russian translations (reflecting Greek 'Sarra'), sometimes single 'р' in modern versions."
+    },
+    {
+      "id": "isaac",
+      "category": "person",
+      "russianLemma": "Исаак",
+      "russianStressed": "Исаа́к",
+      "russianStems": [
+        "исаак"
+      ],
+      "englishEquivalent": "Isaac",
+      "transliteration": "Isaák",
+      "shortNote": "Pronounced with three clear syllables (I-sa-ák), stressing the second 'а'."
+    },
+    {
+      "id": "david",
+      "category": "person",
+      "russianLemma": "Давид",
+      "russianStressed": "Дави́д",
+      "russianStems": [
+        "давид"
+      ],
+      "englishEquivalent": "David",
+      "transliteration": "Davíd",
+      "shortNote": "Unlike English (stress on the first syllable), Russian stresses the final syllable: Da-víd."
+    },
+    {
+      "id": "solomon",
+      "category": "person",
+      "russianLemma": "Соломон",
+      "russianStressed": "Соломо́н",
+      "russianStems": [
+        "соломон"
+      ],
+      "englishEquivalent": "Solomon",
+      "transliteration": "Solomón",
+      "shortNote": "Stress falls on the last syllable (-мо́н), causing the first two 'о's to reduce to a soft 'а' sound."
+    },
+    {
+      "id": "mary",
+      "category": "person",
+      "russianLemma": "Мария",
+      "russianStressed": "Мари́я",
+      "russianStems": [
+        "мари"
+      ],
+      "englishEquivalent": "Mary",
+      "transliteration": "Maríya",
+      "shortNote": "Follows the '-ия' feminine declension, ending in '-ии' for genitive, dative, and prepositional cases (Мари́и)."
+    },
+    {
+      "id": "joseph",
+      "category": "person",
+      "russianLemma": "Иосиф",
+      "russianStressed": "Ио́сиф",
+      "russianStems": [
+        "иосиф"
+      ],
+      "englishEquivalent": "Joseph",
+      "transliteration": "Iósif",
+      "shortNote": "Starts with 'Ио-' where English uses 'Jo-', preserving the original Hebrew/Greek initial 'Y-' glide."
+    },
+    {
+      "id": "elijah",
+      "category": "person",
+      "russianLemma": "Илия",
+      "russianStressed": "Илия́",
+      "russianStems": [
+        "илия",
+        "илии",
+        "илию",
+        "илией",
+        "илиёй",
+        "илья",
+        "ильи",
+        "илье",
+        "илью",
+        "ильёй"
+      ],
+      "englishEquivalent": "Elijah",
+      "transliteration": "Iliyá / Ilyá",
+      "shortNote": "Synodal uses 'Илия́', while modern translations often use 'Илья́'. Declines like a feminine noun despite being masculine."
+    },
+    {
+      "id": "elisha",
+      "category": "person",
+      "russianLemma": "Елисей",
+      "russianStressed": "Елисе́й",
+      "russianStems": [
+        "елисе"
+      ],
+      "englishEquivalent": "Elisha",
+      "transliteration": "Yeliséy",
+      "shortNote": "Comes through Greek 'Elisaios', turning English 'sh' into 'с' and adding the masculine '-ей' ending."
+    },
+    {
+      "id": "isaiah",
+      "category": "person",
+      "russianLemma": "Исаия",
+      "russianStressed": "Иса́ия",
+      "russianStems": [
+        "исаи"
+      ],
+      "englishEquivalent": "Isaiah",
+      "transliteration": "Isáiya",
+      "shortNote": "Declines in the '-ия' pattern (Иса́ии, Иса́ию) even though it is a masculine prophet's name."
+    },
+    {
+      "id": "jeremiah",
+      "category": "person",
+      "russianLemma": "Иеремия",
+      "russianStressed": "Иереми́я",
+      "russianStems": [
+        "иереми"
+      ],
+      "englishEquivalent": "Jeremiah",
+      "transliteration": "Iyeremíya",
+      "shortNote": "English initial 'J' again corresponds to 'Ие-' (from Greek 'Ieremias')."
+    },
+    {
+      "id": "ezekiel",
+      "category": "person",
+      "russianLemma": "Иезекииль",
+      "russianStressed": "Иезекии́ль",
+      "russianStems": [
+        "иезекиил"
+      ],
+      "englishEquivalent": "Ezekiel",
+      "transliteration": "Iyezekiíl'",
+      "shortNote": "Ends with a soft sign ('ль'), declining like a soft masculine noun: Иезекии́ля, Иезекии́лю."
+    },
+    {
+      "id": "daniel",
+      "category": "person",
+      "russianLemma": "Даниил",
+      "russianStressed": "Дании́л",
+      "russianStems": [
+        "даниил",
+        "данил"
+      ],
+      "englishEquivalent": "Daniel",
+      "transliteration": "Daniíl",
+      "shortNote": "Biblical spelling uses double 'и' (Дании́л), stressing the second 'и'."
+    },
+    {
+      "id": "matthew",
+      "category": "person",
+      "russianLemma": "Матфей",
+      "russianStressed": "Матфе́й",
+      "russianStems": [
+        "матфе"
+      ],
+      "englishEquivalent": "Matthew",
+      "transliteration": "Matféy",
+      "shortNote": "Greek 'theta' (th) entered Russian as 'ф' (f), transforming Matthew into Матфе́й."
+    },
+    {
+      "id": "mark",
+      "category": "person",
+      "russianLemma": "Марк",
+      "russianStressed": "Марк",
+      "russianStems": [
+        "марк"
+      ],
+      "englishEquivalent": "Mark",
+      "transliteration": "Mark",
+      "shortNote": "Standard masculine noun; 'Gospel of Mark' is 'Ева́нгелие от Ма́рка' (genitive case after 'от')."
+    },
+    {
+      "id": "luke",
+      "category": "person",
+      "russianLemma": "Лука",
+      "russianStressed": "Лука́",
+      "russianStems": [
+        "лука",
+        "луки",
+        "луке",
+        "луку",
+        "лукой"
+      ],
+      "englishEquivalent": "Luke",
+      "transliteration": "Luká",
+      "shortNote": "Ends in '-а' and takes feminine case endings (от Луки́ = of Luke), though grammatically masculine."
+    },
+    {
+      "id": "judas",
+      "category": "person",
+      "russianLemma": "Иуда",
+      "russianStressed": "Иу́да",
+      "russianStems": [
+        "иуда",
+        "иуды",
+        "иуде",
+        "иуду",
+        "иудой"
+      ],
+      "englishEquivalent": "Judah / Judas / Jude",
+      "transliteration": "Iúda",
+      "shortNote": "One Russian name covers Old Testament Judah, Judas Iscariot, and the epistle writer Jude."
+    },
+    {
+      "id": "thomas",
+      "category": "person",
+      "russianLemma": "Фома",
+      "russianStressed": "Фома́",
+      "russianStems": [
+        "фома",
+        "фомы",
+        "фоме",
+        "фому",
+        "фомой"
+      ],
+      "englishEquivalent": "Thomas",
+      "transliteration": "Fomá",
+      "shortNote": "Another classic Greek 'theta' -> Russian 'Ф' shift, turning 'Thomas' into 'Фома́'."
+    },
+    {
+      "id": "andrew",
+      "category": "person",
+      "russianLemma": "Андрей",
+      "russianStressed": "Андре́й",
+      "russianStems": [
+        "андре"
+      ],
+      "englishEquivalent": "Andrew",
+      "transliteration": "Andréy",
+      "shortNote": "Masculine '-ей' noun (Андре́я, Андре́ю), also one of the most popular modern Russian men's names."
+    },
+    {
+      "id": "philip",
+      "category": "person",
+      "russianLemma": "Филипп",
+      "russianStressed": "Фили́пп",
+      "russianStems": [
+        "филипп"
+      ],
+      "englishEquivalent": "Philip",
+      "transliteration": "Filípp",
+      "shortNote": "Spelled with double 'п' (from Greek 'Philippos') and stressed on the second syllable."
+    },
+    {
+      "id": "simon",
+      "category": "person",
+      "russianLemma": "Симон",
+      "russianStressed": "Си́мон",
+      "russianStems": [
+        "симон"
+      ],
+      "englishEquivalent": "Simon",
+      "transliteration": "Símon",
+      "shortNote": "Pronounced 'Sée-mon' (not 'Sigh-mon'). Old Testament Simeon is rendered separately as 'Симео́н'."
+    },
+    {
+      "id": "stephen",
+      "category": "person",
+      "russianLemma": "Стефан",
+      "russianStressed": "Стефа́н",
+      "russianStems": [
+        "стефан"
+      ],
+      "englishEquivalent": "Stephen",
+      "transliteration": "Stefán",
+      "shortNote": "Means 'crown/wreath' in Greek. The everyday Russian version of this name is 'Степа́н'."
+    },
+    {
+      "id": "timothy",
+      "category": "person",
+      "russianLemma": "Тимофей",
+      "russianStressed": "Тимофе́й",
+      "russianStems": [
+        "тимофе"
+      ],
+      "englishEquivalent": "Timothy",
+      "transliteration": "Timoféy",
+      "shortNote": "Again shows Greek 'th' becoming Russian 'ф': Timothy -> Тимофе́й."
+    },
+    {
+      "id": "barnabas",
+      "category": "person",
+      "russianLemma": "Варнава",
+      "russianStressed": "Варна́ва",
+      "russianStems": [
+        "варнав"
+      ],
+      "englishEquivalent": "Barnabas",
+      "transliteration": "Varnáva",
+      "shortNote": "Both English 'b's appear as 'в' via Byzantine Greek, making 'Barnabas' look like 'Varnava'."
+    },
+    {
+      "id": "lazarus",
+      "category": "person",
+      "russianLemma": "Лазарь",
+      "russianStressed": "Ла́зарь",
+      "russianStems": [
+        "лазар"
+      ],
+      "englishEquivalent": "Lazarus",
+      "transliteration": "Lázar'",
+      "shortNote": "Soft masculine noun ending in '-рь': Ла́заря, Ла́зарю."
+    },
+    {
+      "id": "martha",
+      "category": "person",
+      "russianLemma": "Марфа",
+      "russianStressed": "Ма́рфа",
+      "russianStems": [
+        "марф"
+      ],
+      "englishEquivalent": "Martha",
+      "transliteration": "Márfa",
+      "shortNote": "Greek 'th' -> Russian 'ф' transforms Martha into Ма́рфа."
+    },
+    {
+      "id": "ruth",
+      "category": "person",
+      "russianLemma": "Руфь",
+      "russianStressed": "Руфь",
+      "russianStems": [
+        "руфь",
+        "руфи",
+        "руфью"
+      ],
+      "englishEquivalent": "Ruth",
+      "transliteration": "Ruf'",
+      "shortNote": "Feminine soft-sign noun (3rd declension) with 'th' -> 'ф': Кни́га Ру́фи (Book of Ruth)."
+    },
+    {
+      "id": "esther",
+      "category": "person",
+      "russianLemma": "Есфирь",
+      "russianStressed": "Есфи́рь",
+      "russianStems": [
+        "есфир"
+      ],
+      "englishEquivalent": "Esther",
+      "transliteration": "Yesfír'",
+      "shortNote": "Combines 'th' -> 'ф' and Greek 'ēta' -> 'и', making Esther into Есфи́рь."
+    },
+    {
+      "id": "noah",
+      "category": "person",
+      "russianLemma": "Ной",
+      "russianStressed": "Ной",
+      "russianStems": [
+        "ной",
+        "ноя",
+        "ною",
+        "ноем",
+        "ное"
+      ],
+      "englishEquivalent": "Noah",
+      "transliteration": "Noy",
+      "shortNote": "One-syllable masculine name from Greek 'Nōe'; declines smoothly as Но́я, Но́ю, Но́ем."
+    },
+    {
+      "id": "job",
+      "category": "person",
+      "russianLemma": "Иов",
+      "russianStressed": "И́ов",
+      "russianStems": [
+        "иов",
+        "иова",
+        "иову",
+        "иовом",
+        "иове"
+      ],
+      "englishEquivalent": "Job",
+      "transliteration": "Íov",
+      "shortNote": "Two syllables (Í-ov), showing both 'J' -> 'И' and 'b' -> 'в'."
+    },
+    {
+      "id": "jonah",
+      "category": "person",
+      "russianLemma": "Иона",
+      "russianStressed": "Ио́на",
+      "russianStems": [
+        "иона",
+        "ионы",
+        "ионе",
+        "иону",
+        "ионой"
+      ],
+      "englishEquivalent": "Jonah",
+      "transliteration": "Ióna",
+      "shortNote": "Starts with 'Ио-' and ends in '-а', declining like 'Лука́'."
+    },
+    {
+      "id": "samuel",
+      "category": "person",
+      "russianLemma": "Самуил",
+      "russianStressed": "Самуи́л",
+      "russianStems": [
+        "самуил"
+      ],
+      "englishEquivalent": "Samuel",
+      "transliteration": "Samuíl",
+      "shortNote": "Note that in Russian Synodal Bibles, 1–2 Samuel are titled '1–2 Царств' (1–2 Kingdoms), though modern versions often say Самуи́л."
+    },
+    {
+      "id": "saul",
+      "category": "person",
+      "russianLemma": "Саул",
+      "russianStressed": "Сау́л",
+      "russianStems": [
+        "саул",
+        "савл"
+      ],
+      "englishEquivalent": "Saul",
+      "transliteration": "Saúl / Savl",
+      "shortNote": "Old Testament King Saul is 'Сау́л', while New Testament Saul of Tarsus (later Paul) is 'Савл'."
+    },
+    {
+      "id": "pilate",
+      "category": "person",
+      "russianLemma": "Пилат",
+      "russianStressed": "Пила́т",
+      "russianStems": [
+        "пилат"
+      ],
+      "englishEquivalent": "Pilate",
+      "transliteration": "Pilát",
+      "shortNote": "Pronounced 'Pee-lát' (stress on the second syllable). Pontius Pilate is 'По́нтий Пила́т'."
+    },
+    {
+      "id": "herod",
+      "category": "person",
+      "russianLemma": "Ирод",
+      "russianStressed": "И́род",
+      "russianStems": [
+        "ирод"
+      ],
+      "englishEquivalent": "Herod",
+      "transliteration": "Írod",
+      "shortNote": "Greek rough breathing ('H-') was dropped in Slavic transmission, turning Herod into И́род."
+    },
+    {
+      "id": "jerusalem",
+      "category": "place",
+      "russianLemma": "Иерусалим",
+      "russianStressed": "Иерусали́м",
+      "russianStems": [
+        "иерусалим"
+      ],
+      "englishEquivalent": "Jerusalem",
+      "transliteration": "Iyerusalím",
+      "shortNote": "Stress falls on the final syllable (-ли́м), unlike English 'Je-RU-sa-lem'."
+    },
+    {
+      "id": "bethlehem",
+      "category": "place",
+      "russianLemma": "Вифлеем",
+      "russianStressed": "Вифлее́м",
+      "russianStems": [
+        "вифлеем"
+      ],
+      "englishEquivalent": "Bethlehem",
+      "transliteration": "Vifleyém",
+      "shortNote": "Two classic Byzantine shifts in one word: 'B' -> 'В' and 'th' -> 'ф'."
+    },
+    {
+      "id": "nazareth",
+      "category": "place",
+      "russianLemma": "Назарет",
+      "russianStressed": "Назаре́т",
+      "russianStems": [
+        "назарет"
+      ],
+      "englishEquivalent": "Nazareth",
+      "transliteration": "Nazarét",
+      "shortNote": "Final '-th' becomes hard '-т', with stress on the last syllable."
+    },
+    {
+      "id": "galilee",
+      "category": "place",
+      "russianLemma": "Галилея",
+      "russianStressed": "Галиле́я",
+      "russianStems": [
+        "галиле"
+      ],
+      "englishEquivalent": "Galilee",
+      "transliteration": "Galiléya",
+      "shortNote": "Feminine place name; 'in Galilee' is 'в Галиле́е' (prepositional case)."
+    },
+    {
+      "id": "judea",
+      "category": "place",
+      "russianLemma": "Иудея",
+      "russianStressed": "Иуде́я",
+      "russianStems": [
+        "иудея",
+        "иудеи",
+        "иудее",
+        "иудею",
+        "иудеей"
+      ],
+      "englishEquivalent": "Judea",
+      "transliteration": "Iudéya",
+      "shortNote": "Distinct from 'иуде́й' (a Judean/Jew), which is a masculine noun."
+    },
+    {
+      "id": "samaria",
+      "category": "place",
+      "russianLemma": "Самария",
+      "russianStressed": "Сама́рия",
+      "russianStems": [
+        "самари",
+        "самарян"
+      ],
+      "englishEquivalent": "Samaria",
+      "transliteration": "Samáriya",
+      "shortNote": "A Samaritan is 'самаряни́н' (m.) or 'самаря́нка' (f.)—e.g., 'до́брый самаряни́н'."
+    },
+    {
+      "id": "egypt",
+      "category": "place",
+      "russianLemma": "Египет",
+      "russianStressed": "Еги́пет",
+      "russianStems": [
+        "египет",
+        "египт"
+      ],
+      "englishEquivalent": "Egypt",
+      "transliteration": "Yegípet",
+      "shortNote": "Fleeting vowel 'е' drops in all oblique cases: 'из Еги́пта' (out of Egypt), 'в Еги́пте' (in Egypt)."
+    },
+    {
+      "id": "babylon",
+      "category": "place",
+      "russianLemma": "Вавилон",
+      "russianStressed": "Вавило́н",
+      "russianStems": [
+        "вавилон"
+      ],
+      "englishEquivalent": "Babylon",
+      "transliteration": "Vavilón",
+      "shortNote": "Both 'B's became 'В' via Byzantine Greek, producing Вавило́н."
+    },
+    {
+      "id": "jordan",
+      "category": "place",
+      "russianLemma": "Иордан",
+      "russianStressed": "Иорда́н",
+      "russianStems": [
+        "иордан"
+      ],
+      "englishEquivalent": "Jordan",
+      "transliteration": "Iordán",
+      "shortNote": "Refers to the Jordan River: 'в Иорда́не' (in the Jordan), 'за Иорда́ном' (beyond the Jordan)."
+    },
+    {
+      "id": "sinai",
+      "category": "place",
+      "russianLemma": "Синай",
+      "russianStressed": "Сина́й",
+      "russianStems": [
+        "синай",
+        "синая",
+        "синаю",
+        "синаем",
+        "синае",
+        "синайск"
+      ],
+      "englishEquivalent": "Sinai",
+      "transliteration": "Sináy",
+      "shortNote": "Masculine noun ending in '-й'; 'Mount Sinai' is 'гора́ Сина́й'."
+    },
+    {
+      "id": "israel",
+      "category": "place",
+      "russianLemma": "Израиль",
+      "russianStressed": "Изра́иль",
+      "russianStems": [
+        "израил"
+      ],
+      "englishEquivalent": "Israel",
+      "transliteration": "Izráil'",
+      "shortNote": "Soft masculine noun ending in '-ль': сыны́ Изра́иля / Изра́илевы (children of Israel)."
+    },
+    {
+      "id": "zion",
+      "category": "place",
+      "russianLemma": "Сион",
+      "russianStressed": "Сио́н",
+      "russianStems": [
+        "сион"
+      ],
+      "englishEquivalent": "Zion",
+      "transliteration": "Sión",
+      "shortNote": "Starts with 'С' (S) rather than 'З' (Z), matching Greek 'Siōn'."
+    },
+    {
+      "id": "canaan",
+      "category": "place",
+      "russianLemma": "Ханаан",
+      "russianStressed": "Ханаа́н",
+      "russianStems": [
+        "ханаан"
+      ],
+      "englishEquivalent": "Canaan",
+      "transliteration": "Khanaán",
+      "shortNote": "Starts with 'Х' (Kh) from Greek 'Chanaan', rather than hard 'K'."
+    },
+    {
+      "id": "capernaum",
+      "category": "place",
+      "russianLemma": "Капернаум",
+      "russianStressed": "Капернау́м",
+      "russianStems": [
+        "капернаум"
+      ],
+      "englishEquivalent": "Capernaum",
+      "transliteration": "Kapernaúm",
+      "shortNote": "Stress falls on the '-у́м' syllable at the end."
+    },
+    {
+      "id": "jericho",
+      "category": "place",
+      "russianLemma": "Иерихон",
+      "russianStressed": "Иерихо́н",
+      "russianStems": [
+        "иерихон"
+      ],
+      "englishEquivalent": "Jericho",
+      "transliteration": "Iyerikhón",
+      "shortNote": "Keeps the final '-н' from Hebrew 'Yericho' / Greek 'Ierichō' adapted to Slavic declension."
+    },
+    {
+      "id": "golgotha",
+      "category": "place",
+      "russianLemma": "Голгофа",
+      "russianStressed": "Голго́фа",
+      "russianStems": [
+        "голгоф"
+      ],
+      "englishEquivalent": "Golgotha / Calvary",
+      "transliteration": "Golgófa",
+      "shortNote": "Russian almost always uses the Aramaic-derived 'Голго́фа' (with 'th' -> 'ф') rather than Latin 'Calvary'."
+    },
+    {
+      "id": "gethsemane",
+      "category": "place",
+      "russianLemma": "Гефсимания",
+      "russianStressed": "Гефсима́ния",
+      "russianStems": [
+        "гефсиман"
+      ],
+      "englishEquivalent": "Gethsemane",
+      "transliteration": "Gefsimániya",
+      "shortNote": "Shows 'th' -> 'ф'; 'Garden of Gethsemane' is 'Гефсима́нский сад'."
+    },
+    {
+      "id": "eden",
+      "category": "place",
+      "russianLemma": "Едем",
+      "russianStressed": "Еде́м",
+      "russianStems": [
+        "едем",
+        "эдем"
+      ],
+      "englishEquivalent": "Eden",
+      "transliteration": "Yedém / Edém",
+      "shortNote": "Synodal spells it 'Еде́м' (ending in '-м' from Greek 'Edem'), while modern Russian also uses 'Эде́м'."
+    },
+    {
+      "id": "rome",
+      "category": "place",
+      "russianLemma": "Рим",
+      "russianStressed": "Рим",
+      "russianStems": [
+        "рим"
+      ],
+      "englishEquivalent": "Rome",
+      "transliteration": "Rim",
+      "shortNote": "Letter to the Romans is 'Посла́ние к Ри́млянам' (dative plural of 'ри́млянин')."
+    },
+    {
+      "id": "corinth",
+      "category": "place",
+      "russianLemma": "Коринф",
+      "russianStressed": "Кори́нф",
+      "russianStems": [
+        "коринф"
+      ],
+      "englishEquivalent": "Corinth",
+      "transliteration": "Korínf",
+      "shortNote": "Final 'th' -> 'ф'. 'Corinthians' is 'Кори́нфяне' (к Кори́нфянам)."
+    },
+    {
+      "id": "ephesus",
+      "category": "place",
+      "russianLemma": "Ефес",
+      "russianStressed": "Ефе́с",
+      "russianStems": [
+        "ефес",
+        "эфес"
+      ],
+      "englishEquivalent": "Ephesus",
+      "transliteration": "Yefés",
+      "shortNote": "Ephesians is 'Ефе́сяне' (Посла́ние к Ефе́сянам)."
+    },
+    {
+      "id": "damascus",
+      "category": "place",
+      "russianLemma": "Дамаск",
+      "russianStressed": "Дама́ск",
+      "russianStems": [
+        "дамаск"
+      ],
+      "englishEquivalent": "Damascus",
+      "transliteration": "Damásk",
+      "shortNote": "Drops the Latin '-us' ending: 'по доро́ге в Дама́ск' (on the road to Damascus)."
+    },
+    {
+      "id": "lord",
+      "category": "concept",
+      "russianLemma": "Господь",
+      "russianStressed": "Госпо́дь",
+      "russianStems": [
+        "господ"
+      ],
+      "englishEquivalent": "the Lord",
+      "transliteration": "Gospód'",
+      "shortNote": "Used exclusively for God/Jesus (distinct from 'господи́н' = sir/master). Direct address preserves the ancient vocative: 'Го́споди!' (O Lord!)."
+    },
+    {
+      "id": "god",
+      "category": "concept",
+      "russianLemma": "Бог",
+      "russianStressed": "Бог",
+      "russianStems": [
+        "бог",
+        "боже",
+        "божи",
+        "божь"
+      ],
+      "englishEquivalent": "God",
+      "transliteration": "Bokh / Bog",
+      "shortNote": "Historically pronounced with a soft fricative 'х' at the end. Vocative 'Бо́же!' (O God!) is still alive in everyday Russian."
+    },
+    {
+      "id": "grace",
+      "category": "concept",
+      "russianLemma": "благодать",
+      "russianStressed": "благода́ть",
+      "russianStems": [
+        "благодат"
+      ],
+      "englishEquivalent": "grace",
+      "transliteration": "blagodát'",
+      "shortNote": "Compound of 'бла́го' (good) + 'дать' (to give)—literally an undeserved good gift. Feminine 3rd-declension noun."
+    },
+    {
+      "id": "gentiles",
+      "category": "concept",
+      "russianLemma": "язычник",
+      "russianStressed": "язы́чник",
+      "russianStems": [
+        "язычник",
+        "языческ"
+      ],
+      "englishEquivalent": "Gentile / pagan",
+      "transliteration": "yazýchnik",
+      "shortNote": "Derived from Old Slavic 'язы́к' meaning 'nation/people' (just as Latin 'gentes' meant 'nations'), not merely 'language'."
+    },
+    {
+      "id": "jew_judean",
+      "category": "concept",
+      "russianLemma": "иудей",
+      "russianStressed": "иуде́й",
+      "russianStems": [
+        "иудей",
+        "иудея",
+        "иудею",
+        "иудеем",
+        "иудеи",
+        "иудеев",
+        "иудейск"
+      ],
+      "englishEquivalent": "Jew / Judean",
+      "transliteration": "iudéy",
+      "shortNote": "Biblical texts use 'иуде́й' (from Judea/Judah) or 'евре́й' (Hebrew), matching the Greek 'Ioudaios' and 'Hebraios'."
+    },
+    {
+      "id": "covenant",
+      "category": "concept",
+      "russianLemma": "завет",
+      "russianStressed": "заве́т",
+      "russianStems": [
+        "завет"
+      ],
+      "englishEquivalent": "covenant / testament",
+      "transliteration": "zavét",
+      "shortNote": "Covers both 'covenant' and 'testament': Ве́тхий Заве́т (Old Testament) and Но́вый Заве́т (New Testament)."
+    },
+    {
+      "id": "gospel",
+      "category": "concept",
+      "russianLemma": "Евангелие",
+      "russianStressed": "Ева́нгелие",
+      "russianStems": [
+        "евангели",
+        "евангельск"
+      ],
+      "englishEquivalent": "Gospel / Good News",
+      "transliteration": "Yevángeliye",
+      "shortNote": "Direct Greek loan ('euangelion'). Modern Russian translations also use the Slavic calque 'Блага́я Весть'."
+    },
+    {
+      "id": "repentance",
+      "category": "concept",
+      "russianLemma": "покаяние",
+      "russianStressed": "покая́ние",
+      "russianStems": [
+        "покаяни",
+        "покая",
+        "каят"
+      ],
+      "englishEquivalent": "repentance",
+      "transliteration": "pokayániye",
+      "shortNote": "Paired with the reflexive verb 'пока́яться' (to repent). Neuter '-ие' noun, so prepositional is 'в покая́нии'."
+    },
+    {
+      "id": "righteousness",
+      "category": "concept",
+      "russianLemma": "праведность",
+      "russianStressed": "пра́ведность",
+      "russianStems": [
+        "праведност",
+        "праведник",
+        "праведн"
+      ],
+      "englishEquivalent": "righteousness",
+      "transliteration": "právednost'",
+      "shortNote": "Built on the Slavic root '-прав-' (right/straight/just). A righteous person is 'пра́ведник'."
+    },
+    {
+      "id": "resurrection",
+      "category": "concept",
+      "russianLemma": "воскресение",
+      "russianStressed": "воскресе́ние",
+      "russianStems": [
+        "воскресени",
+        "воскресн",
+        "воскрес",
+        "воскреш"
+      ],
+      "englishEquivalent": "resurrection",
+      "transliteration": "voskreséniye",
+      "shortNote": "This biblical word gave Russian its everyday word for Sunday: 'воскресе́нье' (Resurrection Day)."
+    },
+    {
+      "id": "redemption",
+      "category": "concept",
+      "russianLemma": "искупление",
+      "russianStressed": "искупле́ние",
+      "russianStems": [
+        "искуплени",
+        "искупител",
+        "искуп"
+      ],
+      "englishEquivalent": "redemption / atonement",
+      "transliteration": "iskupléniye",
+      "shortNote": "Contains the root '-куп-' (to buy, as in 'купи́ть'), preserving the vivid sense of 'buying back' or paying a ransom."
+    },
+    {
+      "id": "sanctification",
+      "category": "concept",
+      "russianLemma": "освящение",
+      "russianStressed": "освяще́ние",
+      "russianStems": [
+        "освящени",
+        "освящ",
+        "освят"
+      ],
+      "englishEquivalent": "sanctification / consecration",
+      "transliteration": "osvyashchéniye",
+      "shortNote": "Notice the vowel: 'освяще́ние' (from свято́й = holy) vs. 'освеще́ние' (from свет = lighting/illumination)."
+    },
+    {
+      "id": "salvation",
+      "category": "concept",
+      "russianLemma": "спасение",
+      "russianStressed": "спасе́ние",
+      "russianStems": [
+        "спасени",
+        "спасител"
+      ],
+      "englishEquivalent": "salvation / rescue",
+      "transliteration": "spaséniye",
+      "shortNote": "Shares the same root as everyday Russian 'спаси́бо' (thank you), originally shortened from 'Спаси́ Бог' (God save you)."
+    },
+    {
+      "id": "parable",
+      "category": "concept",
+      "russianLemma": "притча",
+      "russianStressed": "при́тча",
+      "russianStems": [
+        "притч"
+      ],
+      "englishEquivalent": "parable / proverb",
+      "transliteration": "prítcha",
+      "shortNote": "Used for both Jesus's parables in the Gospels and the Old Testament Book of Proverbs ('При́тчи')."
+    },
+    {
+      "id": "commandment",
+      "category": "concept",
+      "russianLemma": "заповедь",
+      "russianStressed": "за́поведь",
+      "russianStems": [
+        "заповед"
+      ],
+      "englishEquivalent": "commandment",
+      "transliteration": "zápoved'",
+      "shortNote": "Feminine soft-sign noun ('за-' + '-вед-' = instruct). Plural genitive: 'де́сять за́поведей' (Ten Commandments)."
+    },
+    {
+      "id": "law",
+      "category": "concept",
+      "russianLemma": "закон",
+      "russianStressed": "зако́н",
+      "russianStems": [
+        "закон"
+      ],
+      "englishEquivalent": "Law / Torah",
+      "transliteration": "zakón",
+      "shortNote": "Used both for the Mosaic Law ('Зако́н и проро́ки') and modern legal statutes."
+    },
+    {
+      "id": "tax_collector",
+      "category": "concept",
+      "russianLemma": "мытарь",
+      "russianStressed": "мы́тарь",
+      "russianStems": [
+        "мытар"
+      ],
+      "englishEquivalent": "tax collector",
+      "transliteration": "mýtar'",
+      "shortNote": "Traditional Slavic term from 'мы́то' (toll/customs). Modern Russian translations often use 'сбо́рщик нало́гов'."
+    },
+    {
+      "id": "pharisee",
+      "category": "concept",
+      "russianLemma": "фарисей",
+      "russianStressed": "фарисе́й",
+      "russianStems": [
+        "фарисе"
+      ],
+      "englishEquivalent": "Pharisee",
+      "transliteration": "fariséy",
+      "shortNote": "Plural: фарисе́и (nom.), фарисе́ев (gen./acc.). Also entered Russian literature as a synonym for a self-righteous hypocrite."
+    },
+    {
+      "id": "sadducee",
+      "category": "concept",
+      "russianLemma": "саддукей",
+      "russianStressed": "саддуке́й",
+      "russianStems": [
+        "саддуке"
+      ],
+      "englishEquivalent": "Sadducee",
+      "transliteration": "saddukéy",
+      "shortNote": "Hard 'к' instead of soft 'с' (from Greek 'Saddoukaios'), declining like 'фарисе́й'."
+    },
+    {
+      "id": "scribe",
+      "category": "concept",
+      "russianLemma": "книжник",
+      "russianStressed": "кни́жник",
+      "russianStems": [
+        "книжник"
+      ],
+      "englishEquivalent": "scribe / teacher of the law",
+      "transliteration": "knízhnik",
+      "shortNote": "Literally 'book-man' (from 'кни́га' = book), referring to experts who copied and interpreted Scripture."
+    },
+    {
+      "id": "apostle",
+      "category": "concept",
+      "russianLemma": "апостол",
+      "russianStressed": "апо́стол",
+      "russianStems": [
+        "апостол"
+      ],
+      "englishEquivalent": "apostle",
+      "transliteration": "apóstol",
+      "shortNote": "From Greek 'apostolos' (sent one). In modern Russian, also denotes a New Testament liturgical book of Acts and Epistles."
+    },
+    {
+      "id": "disciple",
+      "category": "concept",
+      "russianLemma": "ученик",
+      "russianStressed": "учени́к",
+      "russianStems": [
+        "ученик",
+        "учениц"
+      ],
+      "englishEquivalent": "disciple / student",
+      "transliteration": "ucheník",
+      "shortNote": "Means both a biblical disciple and an everyday school student (from 'учи́ть' = to teach/learn)."
+    },
+    {
+      "id": "prophet",
+      "category": "concept",
+      "russianLemma": "пророк",
+      "russianStressed": "проро́к",
+      "russianStems": [
+        "пророк",
+        "пророч"
+      ],
+      "englishEquivalent": "prophet",
+      "transliteration": "prorók",
+      "shortNote": "Slavic calque of Greek 'prophētēs': 'про-' (forth/before) + '-рок-' (speech, related to 'речь'). Prophecy is 'проро́чество'."
+    },
+    {
+      "id": "messiah",
+      "category": "concept",
+      "russianLemma": "Мессия",
+      "russianStressed": "Месси́я",
+      "russianStems": [
+        "месси"
+      ],
+      "englishEquivalent": "Messiah",
+      "transliteration": "Messíya",
+      "shortNote": "Masculine in gender despite ending in '-ия'. Its Slavic equivalent is 'Пома́занник' (Anointed One)."
+    },
+    {
+      "id": "shepherd",
+      "category": "concept",
+      "russianLemma": "пастырь",
+      "russianStressed": "па́стырь",
+      "russianStems": [
+        "пастыр",
+        "пастух"
+      ],
+      "englishEquivalent": "shepherd / pastor",
+      "transliteration": "pástyr'",
+      "shortNote": "Biblical/spiritual shepherd is 'па́стырь' (e.g., До́брый Па́стырь), whereas an everyday farm shepherd is 'пасту́х'."
+    },
+    {
+      "id": "lamb",
+      "category": "concept",
+      "russianLemma": "Агнец",
+      "russianStressed": "А́гнец",
+      "russianStems": [
+        "агнец",
+        "агнц",
+        "ягнят",
+        "ягнёнок"
+      ],
+      "englishEquivalent": "Lamb (sacrificial)",
+      "transliteration": "Ágnets",
+      "shortNote": "'А́гнец Бо́жий' (Lamb of God) uses the elevated Church Slavonic form; an ordinary lamb in daily Russian is 'ягнёнок'."
+    },
+    {
+      "id": "baptism",
+      "category": "concept",
+      "russianLemma": "крещение",
+      "russianStressed": "креще́ние",
+      "russianStems": [
+        "крещени",
+        "крестит",
+        "крест"
+      ],
+      "englishEquivalent": "baptism",
+      "transliteration": "kreshchéniye",
+      "shortNote": "Built on the word 'крест' (cross). John the Baptist is 'Иоа́нн Крести́тель'."
+    },
+    {
+      "id": "passover",
+      "category": "concept",
+      "russianLemma": "Пасха",
+      "russianStressed": "Па́сха",
+      "russianStems": [
+        "пасх"
+      ],
+      "englishEquivalent": "Passover / Easter",
+      "transliteration": "Páskha",
+      "shortNote": "Russian uses the same word (from Hebrew 'Pesach' via Greek 'Pascha') for both Old Testament Passover and Christian Easter."
+    },
+    {
+      "id": "sabbath",
+      "category": "concept",
+      "russianLemma": "суббота",
+      "russianStressed": "суббо́та",
+      "russianStems": [
+        "суббот"
+      ],
+      "englishEquivalent": "Sabbath / Saturday",
+      "transliteration": "subbóta",
+      "shortNote": "Russian's everyday word for Saturday comes directly from Hebrew 'Shabbat'."
+    },
+    {
+      "id": "temple",
+      "category": "concept",
+      "russianLemma": "храм",
+      "russianStressed": "храм",
+      "russianStems": [
+        "храм"
+      ],
+      "englishEquivalent": "temple",
+      "transliteration": "khram",
+      "shortNote": "Short masculine noun; 'in the temple' is 'в хра́ме'. Distinct from 'синаго́га' (synagogue) and 'це́рковь' (church)."
+    },
+    {
+      "id": "synagogue",
+      "category": "concept",
+      "russianLemma": "синагога",
+      "russianStressed": "синаго́га",
+      "russianStems": [
+        "синагог"
+      ],
+      "englishEquivalent": "synagogue",
+      "transliteration": "sinagóga",
+      "shortNote": "Feminine noun from Greek 'synagōgē' (gathering/assembly)."
+    },
+    {
+      "id": "church",
+      "category": "concept",
+      "russianLemma": "церковь",
+      "russianStressed": "це́рковь",
+      "russianStems": [
+        "церков",
+        "церкв"
+      ],
+      "englishEquivalent": "church / assembly",
+      "transliteration": "tsérkov'",
+      "shortNote": "Fleeting 'о' drops in oblique cases: 'в це́ркви' (in the church), 'це́ркви' (churches)."
+    },
+    {
+      "id": "altar",
+      "category": "concept",
+      "russianLemma": "жертвенник",
+      "russianStressed": "же́ртвенник",
+      "russianStems": [
+        "жертвенник",
+        "алтар"
+      ],
+      "englishEquivalent": "altar",
+      "transliteration": "zhértvennik",
+      "shortNote": "Literally 'sacrifice-place' (from 'же́ртва' = sacrifice). Russian Bibles prefer 'же́ртвенник' over 'алта́рь'."
+    },
+    {
+      "id": "sacrifice",
+      "category": "concept",
+      "russianLemma": "жертва",
+      "russianStressed": "же́ртва",
+      "russianStems": [
+        "жертв"
+      ],
+      "englishEquivalent": "sacrifice / offering",
+      "transliteration": "zhértva",
+      "shortNote": "Used in the phrase 'принести́ в же́ртву' (to offer as a sacrifice); in modern Russian also means 'victim'."
+    },
+    {
+      "id": "kingdom",
+      "category": "concept",
+      "russianLemma": "царство",
+      "russianStressed": "ца́рство",
+      "russianStems": [
+        "царств"
+      ],
+      "englishEquivalent": "kingdom / reign",
+      "transliteration": "tsárstvo",
+      "shortNote": "From 'царь' (king). 'Kingdom of Heaven' is 'Ца́рство Небе́сное'; 'Kingdom of God' is 'Ца́рство Бо́жие'."
+    },
+    {
+      "id": "blessed",
+      "category": "concept",
+      "russianLemma": "блаженный",
+      "russianStressed": "блаже́нный",
+      "russianStems": [
+        "блажен"
+      ],
+      "englishEquivalent": "blessed (Beatitudes)",
+      "transliteration": "blazhénnyy",
+      "shortNote": "Short plural form 'Блаже́нны...' opens every Beatitude in Matthew 5, meaning deeply joyful or favored by God."
+    },
+    {
+      "id": "humble_meek",
+      "category": "concept",
+      "russianLemma": "кроткий",
+      "russianStressed": "кро́ткий",
+      "russianStems": [
+        "кротк",
+        "кротост"
+      ],
+      "englishEquivalent": "meek / gentle",
+      "transliteration": "krótkiy",
+      "shortNote": "Means gentle strength under control rather than weakness; the noun 'meekness/gentleness' is 'кро́тость'."
+    },
+    {
+      "id": "mercy",
+      "category": "concept",
+      "russianLemma": "милость",
+      "russianStressed": "ми́лость",
+      "russianStems": [
+        "милост",
+        "милосерд"
+      ],
+      "englishEquivalent": "mercy / steadfast love",
+      "transliteration": "mílost'",
+      "shortNote": "Frequently translates Hebrew 'chesed' (covenant kindness) in Psalms. Related to 'милосе́рдие' (compassion)."
+    },
+    {
+      "id": "glory",
+      "category": "concept",
+      "russianLemma": "слава",
+      "russianStressed": "сла́ва",
+      "russianStems": [
+        "слав"
+      ],
+      "englishEquivalent": "glory / praise",
+      "transliteration": "sláva",
+      "shortNote": "Used in 'Сла́ва Бо́гу!' (Glory/Thanks to God!) and the verb 'прославля́ть' (to glorify)."
+    },
+    {
+      "id": "truth",
+      "category": "concept",
+      "russianLemma": "истина",
+      "russianStressed": "и́стина",
+      "russianStems": [
+        "истин"
+      ],
+      "englishEquivalent": "truth (absolute)",
+      "transliteration": "ístina",
+      "shortNote": "Russian distinguishes 'и́стина' (deep, absolute, spiritual truth) from 'пра́вда' (factual truth or justice)."
+    },
+    {
+      "id": "eternity",
+      "category": "concept",
+      "russianLemma": "вечность",
+      "russianStressed": "ве́чность",
+      "russianStems": [
+        "вечност",
+        "вечн",
+        "вовек"
+      ],
+      "englishEquivalent": "eternity / forever",
+      "transliteration": "véchnost'",
+      "shortNote": "Built on 'век' (age/century). 'Eternal life' is 'ве́чная жизнь'; 'forever and ever' is 'во ве́ки веко́в'."
+    },
+    {
+      "id": "evil_one",
+      "category": "concept",
+      "russianLemma": "лукавый",
+      "russianStressed": "лука́вый",
+      "russianStems": [
+        "лукав"
+      ],
+      "englishEquivalent": "the evil one / cunning",
+      "transliteration": "lukávyy",
+      "shortNote": "Literally 'crafty/deceitful one'. Appears in the Lord's Prayer: 'изба́вь нас от лука́вого' (deliver us from the evil one)."
+    },
+    {
+      "id": "temptation",
+      "category": "concept",
+      "russianLemma": "искушение",
+      "russianStressed": "искуше́ние",
+      "russianStems": [
+        "искушени",
+        "искуш",
+        "искусит"
+      ],
+      "englishEquivalent": "temptation / testing",
+      "transliteration": "iskushéniye",
+      "shortNote": "Covers both tempting toward evil and testing character. 'Tempter' is 'искуси́тель'."
+    },
+    {
+      "id": "prayer",
+      "category": "concept",
+      "russianLemma": "молитва",
+      "russianStressed": "моли́тва",
+      "russianStems": [
+        "молитв",
+        "молит",
+        "молю"
+      ],
+      "englishEquivalent": "prayer",
+      "transliteration": "molítva",
+      "shortNote": "Paired with the reflexive verb 'моли́ться' (to pray)—e.g., 'моли́ться Бо́гу' (dative case)."
+    },
+    {
+      "id": "psalm",
+      "category": "concept",
+      "russianLemma": "псалом",
+      "russianStressed": "псало́м",
+      "russianStems": [
+        "псалом",
+        "псалм",
+        "псалтир"
+      ],
+      "englishEquivalent": "psalm",
+      "transliteration": "psalóm",
+      "shortNote": "The 'п' is pronounced! Fleeting 'о' drops in plural: псалмы́. Note that Greek-based Russian Psalm numbering is often 1 lower than English between Psalms 10 and 147."
+    },
+    {
+      "id": "amen",
+      "category": "concept",
+      "russianLemma": "аминь",
+      "russianStressed": "ами́нь",
+      "russianStems": [
+        "амин"
+      ],
+      "englishEquivalent": "Amen / truly",
+      "transliteration": "amín'",
+      "shortNote": "Pronounced 'a-méen'' (from Byzantine Greek 'amēn'). In the Gospels, Jesus often opens statements with 'И́стинно говорю́ вам' (Amen/Truly I say to you)."
+    }
+  ]
+}

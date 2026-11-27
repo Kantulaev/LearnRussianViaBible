@@ -8,7 +8,7 @@ class AppSettingsState {
     this.themeMode = ThemeMode.system,
     this.uiLocaleCode = 'en',
     this.bridgeTranslationId = 'BSB',
-    this.targetTranslationId = 'rus_syn',
+    this.targetTranslationId = 'BTI',
     this.showTransliteration = true,
     this.showStressMarks = true,
     this.ttsSpeed = 1.0,
@@ -74,11 +74,15 @@ class PreferencesService {
       _ => ThemeMode.system,
     };
 
+    final savedTarget = prefs.getString(_kTargetTranslation);
+    final normalizedTarget =
+        (savedTarget == null || savedTarget == 'BTK') ? 'BTI' : savedTarget;
+
     return AppSettingsState(
       themeMode: themeMode,
       uiLocaleCode: prefs.getString(_kUiLocale) ?? 'en',
       bridgeTranslationId: prefs.getString(_kBridgeTranslation) ?? 'BSB',
-      targetTranslationId: prefs.getString(_kTargetTranslation) ?? 'rus_syn',
+      targetTranslationId: normalizedTarget,
       showTransliteration: prefs.getBool(_kShowTranslit) ?? true,
       showStressMarks: prefs.getBool(_kShowStress) ?? true,
       ttsSpeed: prefs.getDouble(_kTtsSpeed) ?? 1.0,

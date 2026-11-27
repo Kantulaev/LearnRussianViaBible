@@ -8,8 +8,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/theme/liquid_glass.dart';
+import '../../../core/widgets/biblical_mascot_rig.dart';
 import '../../bible_api/providers/bible_providers.dart';
 import '../../lesson/data/lesson_models.dart';
+import '../../memorizer/providers/memorizer_provider.dart';
+import '../../study_tracks/data/study_track_models.dart';
+import '../../study_tracks/presentation/study_track_switcher.dart';
+import '../../study_tracks/providers/study_tracks_provider.dart';
 import '../data/curriculum.dart';
 import '../data/progression_models.dart';
 import '../providers/progression_provider.dart';
@@ -22,14 +27,22 @@ class LearningPathScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final glass = context.glass;
     final progression = ref.watch(progressionProvider);
     final progressionNotifier = ref.read(progressionProvider.notifier);
     final settings = ref.watch(appSettingsProvider);
     final translationsAsync = ref.watch(availableTranslationsProvider);
+    final tracksAsync = ref.watch(studyTracksProvider);
+    final activeTrackId = ref.watch(activeStudyTrackIdProvider);
+    final deck = ref.watch(memorizerDeckProvider);
+    final dueCount = deck.where((c) => c.isDue).length;
 
     final translations = translationsAsync.asData?.value ?? const [];
     final bridgeShort = _shortNameFor(translations, settings.bridgeTranslationId);
     final targetShort = _shortNameFor(translations, settings.targetTranslationId);
+
+    final tracks = tracksAsync.asData?.value ?? const <StudyTrack>[];
+    final activeUnits = _resolveUnits(tracks, activeTrackId);
 
     return CustomScrollView(
       slivers: [
@@ -49,7 +62,56 @@ class LearningPathScreen extends ConsumerWidget {
             ).animate().fadeIn(duration: 300.ms).slideY(begin: -0.06, end: 0),
           ),
         ),
-        for (final unit in LearningCurriculum.units) ...[
+        SliverPadding(
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
+          sliver: SliverToBoxAdapter(
+            child: Column(
+              children: [
+                if (tracks.isNotEmpty) ...[
+                  StudyTrackSwitcher(
+                    tracks: tracks,
+                    activeTrackId: activeTrackId,
+                    completedLessonIds: progression.completedLessons.keys.toSet(),
+                    onSelectTrack: (id) => ref
+                        .read(activeStudyTrackIdProvider.notifier)
+                        .selectTrack(id),
+                  ),
+                  const SizedBox(height: 8),
+                ],
+                GlassButton(
+                  expand: true,
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                  tintColor: glass.accentViolet,
+                  tintOpacity: 0.18,
+                  onPressed: () => context.push('/memorizer'),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(LucideIcons.brain,
+                          size: 16, color: glass.accentViolet),
+                      const SizedBox(width: 8),
+                      Flexible(
+                        child: Text(
+                          dueCount > 0
+                              ? 'Memory Deck · $dueCount Due Today'
+                              : 'Memory Deck (${deck.length} verses)',
+                          overflow: TextOverflow.ellipsis,
+                          style:
+                              Theme.of(context).textTheme.labelLarge?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                    color: glass.textPrimary,
+                                  ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        for (final unit in activeUnits) ...[
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
             sliver: SliverToBoxAdapter(
@@ -76,6 +138,44 @@ class LearningPathScreen extends ConsumerWidget {
         const SliverPadding(padding: EdgeInsets.only(bottom: 112)),
       ],
     );
+  }
+
+  List<CurriculumUnit> _resolveUnits(
+    List<StudyTrack> tracks,
+    String activeTrackId,
+  ) {
+    if (tracks.isEmpty) return LearningCurriculum.units;
+    StudyTrack? found;
+    for (final t in tracks) {
+      if (t.id == activeTrackId) {
+        found = t;
+        break;
+      }
+    }
+    found ??= tracks.first;
+
+    return [
+      for (var ui = 0; ui < found.units.length; ui++)
+        CurriculumUnit(
+          unitNumber: ui + 1,
+          bookId: found.units[ui].bookUsfm,
+          chapterNumber: found.units[ui].chapter,
+          lessons: [
+            for (var li = 0; li < found.units[ui].lessons.length; li++)
+              CurriculumLesson(
+                id: found.units[ui].lessons[li].id,
+                unitNumber: ui + 1,
+                lessonNumber: li + 1,
+                bookId: found.units[ui].lessons[li].bookUsfm,
+                chapterNumber: found.units[ui].lessons[li].chapter,
+                startVerse: found.units[ui].lessons[li].verseStart,
+                endVerse: found.units[ui].lessons[li].verseEnd,
+                xpReward: 30,
+                isUnitCapstone: li == found.units[ui].lessons.length - 1,
+              ),
+          ],
+        ),
+    ];
   }
 
   String _shortNameFor(List<dynamic> translations, String id) {
@@ -416,7 +516,15 @@ class _UnitHeaderCard extends StatelessWidget {
               ],
             ),
           ),
-          Icon(LucideIcons.bookOpen, color: accent, size: 20),
+          BiblicalMascotWidget(
+            character: BiblicalCharacterId.forUnit(
+              bookUsfm: unit.bookId,
+              unitNumber: unit.unitNumber,
+            ),
+            emotion: MascotEmotion.idle,
+            size: 54,
+            syncWithTts: false,
+          ),
         ],
       ),
     );

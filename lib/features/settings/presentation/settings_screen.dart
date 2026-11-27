@@ -2,10 +2,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/audio/audio_providers.dart';
+import '../../../core/audio/edge_tts_client.dart';
+import '../../../core/audio/speaking_wave_indicator.dart';
+import '../../../core/audio/ui_sound_service.dart';
+import '../../../core/audio/wav_synth_generator.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/theme/liquid_glass.dart';
 import '../../bible_api/data/models/bible_models.dart';
+import '../../bible_api/data/starter_seed.dart';
 import '../../bible_api/providers/bible_providers.dart';
+import '../../daily_widget/presentation/daily_widget_preview_card.dart';
 
 /// Settings & HelloAO Bible Translation Manager screen.
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -45,6 +52,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     }
 
     final result = allTranslations.where((t) {
+      // Russian (BTI) is always the fixed target language and has its own
+      // dedicated offline card above, so keep the language picker focused
+      // on choosing the user's bridge language.
+      if (t.id == 'BTI' || t.id == 'BTK') return false;
       if (_onlyOffline && !offlineById.containsKey(t.id)) return false;
       if (q.isEmpty) return true;
       return t.id.toLowerCase().contains(q) ||
@@ -284,6 +295,10 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 ),
               ),
               const SizedBox(height: 14),
+              const _VoiceAudioSettingsCard(),
+              const SizedBox(height: 14),
+              const _SoundEffectsSettingsCard(),
+              const SizedBox(height: 14),
 
               // Streamed Chapter Cache Card
               GlassCard(
@@ -346,6 +361,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 ),
               ),
               const SizedBox(height: 14),
+              const DailyWidgetPreviewCard(),
+              const SizedBox(height: 14),
 
               // Active Language Pair + HelloAO Catalog Header
               GlassCard(
@@ -380,24 +397,17 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       ],
                     ),
                     const SizedBox(height: 10),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _ActiveRoleSummary(
-                            label: l10n.bridgeTranslationLabel,
-                            value: settings.bridgeTranslationId,
-                            color: glass.accentAmber,
-                          ),
-                        ),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: _ActiveRoleSummary(
-                            label: l10n.targetTranslationLabel,
-                            value: settings.targetTranslationId,
-                            color: glass.accentEmerald,
-                          ),
-                        ),
-                      ],
+                    _ActiveLanguagePairPanel(
+                      allTranslations: allTranslations,
+                      bridgeId: settings.bridgeTranslationId,
+                      targetId: settings.targetTranslationId,
+                      offlineById: offlineById,
+                      formatBytes: _formatBytes,
+                      onDownload: downloadController.startDownload,
+                      onCancelDownload: downloadController.cancelDownload,
+                      onDeleteOffline: (id) => ref
+                          .read(offlineTranslationsProvider.notifier)
+                          .delete(id),
                     ),
                     const SizedBox(height: 14),
                     TextField(
@@ -438,7 +448,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           tintColor: !_onlyOffline ? glass.accentSapphire : null,
                           tintOpacity: !_onlyOffline ? 0.28 : 0.0,
                           onPressed: () => setState(() => _onlyOffline = false),
-                          child: Text('${l10n.filterAll} (${allTranslations.length})'),
+                          child: Text(
+                            '${l10n.filterAll} (${allTranslations.where((t) => t.id != 'BTI' && t.id != 'BTK').length})',
+                          ),
                         ),
                         const SizedBox(width: 8),
                         GlassButton(
@@ -479,27 +491,23 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 112),
             sliver: SliverList.separated(
               itemCount: filtered.length,
-              separatorBuilder: (_, _) => const SizedBox(height: 10),
+              separatorBuilder: (_, _) => const SizedBox(height: 8),
               itemBuilder: (context, index) {
                 final t = filtered[index];
                 final offlineInfo = offlineById[t.id];
                 final errorMsg = downloadController.errorFor(t.id);
                 final isBridge = settings.bridgeTranslationId == t.id;
-                final isTarget = settings.targetTranslationId == t.id;
 
                 return RepaintBoundary(
-                  child: _TranslationCard(
+                  child: _CompactLanguageTile(
                     key: ValueKey(t.id),
                     translation: t,
-                    isBridge: isBridge,
-                    isTarget: isTarget,
+                    isSelected: isBridge,
                     offlineInfo: offlineInfo,
                     errorMessage: errorMsg,
                     formatBytes: _formatBytes,
-                    onSetBridge: () =>
+                    onSelect: () =>
                         settingsNotifier.setBridgeTranslation(t.id),
-                    onSetTarget: () =>
-                        settingsNotifier.setTargetTranslation(t.id),
                     onDownload: () => downloadController.startDownload(t),
                     onCancelDownload: () =>
                         downloadController.cancelDownload(t.id),
@@ -512,6 +520,193 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
           ),
       ],
+    );
+  }
+}
+
+class _SoundEffectsSettingsCard extends ConsumerWidget {
+  const _SoundEffectsSettingsCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final glass = context.glass;
+    final sfx = ref.watch(uiSoundSettingsProvider);
+    final sfxNotifier = ref.read(uiSoundSettingsProvider.notifier);
+
+    return GlassCard(
+      tintColor: glass.accentEmerald,
+      tintOpacity: 0.10,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(LucideIcons.music, size: 18, color: glass.accentEmerald),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Sound Effects',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                ),
+              ),
+              GlassButton(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                tintColor: glass.accentEmerald,
+                tintOpacity: 0.24,
+                onPressed: () => ref
+                    .read(uiSoundServiceProvider)
+                    .play(UiSoundEffect.correct),
+                child: Text(
+                  'Test Chime',
+                  style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          _SettingsSwitchRow(
+            label: 'Tactile micro-sounds & answer chimes',
+            value: sfx.soundEffectsEnabled,
+            onChanged: sfxNotifier.setEnabled,
+          ),
+          if (sfx.soundEffectsEnabled) ...[
+            const SizedBox(height: 4),
+            Row(
+              children: [
+                Text(
+                  'Volume',
+                  style: Theme.of(context)
+                      .textTheme
+                      .bodySmall
+                      ?.copyWith(color: glass.textSecondary),
+                ),
+                Expanded(
+                  child: Slider(
+                    value: sfx.soundEffectsVolume,
+                    onChanged: sfxNotifier.setVolume,
+                    activeColor: glass.accentEmerald,
+                  ),
+                ),
+                Text(
+                  '${(sfx.soundEffectsVolume * 100).round()}%',
+                  style: Theme.of(context).textTheme.labelSmall,
+                ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _VoiceAudioSettingsCard extends ConsumerWidget {
+  const _VoiceAudioSettingsCard();
+
+  static const String _sampleVerse = 'В начале сотворил Бог небо и землю.';
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final glass = context.glass;
+    final ttsState = ref.watch(ttsPlaybackProvider);
+    final ttsNotifier = ref.read(ttsPlaybackProvider.notifier);
+    final audio = ref.read(audioServiceProvider);
+    final isTesting = ttsState.isSpeaking(_sampleVerse);
+
+    return GlassCard(
+      tintColor: glass.accentViolet,
+      tintOpacity: 0.12,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(LucideIcons.volume2, size: 18, color: glass.accentViolet),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Voice & Neural Audio',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                ),
+              ),
+              GlassButton(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                tintColor: glass.accentSapphire,
+                tintOpacity: 0.25,
+                onPressed: () => audio.speak(
+                  _sampleVerse,
+                  languageCode: 'rus',
+                  speed: 1.0,
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (isTesting)
+                      SpeakingWaveIndicator(color: glass.textPrimary, size: 14)
+                    else
+                      const Icon(LucideIcons.play, size: 14),
+                    const SizedBox(width: 6),
+                    Text(
+                      'Test Voice',
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final voice in RussianNeuralVoice.values)
+                GlassButton(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  tintColor: ttsState.selectedVoice == voice
+                      ? glass.accentViolet
+                      : null,
+                  tintOpacity: ttsState.selectedVoice == voice ? 0.28 : 0.0,
+                  onPressed: () => ttsNotifier.setVoice(voice),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        voice.displayName,
+                        style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                              fontWeight: FontWeight.w800,
+                            ),
+                      ),
+                      Text(
+                        voice.subtitle,
+                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                              color: glass.textSecondary,
+                            ),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          _SettingsSwitchRow(
+            label: 'Auto-play Russian audio in Listening & Memorizer',
+            value: ttsState.autoPlayEnabled,
+            onChanged: ttsNotifier.setAutoPlay,
+          ),
+        ],
+      ),
     );
   }
 }
@@ -560,273 +755,258 @@ class _SettingsSwitchRow extends StatelessWidget {
   }
 }
 
-class _ActiveRoleSummary extends StatelessWidget {
-  const _ActiveRoleSummary({
-    required this.label,
-    required this.value,
-    required this.color,
+class _ActiveLanguagePairPanel extends ConsumerWidget {
+  const _ActiveLanguagePairPanel({
+    required this.allTranslations,
+    required this.bridgeId,
+    required this.targetId,
+    required this.offlineById,
+    required this.formatBytes,
+    required this.onDownload,
+    required this.onCancelDownload,
+    required this.onDeleteOffline,
   });
 
-  final String label;
-  final String value;
-  final Color color;
+  final List<BibleTranslation> allTranslations;
+  final String bridgeId;
+  final String targetId;
+  final Map<String, DownloadedTranslationInfo> offlineById;
+  final String Function(int) formatBytes;
+  final ValueChanged<BibleTranslation> onDownload;
+  final ValueChanged<String> onCancelDownload;
+  final ValueChanged<String> onDeleteOffline;
+
+  BibleTranslation? _findById(String id) {
+    for (final t in allTranslations) {
+      if (t.id == id) return t;
+    }
+    for (final t in StarterSeed.defaultTranslations) {
+      if (t.id == id) return t;
+    }
+    return null;
+  }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final glass = context.glass;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(GlassTokens.radiusSm),
-        color: color.withValues(alpha: 0.14),
-        border: Border.all(color: color.withValues(alpha: 0.4)),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: Theme.of(context)
-                .textTheme
-                .labelSmall
-                ?.copyWith(color: glass.textSecondary),
-          ),
-          const SizedBox(height: 3),
-          Text(
-            value,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                  fontWeight: FontWeight.w800,
-                  color: glass.textPrimary,
+
+    final bridge = _findById(bridgeId);
+    final target = _findById(targetId) ?? StarterSeed.defaultTranslations.last;
+    final targetOffline = offlineById[target.id];
+    final targetProgress = ref.watch(
+      offlineDownloadControllerProvider.select((m) => m[target.id]),
+    );
+
+    return Column(
+      children: [
+        // Bridge (user's language) + Target (always Russian BTI)
+        Row(
+          children: [
+            Expanded(
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(GlassTokens.radiusSm),
+                  color: glass.accentAmber.withValues(alpha: 0.14),
+                  border: Border.all(
+                    color: glass.accentAmber.withValues(alpha: 0.4),
+                  ),
                 ),
-          ),
-        ],
-      ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l10n.bridgeTranslationLabel,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context)
+                          .textTheme
+                          .labelSmall
+                          ?.copyWith(color: glass.textSecondary),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      bridge != null
+                          ? '${bridge.displayLanguage} (${bridge.shortName})'
+                          : bridgeId,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w800,
+                            color: glass.textPrimary,
+                          ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Container(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(GlassTokens.radiusSm),
+                  color: glass.accentEmerald.withValues(alpha: 0.14),
+                  border: Border.all(
+                    color: glass.accentEmerald.withValues(alpha: 0.4),
+                  ),
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            l10n.targetTranslationLabel,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelSmall
+                                ?.copyWith(color: glass.textSecondary),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            target.name,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context)
+                                .textTheme
+                                .titleSmall
+                                ?.copyWith(
+                                  fontWeight: FontWeight.w800,
+                                  color: glass.textPrimary,
+                                ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    _CompactOfflineControls(
+                      progress: targetProgress,
+                      offlineInfo: targetOffline,
+                      formatBytes: formatBytes,
+                      onDownload: () => onDownload(target),
+                      onCancelDownload: () => onCancelDownload(target.id),
+                      onDeleteOffline: () => onDeleteOffline(target.id),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
 
-class _TranslationCard extends ConsumerWidget {
-  const _TranslationCard({
+class _CompactLanguageTile extends ConsumerWidget {
+  const _CompactLanguageTile({
     super.key,
     required this.translation,
-    required this.isBridge,
-    required this.isTarget,
+    required this.isSelected,
     required this.offlineInfo,
     required this.errorMessage,
     required this.formatBytes,
-    required this.onSetBridge,
-    required this.onSetTarget,
+    required this.onSelect,
     required this.onDownload,
     required this.onCancelDownload,
     required this.onDeleteOffline,
   });
 
   final BibleTranslation translation;
-  final bool isBridge;
-  final bool isTarget;
+  final bool isSelected;
   final DownloadedTranslationInfo? offlineInfo;
   final String? errorMessage;
   final String Function(int) formatBytes;
-  final VoidCallback onSetBridge;
-  final VoidCallback onSetTarget;
+  final VoidCallback onSelect;
   final VoidCallback onDownload;
   final VoidCallback onCancelDownload;
   final VoidCallback onDeleteOffline;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final l10n = AppLocalizations.of(context);
     final glass = context.glass;
     final downloadProgress = ref.watch(
       offlineDownloadControllerProvider.select((m) => m[translation.id]),
     );
 
-    final highlightTint = isTarget
-        ? glass.accentEmerald
-        : (isBridge ? glass.accentAmber : null);
-
     return GlassCard(
       useBackdropFilter: false,
-      padding: const EdgeInsets.all(14),
-      tintColor: highlightTint,
-      tintOpacity: highlightTint != null ? 0.14 : 0.0,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+      tintColor: isSelected ? glass.accentAmber : null,
+      tintOpacity: isSelected ? 0.16 : 0.0,
+      onTap: isSelected ? null : onSelect,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              // Selection indicator
+              Container(
+                width: 22,
+                height: 22,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: isSelected
+                      ? glass.accentAmber
+                      : glass.innerSpecular.withValues(alpha: 0.12),
+                  border: Border.all(
+                    color: isSelected
+                        ? glass.accentAmber
+                        : glass.textTertiary.withValues(alpha: 0.45),
+                    width: 1.5,
+                  ),
+                ),
+                child: isSelected
+                    ? const Icon(LucideIcons.check, size: 13, color: Colors.black)
+                    : null,
+              ),
+              const SizedBox(width: 12),
+              // Language & translation short label
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      translation.name,
+                      translation.languageName.isNotEmpty
+                          ? translation.languageName
+                          : translation.displayLanguage,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
                             fontWeight: FontWeight.w800,
                             color: glass.textPrimary,
                           ),
                     ),
-                    if (translation.englishName != translation.name &&
-                        translation.englishName.isNotEmpty)
-                      Text(
-                        translation.englishName,
-                        style: Theme.of(context)
-                            .textTheme
-                            .bodySmall
-                            ?.copyWith(color: glass.textSecondary),
-                      ),
-                    const SizedBox(height: 4),
+                    const SizedBox(height: 1),
                     Text(
-                      '${translation.languageName} (${translation.displayLanguage}) · '
-                      '${translation.shortName} · '
-                      '${l10n.booksAndVersesCount(translation.numberOfBooks, translation.totalNumberOfVerses)}',
-                      style: Theme.of(context)
-                          .textTheme
-                          .labelSmall
-                          ?.copyWith(color: glass.textTertiary),
+                      '${translation.shortName} · ${translation.name}',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                            color: glass.textSecondary,
+                          ),
                     ),
                   ],
                 ),
               ),
-              if (isBridge)
-                _RoleBadge(label: l10n.activeBridgeTag, color: glass.accentAmber),
-              if (isTarget)
-                Padding(
-                  padding: const EdgeInsets.only(left: 6),
-                  child: _RoleBadge(
-                    label: l10n.activeTargetTag,
-                    color: glass.accentEmerald,
-                  ),
-                ),
+              const SizedBox(width: 8),
+              _CompactOfflineControls(
+                progress: downloadProgress,
+                offlineInfo: offlineInfo,
+                formatBytes: formatBytes,
+                onDownload: onDownload,
+                onCancelDownload: onCancelDownload,
+                onDeleteOffline: onDeleteOffline,
+              ),
             ],
           ),
-          if (translation.licenseNotice != null &&
-              translation.licenseNotice!.trim().isNotEmpty) ...[
-            const SizedBox(height: 6),
-            Text(
-              translation.licenseNotice!,
-              style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                    color: glass.textSecondary,
-                    fontStyle: FontStyle.italic,
-                  ),
-            ),
-          ],
-          const SizedBox(height: 10),
-
-          // Storage & Download Progress Row
-          if (downloadProgress != null) ...[
-            Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      ClipRRect(
-                        borderRadius:
-                            BorderRadius.circular(GlassTokens.radiusPill),
-                        child: LinearProgressIndicator(
-                          value: downloadProgress.progress >= 0
-                              ? downloadProgress.progress
-                              : null,
-                          minHeight: 8,
-                          backgroundColor:
-                              glass.innerSpecular.withValues(alpha: 0.14),
-                          color: glass.accentSapphire,
-                        ),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        downloadProgress.progress >= 0
-                            ? '${(downloadProgress.progress * 100).round()}% (${formatBytes(downloadProgress.receivedBytes)})'
-                            : formatBytes(downloadProgress.receivedBytes),
-                        style: Theme.of(context)
-                            .textTheme
-                            .labelSmall
-                            ?.copyWith(color: glass.textSecondary),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 10),
-                GlassButton(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 8,
-                  ),
-                  tintColor: glass.accentCoral,
-                  tintOpacity: 0.24,
-                  onPressed: onCancelDownload,
-                  child: Text(l10n.cancelDownload),
-                ),
-              ],
-            ),
-          ] else ...[
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                GlassButton(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  tintColor: isBridge ? glass.accentAmber : null,
-                  tintOpacity: isBridge ? 0.28 : 0.0,
-                  onPressed: isBridge ? null : onSetBridge,
-                  child: Text(l10n.setAsBridge),
-                ),
-                GlassButton(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  tintColor: isTarget ? glass.accentEmerald : null,
-                  tintOpacity: isTarget ? 0.28 : 0.0,
-                  onPressed: isTarget ? null : onSetTarget,
-                  child: Text(l10n.setAsTarget),
-                ),
-                if (offlineInfo != null) ...[
-                  _RoleBadge(
-                    label:
-                        '${l10n.downloadedOfflineMode} (${formatBytes(offlineInfo!.sizeBytes)})',
-                    color: glass.accentEmerald,
-                  ),
-                  GlassIconButton(
-                    icon: LucideIcons.trash2,
-                    size: 36,
-                    iconSize: 16,
-                    tooltip: l10n.deleteOffline,
-                    tintColor: glass.accentCoral,
-                    onPressed: onDeleteOffline,
-                  ),
-                ] else ...[
-                  _RoleBadge(
-                    label: l10n.onlineStreamingMode,
-                    color: glass.accentSapphire,
-                  ),
-                  GlassButton(
-                    padding:
-                        const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                    tintColor: glass.accentSapphire,
-                    tintOpacity: 0.2,
-                    onPressed: onDownload,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        const Icon(LucideIcons.download, size: 14),
-                        const SizedBox(width: 6),
-                        Text(l10n.downloadOffline),
-                      ],
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ],
           if (errorMessage != null) ...[
-            const SizedBox(height: 8),
+            const SizedBox(height: 6),
             Text(
               errorMessage!,
               style: Theme.of(context)
@@ -841,29 +1021,106 @@ class _TranslationCard extends ConsumerWidget {
   }
 }
 
-class _RoleBadge extends StatelessWidget {
-  const _RoleBadge({required this.label, required this.color});
+class _CompactOfflineControls extends StatelessWidget {
+  const _CompactOfflineControls({
+    required this.progress,
+    required this.offlineInfo,
+    required this.formatBytes,
+    required this.onDownload,
+    required this.onCancelDownload,
+    required this.onDeleteOffline,
+  });
 
-  final String label;
-  final Color color;
+  final TranslationDownloadProgress? progress;
+  final DownloadedTranslationInfo? offlineInfo;
+  final String Function(int) formatBytes;
+  final VoidCallback onDownload;
+  final VoidCallback onCancelDownload;
+  final VoidCallback onDeleteOffline;
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final glass = context.glass;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(GlassTokens.radiusPill),
-        color: color.withValues(alpha: 0.2),
-        border: Border.all(color: color.withValues(alpha: 0.45)),
-      ),
-      child: Text(
-        label,
-        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-              color: glass.textPrimary,
-              fontWeight: FontWeight.w700,
+
+    if (progress != null) {
+      final p = progress!;
+      return Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(
+            width: 18,
+            height: 18,
+            child: CircularProgressIndicator(
+              value: p.progress >= 0 ? p.progress : null,
+              strokeWidth: 2.2,
+              color: glass.accentSapphire,
             ),
-      ),
+          ),
+          const SizedBox(width: 6),
+          Text(
+            p.progress >= 0
+                ? '${(p.progress * 100).round()}%'
+                : formatBytes(p.receivedBytes),
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: glass.textSecondary,
+                  fontWeight: FontWeight.w700,
+                ),
+          ),
+          const SizedBox(width: 4),
+          GlassIconButton(
+            icon: LucideIcons.x,
+            size: 30,
+            iconSize: 14,
+            tooltip: l10n.cancelDownload,
+            tintColor: glass.accentCoral,
+            onPressed: onCancelDownload,
+          ),
+        ],
+      );
+    }
+
+    if (offlineInfo != null) {
+      return Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(GlassTokens.radiusPill),
+              color: glass.accentEmerald.withValues(alpha: 0.2),
+              border: Border.all(
+                color: glass.accentEmerald.withValues(alpha: 0.45),
+              ),
+            ),
+            child: Text(
+              formatBytes(offlineInfo!.sizeBytes),
+              style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                    color: glass.textPrimary,
+                    fontWeight: FontWeight.w700,
+                  ),
+            ),
+          ),
+          const SizedBox(width: 4),
+          GlassIconButton(
+            icon: LucideIcons.trash2,
+            size: 32,
+            iconSize: 15,
+            tooltip: l10n.deleteOffline,
+            tintColor: glass.accentCoral,
+            onPressed: onDeleteOffline,
+          ),
+        ],
+      );
+    }
+
+    return GlassIconButton(
+      icon: LucideIcons.download,
+      size: 34,
+      iconSize: 16,
+      tooltip: l10n.downloadOffline,
+      tintColor: glass.accentSapphire,
+      onPressed: onDownload,
     );
   }
 }

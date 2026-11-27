@@ -3,8 +3,13 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/audio/audio_service.dart';
 import '../../../../core/l10n/generated/app_localizations.dart';
 import '../../../../core/theme/liquid_glass.dart';
+import '../../../../core/widgets/biblical_mascot_rig.dart';
+import '../../../root_explorer/data/root_explorer_service.dart';
+import '../../../root_explorer/data/root_models.dart';
+import '../../../root_explorer/presentation/post_lesson_root_card.dart';
 
 /// Celebratory lesson completion screen with Confetti, XP gain, accuracy,
 /// streak summary, and Level-Up badge.
@@ -17,6 +22,8 @@ class LessonRewardScreen extends StatefulWidget {
     required this.previousLevel,
     required this.newLevel,
     required this.onDone,
+    this.lessonTexts = const [],
+    this.audioService,
   });
 
   final int xpEarned;
@@ -25,6 +32,8 @@ class LessonRewardScreen extends StatefulWidget {
   final int previousLevel;
   final int newLevel;
   final VoidCallback onDone;
+  final List<String> lessonTexts;
+  final AudioService? audioService;
 
   @override
   State<LessonRewardScreen> createState() => _LessonRewardScreenState();
@@ -32,6 +41,7 @@ class LessonRewardScreen extends StatefulWidget {
 
 class _LessonRewardScreenState extends State<LessonRewardScreen> {
   late final ConfettiController _confettiController;
+  RussianRootEntry? _discoveredRoot;
 
   @override
   void initState() {
@@ -39,6 +49,18 @@ class _LessonRewardScreenState extends State<LessonRewardScreen> {
     _confettiController = ConfettiController(
       duration: const Duration(seconds: 3),
     )..play();
+    _loadRootInsight();
+  }
+
+  Future<void> _loadRootInsight() async {
+    if (widget.audioService == null) return;
+    try {
+      final service = await RootExplorerService.load();
+      final root = service.findFirstInTexts(widget.lessonTexts);
+      if (mounted && root != null) {
+        setState(() => _discoveredRoot = root);
+      }
+    } catch (_) {}
   }
 
   @override
@@ -64,41 +86,53 @@ class _LessonRewardScreenState extends State<LessonRewardScreen> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Container(
-                    width: 104,
-                    height: 104,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          glass.accentGold,
-                          glass.accentAmber,
-                        ],
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      const BiblicalMascotWidget(
+                        character: BiblicalCharacterId.lamb,
+                        emotion: MascotEmotion.celebrating,
+                        size: 84,
+                        syncWithTts: false,
                       ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: glass.accentGold.withValues(alpha: 0.45),
-                          blurRadius: 34,
-                          spreadRadius: 4,
+                      const SizedBox(width: 8),
+                      Container(
+                        width: 96,
+                        height: 96,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          gradient: LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [
+                              glass.accentGold,
+                              glass.accentAmber,
+                            ],
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: glass.accentGold.withValues(alpha: 0.45),
+                              blurRadius: 34,
+                              spreadRadius: 4,
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
-                    child: const Icon(
-                      LucideIcons.trophy,
-                      size: 48,
-                      color: Colors.white,
-                    ),
-                  )
-                      .animate()
-                      .scale(
-                        begin: const Offset(0.4, 0.4),
-                        end: const Offset(1.0, 1.0),
-                        duration: 500.ms,
-                        curve: Curves.elasticOut,
+                        child: const Icon(
+                          LucideIcons.trophy,
+                          size: 44,
+                          color: Colors.white,
+                        ),
                       )
-                      .fadeIn(duration: 260.ms),
+                          .animate()
+                          .scale(
+                            begin: const Offset(0.4, 0.4),
+                            end: const Offset(1.0, 1.0),
+                            duration: 500.ms,
+                            curve: Curves.elasticOut,
+                          )
+                          .fadeIn(duration: 260.ms),
+                    ],
+                  ),
                   const SizedBox(height: 22),
                   Text(
                     l10n.lessonCompleteTitle,
@@ -161,11 +195,16 @@ class _LessonRewardScreenState extends State<LessonRewardScreen> {
                   Row(
                     children: [
                       Expanded(
-                        child: _RewardStatCard(
-                          icon: LucideIcons.zap,
-                          color: glass.accentSapphire,
-                          value: '+${widget.xpEarned}',
-                          label: l10n.earnedXpLabel,
+                        child: TweenAnimationBuilder<int>(
+                          tween: IntTween(begin: 0, end: widget.xpEarned),
+                          duration: const Duration(milliseconds: 900),
+                          curve: Curves.easeOutCubic,
+                          builder: (context, xpVal, _) => _RewardStatCard(
+                            icon: LucideIcons.zap,
+                            color: glass.accentGold,
+                            value: '+$xpVal',
+                            label: l10n.earnedXpLabel,
+                          ),
                         ),
                       ),
                       const SizedBox(width: 10),
@@ -188,11 +227,17 @@ class _LessonRewardScreenState extends State<LessonRewardScreen> {
                       ),
                     ],
                   ).animate().fadeIn(delay: 180.ms, duration: 320.ms),
-                  const SizedBox(height: 28),
-                  GlassButton(
+                  if (_discoveredRoot != null && widget.audioService != null) ...[
+                    const SizedBox(height: 18),
+                    PostLessonRootCard(
+                      root: _discoveredRoot!,
+                      audioService: widget.audioService!,
+                    ),
+                  ],
+                  const SizedBox(height: 24),
+                  TactileGlassButton(
                     expand: true,
-                    tintColor: glass.accentSapphire,
-                    tintOpacity: 0.36,
+                    color: glass.accentEmerald,
                     onPressed: widget.onDone,
                     child: Text(l10n.continueButton),
                   ),

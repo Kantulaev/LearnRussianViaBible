@@ -302,6 +302,18 @@ class ProgressionNotifier extends Notifier<UserProgressionState> {
     );
   }
 
+  Future<void> addBonusXp(int amount) async {
+    if (amount <= 0) return;
+    final todayKey = UserProgressionState.formatDateKey(DateTime.now());
+    final nextDaily = Map<String, int>.from(state.dailyXpByDate);
+    nextDaily[todayKey] = (nextDaily[todayKey] ?? 0) + amount;
+    state = state.copyWith(
+      totalXp: state.totalXp + amount,
+      dailyXpByDate: nextDaily,
+    );
+    await _persist();
+  }
+
   /// Determines node state along the sequential S-curve curriculum.
   LessonNodeState stateForLesson(CurriculumLesson lesson) {
     final record = state.completedLessons[lesson.id];

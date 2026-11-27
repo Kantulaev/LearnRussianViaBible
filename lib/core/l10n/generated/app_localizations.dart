@@ -587,7 +587,7 @@ abstract class AppLocalizations {
   /// No description provided for @translationsSection.
   ///
   /// In en, this message translates to:
-  /// **'Bible Translations (HelloAO)'**
+  /// **'Bible Translations (Bolls · Offline JSON)'**
   String get translationsSection;
 
   /// No description provided for @bridgeTranslationLabel.
@@ -605,7 +605,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchTranslationsHint.
   ///
   /// In en, this message translates to:
-  /// **'Search 1,500+ translations or languages...'**
+  /// **'Search best modern translation per language...'**
   String get searchTranslationsHint;
 
   /// No description provided for @filterAll.

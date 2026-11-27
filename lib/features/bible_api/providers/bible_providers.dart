@@ -7,7 +7,7 @@ import '../../../core/storage/app_database.dart';
 import '../../../core/storage/preferences_service.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../data/bible_repository.dart';
-import '../data/hello_ao_api_client.dart';
+import '../data/bolls_api_client.dart';
 import '../data/models/bible_models.dart';
 
 /// Overridden in `main.dart` with an opened [SharedPreferences] instance.
@@ -24,13 +24,13 @@ final preferencesServiceProvider = Provider<PreferencesService>((ref) {
   return PreferencesService(ref.watch(sharedPreferencesProvider));
 });
 
-final helloAoApiClientProvider = Provider<HelloAoBibleApiClient>((ref) {
-  return HelloAoBibleApiClient();
+final bollsApiClientProvider = Provider<BollsApiClient>((ref) {
+  return BollsApiClient();
 });
 
 final bibleRepositoryProvider = Provider<BibleRepository>((ref) {
   return BibleRepository(
-    apiClient: ref.watch(helloAoApiClientProvider),
+    apiClient: ref.watch(bollsApiClientProvider),
     database: ref.watch(appDatabaseProvider),
   );
 });

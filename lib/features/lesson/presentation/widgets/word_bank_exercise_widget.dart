@@ -1,12 +1,16 @@
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/audio/audio_service.dart';
+import '../../../../core/audio/ui_sound_service.dart';
+import '../../../../core/audio/wav_synth_generator.dart';
 import '../../../../core/language/script_helper.dart';
 import '../../../../core/l10n/generated/app_localizations.dart';
 import '../../../../core/theme/liquid_glass.dart';
 import '../../data/lesson_models.dart';
+import '../../domain/flexible_answer_validator.dart';
 
 /// 2. Word Bank Builder: shows bridge verse above and scrambled target glass
 /// word chips below (+ distractors). Tapping chips animates them into the answer
@@ -50,6 +54,11 @@ class _WordBankExerciseWidgetState extends State<WordBankExerciseWidget> {
   void _selectChip(int bankIndex) {
     if (widget.isLocked || _selectedBankIndices.contains(bankIndex)) return;
     final word = widget.exercise.bankChips[bankIndex];
+    try {
+      ProviderScope.containerOf(context, listen: false)
+          .read(uiSoundServiceProvider)
+          .play(UiSoundEffect.chipPick);
+    } catch (_) {}
     widget.audioService.speak(
       word,
       languageCode: widget.targetLanguageCode,
@@ -60,6 +69,11 @@ class _WordBankExerciseWidgetState extends State<WordBankExerciseWidget> {
 
   void _removeSelectedAt(int trayPos) {
     if (widget.isLocked) return;
+    try {
+      ProviderScope.containerOf(context, listen: false)
+          .read(uiSoundServiceProvider)
+          .play(UiSoundEffect.chipReturn);
+    } catch (_) {}
     setState(() => _selectedBankIndices.removeAt(trayPos));
   }
 
@@ -69,15 +83,15 @@ class _WordBankExerciseWidgetState extends State<WordBankExerciseWidget> {
         .map((idx) => widget.exercise.bankChips[idx])
         .toList();
 
-    final normalizedBuilt =
-        builtWords.map((w) => w.replaceAll('\u0301', '').toLowerCase()).join(' ');
-    final normalizedExpected = widget.exercise.expectedTargetWords
-        .map((w) => w.replaceAll('\u0301', '').toLowerCase())
-        .join(' ');
+    final res = FlexibleAnswerValidator.validateWordBank(
+      userWords: builtWords,
+      expectedWords: widget.exercise.expectedTargetWords,
+      canonicalAnswer: widget.exercise.expectedTargetText,
+    );
 
     widget.onCheck(
-      isCorrect: normalizedBuilt == normalizedExpected,
-      correctAnswer: widget.exercise.expectedTargetText,
+      isCorrect: res.isCorrect,
+      correctAnswer: res.feedbackNote ?? res.canonicalAnswer,
     );
   }
 

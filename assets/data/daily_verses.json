@@ -1,0 +1,1869 @@
+{
+  "version": "1.0.0",
+  "note": "Verse texts are hydrated dynamically at runtime from the user's selected Bridge and Target Bible translations using verseId / bookNumber + chapter + verse.",
+  "verseCount": 110,
+  "verses": [
+    {
+      "dayIndex": 1,
+      "verseId": "GEN_01_01",
+      "bookUsfm": "GEN",
+      "bookNumber": 1,
+      "chapter": 1,
+      "verse": 1,
+      "referenceEn": "Genesis 1:1",
+      "referenceRu": "Бытие 1:1",
+      "cefrLevel": "A1",
+      "theme": "beginnings",
+      "focusWords": [
+        "нача́ло",
+        "не́бо",
+        "земля́"
+      ]
+    },
+    {
+      "dayIndex": 2,
+      "verseId": "GEN_01_03",
+      "bookUsfm": "GEN",
+      "bookNumber": 1,
+      "chapter": 1,
+      "verse": 3,
+      "referenceEn": "Genesis 1:3",
+      "referenceRu": "Бытие 1:3",
+      "cefrLevel": "A1",
+      "theme": "light",
+      "focusWords": [
+        "сказа́ть",
+        "свет"
+      ]
+    },
+    {
+      "dayIndex": 3,
+      "verseId": "GEN_01_27",
+      "bookUsfm": "GEN",
+      "bookNumber": 1,
+      "chapter": 1,
+      "verse": 27,
+      "referenceEn": "Genesis 1:27",
+      "referenceRu": "Бытие 1:27",
+      "cefrLevel": "A1",
+      "theme": "identity",
+      "focusWords": [
+        "о́браз",
+        "челове́к"
+      ]
+    },
+    {
+      "dayIndex": 4,
+      "verseId": "EXO_14_14",
+      "bookUsfm": "EXO",
+      "bookNumber": 2,
+      "chapter": 14,
+      "verse": 14,
+      "referenceEn": "Exodus 14:14",
+      "referenceRu": "Исход 14:14",
+      "cefrLevel": "A2",
+      "theme": "peace",
+      "focusWords": [
+        "Госпо́дь",
+        "споко́йный"
+      ]
+    },
+    {
+      "dayIndex": 5,
+      "verseId": "DEU_06_05",
+      "bookUsfm": "DEU",
+      "bookNumber": 5,
+      "chapter": 6,
+      "verse": 5,
+      "referenceEn": "Deuteronomy 6:5",
+      "referenceRu": "Второзаконие 6:5",
+      "cefrLevel": "A1",
+      "theme": "love",
+      "focusWords": [
+        "люби́ть",
+        "се́рдце",
+        "душа́",
+        "си́ла"
+      ]
+    },
+    {
+      "dayIndex": 6,
+      "verseId": "DEU_31_06",
+      "bookUsfm": "DEU",
+      "bookNumber": 5,
+      "chapter": 31,
+      "verse": 6,
+      "referenceEn": "Deuteronomy 31:6",
+      "referenceRu": "Второзаконие 31:6",
+      "cefrLevel": "A2",
+      "theme": "courage",
+      "focusWords": [
+        "си́льный",
+        "боя́ться",
+        "оста́вить"
+      ]
+    },
+    {
+      "dayIndex": 7,
+      "verseId": "JOS_01_09",
+      "bookUsfm": "JOS",
+      "bookNumber": 6,
+      "chapter": 1,
+      "verse": 9,
+      "referenceEn": "Joshua 1:9",
+      "referenceRu": "Иисус Навин 1:9",
+      "cefrLevel": "A2",
+      "theme": "courage",
+      "focusWords": [
+        "твёрдый",
+        "му́жественный",
+        "везде́"
+      ]
+    },
+    {
+      "dayIndex": 8,
+      "verseId": "RUT_01_16",
+      "bookUsfm": "RUT",
+      "bookNumber": 8,
+      "chapter": 1,
+      "verse": 16,
+      "referenceEn": "Ruth 1:16",
+      "referenceRu": "Руфь 1:16",
+      "cefrLevel": "A2",
+      "theme": "loyalty",
+      "focusWords": [
+        "идти́",
+        "жить",
+        "наро́д"
+      ]
+    },
+    {
+      "dayIndex": 9,
+      "verseId": "1CH_16_34",
+      "bookUsfm": "1CH",
+      "bookNumber": 13,
+      "chapter": 16,
+      "verse": 34,
+      "referenceEn": "1 Chronicles 16:34",
+      "referenceRu": "1 Паралипоменон 16:34",
+      "cefrLevel": "A1",
+      "theme": "gratitude",
+      "focusWords": [
+        "благодари́ть",
+        "благ",
+        "ми́лость"
+      ]
+    },
+    {
+      "dayIndex": 10,
+      "verseId": "NEH_08_10",
+      "bookUsfm": "NEH",
+      "bookNumber": 16,
+      "chapter": 8,
+      "verse": 10,
+      "referenceEn": "Nehemiah 8:10",
+      "referenceRu": "Неемия 8:10",
+      "cefrLevel": "A2",
+      "theme": "joy",
+      "focusWords": [
+        "ра́дость",
+        "си́ла",
+        "кре́пость"
+      ]
+    },
+    {
+      "dayIndex": 11,
+      "verseId": "PSA_01_01",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 1,
+      "verse": 1,
+      "referenceEn": "Psalm 1:1",
+      "referenceRu": "Псалом 1:1",
+      "cefrLevel": "A2",
+      "theme": "wisdom",
+      "focusWords": [
+        "блаже́нный",
+        "сове́т",
+        "путь"
+      ]
+    },
+    {
+      "dayIndex": 12,
+      "verseId": "PSA_16_08",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 16,
+      "verse": 8,
+      "referenceEn": "Psalm 16:8",
+      "referenceRu": "Псалом 16:8",
+      "cefrLevel": "A1",
+      "theme": "trust",
+      "focusWords": [
+        "всегда́",
+        "ря́дом"
+      ]
+    },
+    {
+      "dayIndex": 13,
+      "verseId": "PSA_19_01",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 19,
+      "verse": 1,
+      "referenceEn": "Psalm 19:1",
+      "referenceRu": "Псалом 19:1",
+      "cefrLevel": "A2",
+      "theme": "creation",
+      "focusWords": [
+        "небеса́",
+        "сла́ва",
+        "де́ло"
+      ]
+    },
+    {
+      "dayIndex": 14,
+      "verseId": "PSA_19_14",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 19,
+      "verse": 14,
+      "referenceEn": "Psalm 19:14",
+      "referenceRu": "Псалом 19:14",
+      "cefrLevel": "A2",
+      "theme": "prayer",
+      "focusWords": [
+        "сло́во",
+        "уста́",
+        "се́рдце"
+      ]
+    },
+    {
+      "dayIndex": 15,
+      "verseId": "PSA_23_01",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 23,
+      "verse": 1,
+      "referenceEn": "Psalm 23:1",
+      "referenceRu": "Псалом 23:1",
+      "cefrLevel": "A1",
+      "theme": "trust",
+      "focusWords": [
+        "Госпо́дь",
+        "па́стырь",
+        "нужда́ться"
+      ]
+    },
+    {
+      "dayIndex": 16,
+      "verseId": "PSA_23_04",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 23,
+      "verse": 4,
+      "referenceEn": "Psalm 23:4",
+      "referenceRu": "Псалом 23:4",
+      "cefrLevel": "A2",
+      "theme": "courage",
+      "focusWords": [
+        "доли́на",
+        "тень",
+        "зло"
+      ]
+    },
+    {
+      "dayIndex": 17,
+      "verseId": "PSA_27_01",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 27,
+      "verse": 1,
+      "referenceEn": "Psalm 27:1",
+      "referenceRu": "Псалом 27:1",
+      "cefrLevel": "A1",
+      "theme": "light",
+      "focusWords": [
+        "свет",
+        "спасе́ние",
+        "боя́ться"
+      ]
+    },
+    {
+      "dayIndex": 18,
+      "verseId": "PSA_27_14",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 27,
+      "verse": 14,
+      "referenceEn": "Psalm 27:14",
+      "referenceRu": "Псалом 27:14",
+      "cefrLevel": "A2",
+      "theme": "patience",
+      "focusWords": [
+        "ждать",
+        "наде́яться",
+        "се́рдце"
+      ]
+    },
+    {
+      "dayIndex": 19,
+      "verseId": "PSA_28_07",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 28,
+      "verse": 7,
+      "referenceEn": "Psalm 28:7",
+      "referenceRu": "Псалом 28:7",
+      "cefrLevel": "A2",
+      "theme": "strength",
+      "focusWords": [
+        "щит",
+        "си́ла",
+        "пе́сня"
+      ]
+    },
+    {
+      "dayIndex": 20,
+      "verseId": "PSA_34_08",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 34,
+      "verse": 8,
+      "referenceEn": "Psalm 34:8",
+      "referenceRu": "Псалом 34:8",
+      "cefrLevel": "A2",
+      "theme": "trust",
+      "focusWords": [
+        "уви́деть",
+        "благ",
+        "блаже́нный"
+      ]
+    },
+    {
+      "dayIndex": 21,
+      "verseId": "PSA_34_18",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 34,
+      "verse": 18,
+      "referenceEn": "Psalm 34:18",
+      "referenceRu": "Псалом 34:18",
+      "cefrLevel": "A2",
+      "theme": "comfort",
+      "focusWords": [
+        "бли́зкий",
+        "се́рдце",
+        "спасти́"
+      ]
+    },
+    {
+      "dayIndex": 22,
+      "verseId": "PSA_37_04",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 37,
+      "verse": 4,
+      "referenceEn": "Psalm 37:4",
+      "referenceRu": "Псалом 37:4",
+      "cefrLevel": "A2",
+      "theme": "joy",
+      "focusWords": [
+        "ра́дость",
+        "жела́ние",
+        "се́рдце"
+      ]
+    },
+    {
+      "dayIndex": 23,
+      "verseId": "PSA_37_05",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 37,
+      "verse": 5,
+      "referenceEn": "Psalm 37:5",
+      "referenceRu": "Псалом 37:5",
+      "cefrLevel": "A2",
+      "theme": "guidance",
+      "focusWords": [
+        "путь",
+        "дове́рить",
+        "де́йствовать"
+      ]
+    },
+    {
+      "dayIndex": 24,
+      "verseId": "PSA_46_01",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 46,
+      "verse": 1,
+      "referenceEn": "Psalm 46:1",
+      "referenceRu": "Псалом 46:1",
+      "cefrLevel": "A1",
+      "theme": "strength",
+      "focusWords": [
+        "прибе́жище",
+        "си́ла",
+        "по́мощь"
+      ]
+    },
+    {
+      "dayIndex": 25,
+      "verseId": "PSA_46_10",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 46,
+      "verse": 10,
+      "referenceEn": "Psalm 46:10",
+      "referenceRu": "Псалом 46:10",
+      "cefrLevel": "A1",
+      "theme": "peace",
+      "focusWords": [
+        "останови́ться",
+        "позна́ть",
+        "Бог"
+      ]
+    },
+    {
+      "dayIndex": 26,
+      "verseId": "PSA_51_10",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 51,
+      "verse": 10,
+      "referenceEn": "Psalm 51:10",
+      "referenceRu": "Псалом 51:10",
+      "cefrLevel": "A2",
+      "theme": "renewal",
+      "focusWords": [
+        "чи́стый",
+        "се́рдце",
+        "обнови́ть"
+      ]
+    },
+    {
+      "dayIndex": 27,
+      "verseId": "PSA_56_03",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 56,
+      "verse": 3,
+      "referenceEn": "Psalm 56:3",
+      "referenceRu": "Псалом 56:3",
+      "cefrLevel": "A1",
+      "theme": "courage",
+      "focusWords": [
+        "страх",
+        "наде́яться"
+      ]
+    },
+    {
+      "dayIndex": 28,
+      "verseId": "PSA_62_01",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 62,
+      "verse": 1,
+      "referenceEn": "Psalm 62:1",
+      "referenceRu": "Псалом 62:1",
+      "cefrLevel": "A1",
+      "theme": "peace",
+      "focusWords": [
+        "душа́",
+        "тишина́",
+        "спасе́ние"
+      ]
+    },
+    {
+      "dayIndex": 29,
+      "verseId": "PSA_90_12",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 90,
+      "verse": 12,
+      "referenceEn": "Psalm 90:12",
+      "referenceRu": "Псалом 90:12",
+      "cefrLevel": "A2",
+      "theme": "wisdom",
+      "focusWords": [
+        "научи́ть",
+        "день",
+        "му́дрый"
+      ]
+    },
+    {
+      "dayIndex": 30,
+      "verseId": "PSA_91_01",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 91,
+      "verse": 1,
+      "referenceEn": "Psalm 91:1",
+      "referenceRu": "Псалом 91:1",
+      "cefrLevel": "A2",
+      "theme": "protection",
+      "focusWords": [
+        "кров",
+        "тень",
+        "жизнь"
+      ]
+    },
+    {
+      "dayIndex": 31,
+      "verseId": "PSA_100_05",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 100,
+      "verse": 5,
+      "referenceEn": "Psalm 100:5",
+      "referenceRu": "Псалом 100:5",
+      "cefrLevel": "A1",
+      "theme": "faithfulness",
+      "focusWords": [
+        "благ",
+        "ми́лость",
+        "и́стина"
+      ]
+    },
+    {
+      "dayIndex": 32,
+      "verseId": "PSA_103_01",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 103,
+      "verse": 1,
+      "referenceEn": "Psalm 103:1",
+      "referenceRu": "Псалом 103:1",
+      "cefrLevel": "A1",
+      "theme": "praise",
+      "focusWords": [
+        "благослови́ть",
+        "душа́",
+        "свято́й"
+      ]
+    },
+    {
+      "dayIndex": 33,
+      "verseId": "PSA_118_24",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 118,
+      "verse": 24,
+      "referenceEn": "Psalm 118:24",
+      "referenceRu": "Псалом 118:24",
+      "cefrLevel": "A1",
+      "theme": "joy",
+      "focusWords": [
+        "день",
+        "ра́доваться",
+        "весели́ться"
+      ]
+    },
+    {
+      "dayIndex": 34,
+      "verseId": "PSA_119_11",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 119,
+      "verse": 11,
+      "referenceEn": "Psalm 119:11",
+      "referenceRu": "Псалом 119:11",
+      "cefrLevel": "A1",
+      "theme": "word",
+      "focusWords": [
+        "се́рдце",
+        "храни́ть",
+        "сло́во"
+      ]
+    },
+    {
+      "dayIndex": 35,
+      "verseId": "PSA_119_105",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 119,
+      "verse": 105,
+      "referenceEn": "Psalm 119:105",
+      "referenceRu": "Псалом 119:105",
+      "cefrLevel": "A1",
+      "theme": "guidance",
+      "focusWords": [
+        "свети́льник",
+        "нога́",
+        "путь"
+      ]
+    },
+    {
+      "dayIndex": 36,
+      "verseId": "PSA_121_01",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 121,
+      "verse": 1,
+      "referenceEn": "Psalm 121:1",
+      "referenceRu": "Псалом 121:1",
+      "cefrLevel": "A1",
+      "theme": "help",
+      "focusWords": [
+        "глаза́",
+        "гора́",
+        "по́мощь"
+      ]
+    },
+    {
+      "dayIndex": 37,
+      "verseId": "PSA_121_02",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 121,
+      "verse": 2,
+      "referenceEn": "Psalm 121:2",
+      "referenceRu": "Псалом 121:2",
+      "cefrLevel": "A1",
+      "theme": "help",
+      "focusWords": [
+        "по́мощь",
+        "сотвори́ть",
+        "не́бо"
+      ]
+    },
+    {
+      "dayIndex": 38,
+      "verseId": "PSA_139_14",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 139,
+      "verse": 14,
+      "referenceEn": "Psalm 139:14",
+      "referenceRu": "Псалом 139:14",
+      "cefrLevel": "B1",
+      "theme": "identity",
+      "focusWords": [
+        "сла́вить",
+        "ди́вный",
+        "де́ло"
+      ]
+    },
+    {
+      "dayIndex": 39,
+      "verseId": "PSA_145_18",
+      "bookUsfm": "PSA",
+      "bookNumber": 19,
+      "chapter": 145,
+      "verse": 18,
+      "referenceEn": "Psalm 145:18",
+      "referenceRu": "Псалом 145:18",
+      "cefrLevel": "A2",
+      "theme": "prayer",
+      "focusWords": [
+        "бли́зкий",
+        "призыва́ть",
+        "и́стина"
+      ]
+    },
+    {
+      "dayIndex": 40,
+      "verseId": "PRO_03_05",
+      "bookUsfm": "PRO",
+      "bookNumber": 20,
+      "chapter": 3,
+      "verse": 5,
+      "referenceEn": "Proverbs 3:5",
+      "referenceRu": "Притчи 3:5",
+      "cefrLevel": "A2",
+      "theme": "trust",
+      "focusWords": [
+        "наде́яться",
+        "се́рдце",
+        "ра́зум"
+      ]
+    },
+    {
+      "dayIndex": 41,
+      "verseId": "PRO_03_06",
+      "bookUsfm": "PRO",
+      "bookNumber": 20,
+      "chapter": 3,
+      "verse": 6,
+      "referenceEn": "Proverbs 3:6",
+      "referenceRu": "Притчи 3:6",
+      "cefrLevel": "A2",
+      "theme": "guidance",
+      "focusWords": [
+        "путь",
+        "знать",
+        "напра́вить"
+      ]
+    },
+    {
+      "dayIndex": 42,
+      "verseId": "PRO_04_23",
+      "bookUsfm": "PRO",
+      "bookNumber": 20,
+      "chapter": 4,
+      "verse": 23,
+      "referenceEn": "Proverbs 4:23",
+      "referenceRu": "Притчи 4:23",
+      "cefrLevel": "A2",
+      "theme": "wisdom",
+      "focusWords": [
+        "храни́ть",
+        "се́рдце",
+        "исто́чник"
+      ]
+    },
+    {
+      "dayIndex": 43,
+      "verseId": "PRO_10_12",
+      "bookUsfm": "PRO",
+      "bookNumber": 20,
+      "chapter": 10,
+      "verse": 12,
+      "referenceEn": "Proverbs 10:12",
+      "referenceRu": "Притчи 10:12",
+      "cefrLevel": "A2",
+      "theme": "love",
+      "focusWords": [
+        "не́нависть",
+        "любо́вь",
+        "грех"
+      ]
+    },
+    {
+      "dayIndex": 44,
+      "verseId": "PRO_15_01",
+      "bookUsfm": "PRO",
+      "bookNumber": 20,
+      "chapter": 15,
+      "verse": 1,
+      "referenceEn": "Proverbs 15:1",
+      "referenceRu": "Притчи 15:1",
+      "cefrLevel": "A2",
+      "theme": "speech",
+      "focusWords": [
+        "кро́ткий",
+        "отве́т",
+        "гнев"
+      ]
+    },
+    {
+      "dayIndex": 45,
+      "verseId": "PRO_16_09",
+      "bookUsfm": "PRO",
+      "bookNumber": 20,
+      "chapter": 16,
+      "verse": 9,
+      "referenceEn": "Proverbs 16:9",
+      "referenceRu": "Притчи 16:9",
+      "cefrLevel": "A2",
+      "theme": "guidance",
+      "focusWords": [
+        "се́рдце",
+        "путь",
+        "шаг"
+      ]
+    },
+    {
+      "dayIndex": 46,
+      "verseId": "PRO_17_17",
+      "bookUsfm": "PRO",
+      "bookNumber": 20,
+      "chapter": 17,
+      "verse": 17,
+      "referenceEn": "Proverbs 17:17",
+      "referenceRu": "Притчи 17:17",
+      "cefrLevel": "A1",
+      "theme": "friendship",
+      "focusWords": [
+        "друг",
+        "люби́ть",
+        "брат",
+        "беда́"
+      ]
+    },
+    {
+      "dayIndex": 47,
+      "verseId": "PRO_17_22",
+      "bookUsfm": "PRO",
+      "bookNumber": 20,
+      "chapter": 17,
+      "verse": 22,
+      "referenceEn": "Proverbs 17:22",
+      "referenceRu": "Притчи 17:22",
+      "cefrLevel": "A2",
+      "theme": "joy",
+      "focusWords": [
+        "весёлый",
+        "се́рдце",
+        "лека́рство"
+      ]
+    },
+    {
+      "dayIndex": 48,
+      "verseId": "PRO_18_10",
+      "bookUsfm": "PRO",
+      "bookNumber": 20,
+      "chapter": 18,
+      "verse": 10,
+      "referenceEn": "Proverbs 18:10",
+      "referenceRu": "Притчи 18:10",
+      "cefrLevel": "A2",
+      "theme": "protection",
+      "focusWords": [
+        "и́мя",
+        "кре́пкий",
+        "ба́шня"
+      ]
+    },
+    {
+      "dayIndex": 49,
+      "verseId": "PRO_27_17",
+      "bookUsfm": "PRO",
+      "bookNumber": 20,
+      "chapter": 27,
+      "verse": 17,
+      "referenceEn": "Proverbs 27:17",
+      "referenceRu": "Притчи 27:17",
+      "cefrLevel": "A2",
+      "theme": "friendship",
+      "focusWords": [
+        "желе́зо",
+        "челове́к",
+        "друг"
+      ]
+    },
+    {
+      "dayIndex": 50,
+      "verseId": "ECC_03_01",
+      "bookUsfm": "ECC",
+      "bookNumber": 21,
+      "chapter": 3,
+      "verse": 1,
+      "referenceEn": "Ecclesiastes 3:1",
+      "referenceRu": "Екклесиаст 3:1",
+      "cefrLevel": "A1",
+      "theme": "time",
+      "focusWords": [
+        "вре́мя",
+        "де́ло",
+        "не́бо"
+      ]
+    },
+    {
+      "dayIndex": 51,
+      "verseId": "ISA_26_03",
+      "bookUsfm": "ISA",
+      "bookNumber": 23,
+      "chapter": 26,
+      "verse": 3,
+      "referenceEn": "Isaiah 26:3",
+      "referenceRu": "Исаия 26:3",
+      "cefrLevel": "B1",
+      "theme": "peace",
+      "focusWords": [
+        "твёрдый",
+        "мир",
+        "храни́ть"
+      ]
+    },
+    {
+      "dayIndex": 52,
+      "verseId": "ISA_40_08",
+      "bookUsfm": "ISA",
+      "bookNumber": 23,
+      "chapter": 40,
+      "verse": 8,
+      "referenceEn": "Isaiah 40:8",
+      "referenceRu": "Исаия 40:8",
+      "cefrLevel": "A2",
+      "theme": "word",
+      "focusWords": [
+        "трава́",
+        "цвето́к",
+        "сло́во",
+        "ве́чно"
+      ]
+    },
+    {
+      "dayIndex": 53,
+      "verseId": "ISA_40_31",
+      "bookUsfm": "ISA",
+      "bookNumber": 23,
+      "chapter": 40,
+      "verse": 31,
+      "referenceEn": "Isaiah 40:31",
+      "referenceRu": "Исаия 40:31",
+      "cefrLevel": "B1",
+      "theme": "strength",
+      "focusWords": [
+        "си́ла",
+        "кры́лья",
+        "орёл"
+      ]
+    },
+    {
+      "dayIndex": 54,
+      "verseId": "ISA_41_10",
+      "bookUsfm": "ISA",
+      "bookNumber": 23,
+      "chapter": 41,
+      "verse": 10,
+      "referenceEn": "Isaiah 41:10",
+      "referenceRu": "Исаия 41:10",
+      "cefrLevel": "A2",
+      "theme": "courage",
+      "focusWords": [
+        "боя́ться",
+        "укрепи́ть",
+        "помо́чь"
+      ]
+    },
+    {
+      "dayIndex": 55,
+      "verseId": "ISA_43_02",
+      "bookUsfm": "ISA",
+      "bookNumber": 23,
+      "chapter": 43,
+      "verse": 2,
+      "referenceEn": "Isaiah 43:2",
+      "referenceRu": "Исаия 43:2",
+      "cefrLevel": "B1",
+      "theme": "protection",
+      "focusWords": [
+        "вода́",
+        "река́",
+        "ого́нь"
+      ]
+    },
+    {
+      "dayIndex": 56,
+      "verseId": "JER_29_11",
+      "bookUsfm": "JER",
+      "bookNumber": 24,
+      "chapter": 29,
+      "verse": 11,
+      "referenceEn": "Jeremiah 29:11",
+      "referenceRu": "Иеремия 29:11",
+      "cefrLevel": "A2",
+      "theme": "hope",
+      "focusWords": [
+        "знать",
+        "мир",
+        "бу́дущее",
+        "наде́жда"
+      ]
+    },
+    {
+      "dayIndex": 57,
+      "verseId": "JER_33_03",
+      "bookUsfm": "JER",
+      "bookNumber": 24,
+      "chapter": 33,
+      "verse": 3,
+      "referenceEn": "Jeremiah 33:3",
+      "referenceRu": "Иеремия 33:3",
+      "cefrLevel": "A2",
+      "theme": "prayer",
+      "focusWords": [
+        "воззва́ть",
+        "отве́тить",
+        "вели́кий"
+      ]
+    },
+    {
+      "dayIndex": 58,
+      "verseId": "LAM_03_22",
+      "bookUsfm": "LAM",
+      "bookNumber": 25,
+      "chapter": 3,
+      "verse": 22,
+      "referenceEn": "Lamentations 3:22",
+      "referenceRu": "Плач Иеремии 3:22",
+      "cefrLevel": "B1",
+      "theme": "mercy",
+      "focusWords": [
+        "ми́лость",
+        "милосе́рдие"
+      ]
+    },
+    {
+      "dayIndex": 59,
+      "verseId": "MIC_06_08",
+      "bookUsfm": "MIC",
+      "bookNumber": 33,
+      "chapter": 6,
+      "verse": 8,
+      "referenceEn": "Micah 6:8",
+      "referenceRu": "Михей 6:8",
+      "cefrLevel": "B1",
+      "theme": "justice",
+      "focusWords": [
+        "добро́",
+        "справедли́вость",
+        "смире́нно"
+      ]
+    },
+    {
+      "dayIndex": 60,
+      "verseId": "MAT_05_03",
+      "bookUsfm": "MAT",
+      "bookNumber": 40,
+      "chapter": 5,
+      "verse": 3,
+      "referenceEn": "Matthew 5:3",
+      "referenceRu": "Матфея 5:3",
+      "cefrLevel": "A2",
+      "theme": "humility",
+      "focusWords": [
+        "блаже́нный",
+        "дух",
+        "ца́рство"
+      ]
+    },
+    {
+      "dayIndex": 61,
+      "verseId": "MAT_05_08",
+      "bookUsfm": "MAT",
+      "bookNumber": 40,
+      "chapter": 5,
+      "verse": 8,
+      "referenceEn": "Matthew 5:8",
+      "referenceRu": "Матфея 5:8",
+      "cefrLevel": "A1",
+      "theme": "purity",
+      "focusWords": [
+        "чи́стый",
+        "се́рдце",
+        "уви́деть"
+      ]
+    },
+    {
+      "dayIndex": 62,
+      "verseId": "MAT_05_09",
+      "bookUsfm": "MAT",
+      "bookNumber": 40,
+      "chapter": 5,
+      "verse": 9,
+      "referenceEn": "Matthew 5:9",
+      "referenceRu": "Матфея 5:9",
+      "cefrLevel": "A2",
+      "theme": "peace",
+      "focusWords": [
+        "блаже́нный",
+        "миротво́рец",
+        "сын"
+      ]
+    },
+    {
+      "dayIndex": 63,
+      "verseId": "MAT_05_14",
+      "bookUsfm": "MAT",
+      "bookNumber": 40,
+      "chapter": 5,
+      "verse": 14,
+      "referenceEn": "Matthew 5:14",
+      "referenceRu": "Матфея 5:14",
+      "cefrLevel": "A1",
+      "theme": "light",
+      "focusWords": [
+        "свет",
+        "мир",
+        "го́род",
+        "гора́"
+      ]
+    },
+    {
+      "dayIndex": 64,
+      "verseId": "MAT_05_16",
+      "bookUsfm": "MAT",
+      "bookNumber": 40,
+      "chapter": 5,
+      "verse": 16,
+      "referenceEn": "Matthew 5:16",
+      "referenceRu": "Матфея 5:16",
+      "cefrLevel": "A2",
+      "theme": "light",
+      "focusWords": [
+        "свети́ть",
+        "до́брый",
+        "прославля́ть"
+      ]
+    },
+    {
+      "dayIndex": 65,
+      "verseId": "MAT_06_21",
+      "bookUsfm": "MAT",
+      "bookNumber": 40,
+      "chapter": 6,
+      "verse": 21,
+      "referenceEn": "Matthew 6:21",
+      "referenceRu": "Матфея 6:21",
+      "cefrLevel": "A1",
+      "theme": "values",
+      "focusWords": [
+        "где",
+        "сокро́вище",
+        "се́рдце"
+      ]
+    },
+    {
+      "dayIndex": 66,
+      "verseId": "MAT_06_33",
+      "bookUsfm": "MAT",
+      "bookNumber": 40,
+      "chapter": 6,
+      "verse": 33,
+      "referenceEn": "Matthew 6:33",
+      "referenceRu": "Матфея 6:33",
+      "cefrLevel": "A2",
+      "theme": "priorities",
+      "focusWords": [
+        "иска́ть",
+        "ца́рство",
+        "пра́вда"
+      ]
+    },
+    {
+      "dayIndex": 67,
+      "verseId": "MAT_06_34",
+      "bookUsfm": "MAT",
+      "bookNumber": 40,
+      "chapter": 6,
+      "verse": 34,
+      "referenceEn": "Matthew 6:34",
+      "referenceRu": "Матфея 6:34",
+      "cefrLevel": "A2",
+      "theme": "peace",
+      "focusWords": [
+        "за́втра",
+        "забо́та",
+        "день"
+      ]
+    },
+    {
+      "dayIndex": 68,
+      "verseId": "MAT_07_07",
+      "bookUsfm": "MAT",
+      "bookNumber": 40,
+      "chapter": 7,
+      "verse": 7,
+      "referenceEn": "Matthew 7:7",
+      "referenceRu": "Матфея 7:7",
+      "cefrLevel": "A1",
+      "theme": "prayer",
+      "focusWords": [
+        "проси́ть",
+        "иска́ть",
+        "стуча́ть"
+      ]
+    },
+    {
+      "dayIndex": 69,
+      "verseId": "MAT_11_28",
+      "bookUsfm": "MAT",
+      "bookNumber": 40,
+      "chapter": 11,
+      "verse": 28,
+      "referenceEn": "Matthew 11:28",
+      "referenceRu": "Матфея 11:28",
+      "cefrLevel": "A2",
+      "theme": "rest",
+      "focusWords": [
+        "прийти́",
+        "уста́вший",
+        "поко́й"
+      ]
+    },
+    {
+      "dayIndex": 70,
+      "verseId": "MAT_19_26",
+      "bookUsfm": "MAT",
+      "bookNumber": 40,
+      "chapter": 19,
+      "verse": 26,
+      "referenceEn": "Matthew 19:26",
+      "referenceRu": "Матфея 19:26",
+      "cefrLevel": "A1",
+      "theme": "faith",
+      "focusWords": [
+        "челове́к",
+        "возмо́жно"
+      ]
+    },
+    {
+      "dayIndex": 71,
+      "verseId": "MRK_09_23",
+      "bookUsfm": "MRK",
+      "bookNumber": 41,
+      "chapter": 9,
+      "verse": 23,
+      "referenceEn": "Mark 9:23",
+      "referenceRu": "Марка 9:23",
+      "cefrLevel": "A2",
+      "theme": "faith",
+      "focusWords": [
+        "ве́ровать",
+        "возмо́жно"
+      ]
+    },
+    {
+      "dayIndex": 72,
+      "verseId": "MRK_10_45",
+      "bookUsfm": "MRK",
+      "bookNumber": 41,
+      "chapter": 10,
+      "verse": 45,
+      "referenceEn": "Mark 10:45",
+      "referenceRu": "Марка 10:45",
+      "cefrLevel": "A2",
+      "theme": "service",
+      "focusWords": [
+        "прийти́",
+        "служи́ть",
+        "отда́ть"
+      ]
+    },
+    {
+      "dayIndex": 73,
+      "verseId": "LUK_01_37",
+      "bookUsfm": "LUK",
+      "bookNumber": 42,
+      "chapter": 1,
+      "verse": 37,
+      "referenceEn": "Luke 1:37",
+      "referenceRu": "Луки 1:37",
+      "cefrLevel": "A1",
+      "theme": "faith",
+      "focusWords": [
+        "сло́во",
+        "невозмо́жный"
+      ]
+    },
+    {
+      "dayIndex": 74,
+      "verseId": "LUK_06_31",
+      "bookUsfm": "LUK",
+      "bookNumber": 42,
+      "chapter": 6,
+      "verse": 31,
+      "referenceEn": "Luke 6:31",
+      "referenceRu": "Луки 6:31",
+      "cefrLevel": "A1",
+      "theme": "kindness",
+      "focusWords": [
+        "хоте́ть",
+        "лю́ди",
+        "де́лать"
+      ]
+    },
+    {
+      "dayIndex": 75,
+      "verseId": "JHN_01_01",
+      "bookUsfm": "JHN",
+      "bookNumber": 43,
+      "chapter": 1,
+      "verse": 1,
+      "referenceEn": "John 1:1",
+      "referenceRu": "Иоанна 1:1",
+      "cefrLevel": "A1",
+      "theme": "word",
+      "focusWords": [
+        "нача́ло",
+        "сло́во",
+        "Бог"
+      ]
+    },
+    {
+      "dayIndex": 76,
+      "verseId": "JHN_01_05",
+      "bookUsfm": "JHN",
+      "bookNumber": 43,
+      "chapter": 1,
+      "verse": 5,
+      "referenceEn": "John 1:5",
+      "referenceRu": "Иоанна 1:5",
+      "cefrLevel": "A1",
+      "theme": "light",
+      "focusWords": [
+        "свет",
+        "тьма",
+        "свети́ть"
+      ]
+    },
+    {
+      "dayIndex": 77,
+      "verseId": "JHN_03_16",
+      "bookUsfm": "JHN",
+      "bookNumber": 43,
+      "chapter": 3,
+      "verse": 16,
+      "referenceEn": "John 3:16",
+      "referenceRu": "Иоанна 3:16",
+      "cefrLevel": "A2",
+      "theme": "love",
+      "focusWords": [
+        "люби́ть",
+        "мир",
+        "ве́чный",
+        "жизнь"
+      ]
+    },
+    {
+      "dayIndex": 78,
+      "verseId": "JHN_08_12",
+      "bookUsfm": "JHN",
+      "bookNumber": 43,
+      "chapter": 8,
+      "verse": 12,
+      "referenceEn": "John 8:12",
+      "referenceRu": "Иоанна 8:12",
+      "cefrLevel": "A1",
+      "theme": "light",
+      "focusWords": [
+        "свет",
+        "мир",
+        "ходи́ть",
+        "тьма"
+      ]
+    },
+    {
+      "dayIndex": 79,
+      "verseId": "JHN_08_32",
+      "bookUsfm": "JHN",
+      "bookNumber": 43,
+      "chapter": 8,
+      "verse": 32,
+      "referenceEn": "John 8:32",
+      "referenceRu": "Иоанна 8:32",
+      "cefrLevel": "A2",
+      "theme": "truth",
+      "focusWords": [
+        "позна́ть",
+        "и́стина",
+        "свобо́дный"
+      ]
+    },
+    {
+      "dayIndex": 80,
+      "verseId": "JHN_10_11",
+      "bookUsfm": "JHN",
+      "bookNumber": 43,
+      "chapter": 10,
+      "verse": 11,
+      "referenceEn": "John 10:11",
+      "referenceRu": "Иоанна 10:11",
+      "cefrLevel": "A1",
+      "theme": "care",
+      "focusWords": [
+        "до́брый",
+        "па́стырь",
+        "жизнь"
+      ]
+    },
+    {
+      "dayIndex": 81,
+      "verseId": "JHN_13_34",
+      "bookUsfm": "JHN",
+      "bookNumber": 43,
+      "chapter": 13,
+      "verse": 34,
+      "referenceEn": "John 13:34",
+      "referenceRu": "Иоанна 13:34",
+      "cefrLevel": "A1",
+      "theme": "love",
+      "focusWords": [
+        "но́вый",
+        "за́поведь",
+        "люби́ть"
+      ]
+    },
+    {
+      "dayIndex": 82,
+      "verseId": "JHN_14_06",
+      "bookUsfm": "JHN",
+      "bookNumber": 43,
+      "chapter": 14,
+      "verse": 6,
+      "referenceEn": "John 14:6",
+      "referenceRu": "Иоанна 14:6",
+      "cefrLevel": "A1",
+      "theme": "truth",
+      "focusWords": [
+        "путь",
+        "и́стина",
+        "жизнь"
+      ]
+    },
+    {
+      "dayIndex": 83,
+      "verseId": "JHN_14_27",
+      "bookUsfm": "JHN",
+      "bookNumber": 43,
+      "chapter": 14,
+      "verse": 27,
+      "referenceEn": "John 14:27",
+      "referenceRu": "Иоанна 14:27",
+      "cefrLevel": "A2",
+      "theme": "peace",
+      "focusWords": [
+        "мир",
+        "оставля́ть",
+        "се́рдце"
+      ]
+    },
+    {
+      "dayIndex": 84,
+      "verseId": "JHN_15_05",
+      "bookUsfm": "JHN",
+      "bookNumber": 43,
+      "chapter": 15,
+      "verse": 5,
+      "referenceEn": "John 15:5",
+      "referenceRu": "Иоанна 15:5",
+      "cefrLevel": "A2",
+      "theme": "growth",
+      "focusWords": [
+        "лоза́",
+        "ветвь",
+        "плод"
+      ]
+    },
+    {
+      "dayIndex": 85,
+      "verseId": "JHN_16_33",
+      "bookUsfm": "JHN",
+      "bookNumber": 43,
+      "chapter": 16,
+      "verse": 33,
+      "referenceEn": "John 16:33",
+      "referenceRu": "Иоанна 16:33",
+      "cefrLevel": "A2",
+      "theme": "courage",
+      "focusWords": [
+        "мир",
+        "скорбь",
+        "победи́ть"
+      ]
+    },
+    {
+      "dayIndex": 86,
+      "verseId": "ROM_08_28",
+      "bookUsfm": "ROM",
+      "bookNumber": 45,
+      "chapter": 8,
+      "verse": 28,
+      "referenceEn": "Romans 8:28",
+      "referenceRu": "Римлянам 8:28",
+      "cefrLevel": "B1",
+      "theme": "trust",
+      "focusWords": [
+        "знать",
+        "лю́бящий",
+        "бла́го"
+      ]
+    },
+    {
+      "dayIndex": 87,
+      "verseId": "ROM_12_02",
+      "bookUsfm": "ROM",
+      "bookNumber": 45,
+      "chapter": 12,
+      "verse": 2,
+      "referenceEn": "Romans 12:2",
+      "referenceRu": "Римлянам 12:2",
+      "cefrLevel": "B1",
+      "theme": "renewal",
+      "focusWords": [
+        "обновле́ние",
+        "ум",
+        "во́ля"
+      ]
+    },
+    {
+      "dayIndex": 88,
+      "verseId": "ROM_12_12",
+      "bookUsfm": "ROM",
+      "bookNumber": 45,
+      "chapter": 12,
+      "verse": 12,
+      "referenceEn": "Romans 12:12",
+      "referenceRu": "Римлянам 12:12",
+      "cefrLevel": "A2",
+      "theme": "hope",
+      "focusWords": [
+        "ра́доваться",
+        "наде́жда",
+        "терпели́вый"
+      ]
+    },
+    {
+      "dayIndex": 89,
+      "verseId": "ROM_12_21",
+      "bookUsfm": "ROM",
+      "bookNumber": 45,
+      "chapter": 12,
+      "verse": 21,
+      "referenceEn": "Romans 12:21",
+      "referenceRu": "Римлянам 12:21",
+      "cefrLevel": "A2",
+      "theme": "kindness",
+      "focusWords": [
+        "побежда́ть",
+        "зло",
+        "добро́"
+      ]
+    },
+    {
+      "dayIndex": 90,
+      "verseId": "ROM_15_13",
+      "bookUsfm": "ROM",
+      "bookNumber": 45,
+      "chapter": 15,
+      "verse": 13,
+      "referenceEn": "Romans 15:13",
+      "referenceRu": "Римлянам 15:13",
+      "cefrLevel": "B1",
+      "theme": "hope",
+      "focusWords": [
+        "наде́жда",
+        "ра́дость",
+        "мир",
+        "си́ла"
+      ]
+    },
+    {
+      "dayIndex": 91,
+      "verseId": "1CO_13_04",
+      "bookUsfm": "1CO",
+      "bookNumber": 46,
+      "chapter": 13,
+      "verse": 4,
+      "referenceEn": "1 Corinthians 13:4",
+      "referenceRu": "1 Коринфянам 13:4",
+      "cefrLevel": "B1",
+      "theme": "love",
+      "focusWords": [
+        "любо́вь",
+        "милосе́рдный",
+        "зави́довать"
+      ]
+    },
+    {
+      "dayIndex": 92,
+      "verseId": "1CO_13_13",
+      "bookUsfm": "1CO",
+      "bookNumber": 46,
+      "chapter": 13,
+      "verse": 13,
+      "referenceEn": "1 Corinthians 13:13",
+      "referenceRu": "1 Коринфянам 13:13",
+      "cefrLevel": "A1",
+      "theme": "love",
+      "focusWords": [
+        "ве́ра",
+        "наде́жда",
+        "любо́вь"
+      ]
+    },
+    {
+      "dayIndex": 93,
+      "verseId": "1CO_16_14",
+      "bookUsfm": "1CO",
+      "bookNumber": 46,
+      "chapter": 16,
+      "verse": 14,
+      "referenceEn": "1 Corinthians 16:14",
+      "referenceRu": "1 Коринфянам 16:14",
+      "cefrLevel": "A1",
+      "theme": "love",
+      "focusWords": [
+        "всё",
+        "любо́вь"
+      ]
+    },
+    {
+      "dayIndex": 94,
+      "verseId": "2CO_05_07",
+      "bookUsfm": "2CO",
+      "bookNumber": 47,
+      "chapter": 5,
+      "verse": 7,
+      "referenceEn": "2 Corinthians 5:7",
+      "referenceRu": "2 Коринфянам 5:7",
+      "cefrLevel": "A1",
+      "theme": "faith",
+      "focusWords": [
+        "ходи́ть",
+        "ве́ра",
+        "ви́дение"
+      ]
+    },
+    {
+      "dayIndex": 95,
+      "verseId": "GAL_05_22",
+      "bookUsfm": "GAL",
+      "bookNumber": 48,
+      "chapter": 5,
+      "verse": 22,
+      "referenceEn": "Galatians 5:22",
+      "referenceRu": "Галатам 5:22",
+      "cefrLevel": "A2",
+      "theme": "character",
+      "focusWords": [
+        "плод",
+        "любо́вь",
+        "ра́дость",
+        "мир"
+      ]
+    },
+    {
+      "dayIndex": 96,
+      "verseId": "GAL_06_09",
+      "bookUsfm": "GAL",
+      "bookNumber": 48,
+      "chapter": 6,
+      "verse": 9,
+      "referenceEn": "Galatians 6:9",
+      "referenceRu": "Галатам 6:9",
+      "cefrLevel": "A2",
+      "theme": "perseverance",
+      "focusWords": [
+        "де́лать",
+        "добро́",
+        "вре́мя"
+      ]
+    },
+    {
+      "dayIndex": 97,
+      "verseId": "EPH_04_32",
+      "bookUsfm": "EPH",
+      "bookNumber": 49,
+      "chapter": 4,
+      "verse": 32,
+      "referenceEn": "Ephesians 4:32",
+      "referenceRu": "Ефесянам 4:32",
+      "cefrLevel": "A2",
+      "theme": "forgiveness",
+      "focusWords": [
+        "до́брый",
+        "сострада́тельный",
+        "проща́ть"
+      ]
+    },
+    {
+      "dayIndex": 98,
+      "verseId": "PHP_04_04",
+      "bookUsfm": "PHP",
+      "bookNumber": 50,
+      "chapter": 4,
+      "verse": 4,
+      "referenceEn": "Philippians 4:4",
+      "referenceRu": "Филиппийцам 4:4",
+      "cefrLevel": "A1",
+      "theme": "joy",
+      "focusWords": [
+        "ра́доваться",
+        "всегда́"
+      ]
+    },
+    {
+      "dayIndex": 99,
+      "verseId": "PHP_04_06",
+      "bookUsfm": "PHP",
+      "bookNumber": 50,
+      "chapter": 4,
+      "verse": 6,
+      "referenceEn": "Philippians 4:6",
+      "referenceRu": "Филиппийцам 4:6",
+      "cefrLevel": "A2",
+      "theme": "peace",
+      "focusWords": [
+        "забо́титься",
+        "моли́тва",
+        "благодаре́ние"
+      ]
+    },
+    {
+      "dayIndex": 100,
+      "verseId": "PHP_04_13",
+      "bookUsfm": "PHP",
+      "bookNumber": 50,
+      "chapter": 4,
+      "verse": 13,
+      "referenceEn": "Philippians 4:13",
+      "referenceRu": "Филиппийцам 4:13",
+      "cefrLevel": "A1",
+      "theme": "strength",
+      "focusWords": [
+        "мочь",
+        "укрепля́ть"
+      ]
+    },
+    {
+      "dayIndex": 101,
+      "verseId": "COL_03_23",
+      "bookUsfm": "COL",
+      "bookNumber": 51,
+      "chapter": 3,
+      "verse": 23,
+      "referenceEn": "Colossians 3:23",
+      "referenceRu": "Колоссянам 3:23",
+      "cefrLevel": "A2",
+      "theme": "diligence",
+      "focusWords": [
+        "де́лать",
+        "душа́"
+      ]
+    },
+    {
+      "dayIndex": 102,
+      "verseId": "1TH_05_16",
+      "bookUsfm": "1TH",
+      "bookNumber": 52,
+      "chapter": 5,
+      "verse": 16,
+      "referenceEn": "1 Thessalonians 5:16",
+      "referenceRu": "1 Фессалоникийцам 5:16",
+      "cefrLevel": "A1",
+      "theme": "joy",
+      "focusWords": [
+        "всегда́",
+        "ра́доваться"
+      ]
+    },
+    {
+      "dayIndex": 103,
+      "verseId": "1TH_05_18",
+      "bookUsfm": "1TH",
+      "bookNumber": 52,
+      "chapter": 5,
+      "verse": 18,
+      "referenceEn": "1 Thessalonians 5:18",
+      "referenceRu": "1 Фессалоникийцам 5:18",
+      "cefrLevel": "A1",
+      "theme": "gratitude",
+      "focusWords": [
+        "благодари́ть",
+        "во́ля"
+      ]
+    },
+    {
+      "dayIndex": 104,
+      "verseId": "HEB_11_01",
+      "bookUsfm": "HEB",
+      "bookNumber": 58,
+      "chapter": 11,
+      "verse": 1,
+      "referenceEn": "Hebrews 11:1",
+      "referenceRu": "Евреям 11:1",
+      "cefrLevel": "B1",
+      "theme": "faith",
+      "focusWords": [
+        "ве́ра",
+        "уве́ренность",
+        "неви́димый"
+      ]
+    },
+    {
+      "dayIndex": 105,
+      "verseId": "JAS_01_05",
+      "bookUsfm": "JAS",
+      "bookNumber": 59,
+      "chapter": 1,
+      "verse": 5,
+      "referenceEn": "James 1:5",
+      "referenceRu": "Иакова 1:5",
+      "cefrLevel": "A2",
+      "theme": "wisdom",
+      "focusWords": [
+        "му́дрость",
+        "проси́ть",
+        "просто́й"
+      ]
+    },
+    {
+      "dayIndex": 106,
+      "verseId": "JAS_01_19",
+      "bookUsfm": "JAS",
+      "bookNumber": 59,
+      "chapter": 1,
+      "verse": 19,
+      "referenceEn": "James 1:19",
+      "referenceRu": "Иакова 1:19",
+      "cefrLevel": "A2",
+      "theme": "speech",
+      "focusWords": [
+        "слы́шать",
+        "говори́ть",
+        "гнев"
+      ]
+    },
+    {
+      "dayIndex": 107,
+      "verseId": "1PE_05_07",
+      "bookUsfm": "1PE",
+      "bookNumber": 60,
+      "chapter": 5,
+      "verse": 7,
+      "referenceEn": "1 Peter 5:7",
+      "referenceRu": "1 Петра 5:7",
+      "cefrLevel": "A2",
+      "theme": "peace",
+      "focusWords": [
+        "забо́та",
+        "пе́чься"
+      ]
+    },
+    {
+      "dayIndex": 108,
+      "verseId": "1JN_04_08",
+      "bookUsfm": "1JN",
+      "bookNumber": 62,
+      "chapter": 4,
+      "verse": 8,
+      "referenceEn": "1 John 4:8",
+      "referenceRu": "1 Иоанна 4:8",
+      "cefrLevel": "A1",
+      "theme": "love",
+      "focusWords": [
+        "люби́ть",
+        "позна́ть",
+        "любо́вь"
+      ]
+    },
+    {
+      "dayIndex": 109,
+      "verseId": "1JN_04_18",
+      "bookUsfm": "1JN",
+      "bookNumber": 62,
+      "chapter": 4,
+      "verse": 18,
+      "referenceEn": "1 John 4:18",
+      "referenceRu": "1 Иоанна 4:18",
+      "cefrLevel": "A2",
+      "theme": "love",
+      "focusWords": [
+        "любо́вь",
+        "страх",
+        "соверше́нный"
+      ]
+    },
+    {
+      "dayIndex": 110,
+      "verseId": "REV_21_05",
+      "bookUsfm": "REV",
+      "bookNumber": 66,
+      "chapter": 21,
+      "verse": 5,
+      "referenceEn": "Revelation 21:5",
+      "referenceRu": "Откровение 21:5",
+      "cefrLevel": "A1",
+      "theme": "renewal",
+      "focusWords": [
+        "твори́ть",
+        "но́вый"
+      ]
+    }
+  ]
+}

@@ -3,8 +3,8 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'glass_tokens.dart';
 
-/// Typography helpers pairing crisp UI sans-serif with expressive Scripture serif
-/// supporting Cyrillic combining acute stress marks (`\u0301`).
+/// Typography helpers pairing warm rounded UI headings/buttons (`Nunito`)
+/// with crisp, legible Cyrillic Scripture text (`Rubik`) supporting `\u0301`.
 abstract final class AppTypography {
   static TextStyle scriptureStyle({
     double fontSize = 20,
@@ -13,7 +13,7 @@ abstract final class AppTypography {
     double height = 1.55,
     double letterSpacing = 0.0,
   }) {
-    return GoogleFonts.notoSerif(
+    return GoogleFonts.rubik(
       fontSize: fontSize,
       fontWeight: fontWeight,
       color: color,
@@ -24,11 +24,11 @@ abstract final class AppTypography {
 
   static TextStyle uiHeading({
     double fontSize = 22,
-    FontWeight fontWeight = FontWeight.w700,
+    FontWeight fontWeight = FontWeight.w800,
     Color? color,
-    double letterSpacing = -0.3,
+    double letterSpacing = -0.2,
   }) {
-    return GoogleFonts.plusJakartaSans(
+    return GoogleFonts.nunito(
       fontSize: fontSize,
       fontWeight: fontWeight,
       color: color,
@@ -63,7 +63,7 @@ abstract final class AppTheme {
       extensions: [glass],
     );
 
-    final textTheme = GoogleFonts.plusJakartaSansTextTheme(
+    final textTheme = GoogleFonts.nunitoTextTheme(
       baseTheme.textTheme,
     ).apply(
       bodyColor: glass.textPrimary,

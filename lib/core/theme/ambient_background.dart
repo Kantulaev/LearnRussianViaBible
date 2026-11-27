@@ -104,7 +104,20 @@ class _AmbientBackgroundState extends State<AmbientBackground>
                       dyAmp: -22,
                       phaseOffset: 2.8,
                       color: glass.meshAmber
-                          .withValues(alpha: glass.isDark ? 0.24 : 0.54),
+                          .withValues(alpha: glass.isDark ? 0.28 : 0.58),
+                    ),
+                    _AnimatedMeshBlob(
+                      controller: _controller,
+                      baseLeft: w * 0.12 - size * 0.45,
+                      baseTop: h * 0.68 - size * 0.45,
+                      diameter: size * 0.9,
+                      dxAmp: -18,
+                      dyAmp: 18,
+                      phaseOffset: 4.1,
+                      color: (glass.isDark
+                              ? const Color(0xFFEC4899)
+                              : const Color(0xFFFBCFE8))
+                          .withValues(alpha: glass.isDark ? 0.18 : 0.48),
                     ),
                   ],
                 );

@@ -1,0 +1,2349 @@
+{
+  "version": "1.0.0",
+  "targetLanguage": "ru",
+  "bridgeLanguage": "en",
+  "rootCount": 45,
+  "totalWords": 225,
+  "roots": [
+    {
+      "rootId": "svet",
+      "rootDisplay": "-СВЕТ-",
+      "coreMeaning": "light / shine",
+      "matchPatterns": [
+        "свет",
+        "свещ",
+        "свеч"
+      ],
+      "familyMembers": [
+        {
+          "word": "свет",
+          "stressed": "свет",
+          "partOfSpeech": "noun",
+          "transliteration": "svet",
+          "englishMeaning": "light",
+          "morphemeBreakdown": "свет"
+        },
+        {
+          "word": "светить",
+          "stressed": "свети́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "svetít'",
+          "englishMeaning": "to shine, give light",
+          "morphemeBreakdown": "свет + и + ть"
+        },
+        {
+          "word": "светильник",
+          "stressed": "свети́льник",
+          "partOfSpeech": "noun",
+          "transliteration": "svetíl'nik",
+          "englishMeaning": "lamp, lampstand",
+          "morphemeBreakdown": "свет + и + ль + ник"
+        },
+        {
+          "word": "светлый",
+          "stressed": "све́тлый",
+          "partOfSpeech": "adjective",
+          "transliteration": "svétlyy",
+          "englishMeaning": "bright, radiant",
+          "morphemeBreakdown": "свет + л + ый"
+        },
+        {
+          "word": "просвещать",
+          "stressed": "просвеща́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "prosveshchát'",
+          "englishMeaning": "to enlighten, illuminate",
+          "morphemeBreakdown": "про + свещ + а + ть"
+        }
+      ]
+    },
+    {
+      "rootId": "blag",
+      "rootDisplay": "-БЛАГ-",
+      "coreMeaning": "good / blessing",
+      "matchPatterns": [
+        "благ",
+        "блаж"
+      ],
+      "familyMembers": [
+        {
+          "word": "благо",
+          "stressed": "бла́го",
+          "partOfSpeech": "noun",
+          "transliteration": "blágo",
+          "englishMeaning": "good, welfare, benefit",
+          "morphemeBreakdown": "благ + о"
+        },
+        {
+          "word": "благодать",
+          "stressed": "благода́ть",
+          "partOfSpeech": "noun",
+          "transliteration": "blagodát'",
+          "englishMeaning": "grace (good-giving)",
+          "morphemeBreakdown": "благ + о + да + ть"
+        },
+        {
+          "word": "благословить",
+          "stressed": "благослови́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "blagoslovít'",
+          "englishMeaning": "to bless (good-word)",
+          "morphemeBreakdown": "благ + о + слов + и + ть"
+        },
+        {
+          "word": "благодарить",
+          "stressed": "благодари́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "blagodarít'",
+          "englishMeaning": "to thank",
+          "morphemeBreakdown": "благ + о + дар + и + ть"
+        },
+        {
+          "word": "блаженный",
+          "stressed": "блаже́нный",
+          "partOfSpeech": "adjective",
+          "transliteration": "blazhénnyy",
+          "englishMeaning": "blessed, deeply joyful",
+          "morphemeBreakdown": "блаж + енн + ый"
+        }
+      ]
+    },
+    {
+      "rootId": "tvor",
+      "rootDisplay": "-ТВОР-",
+      "coreMeaning": "create / make / do",
+      "matchPatterns": [
+        "твор",
+        "твар"
+      ],
+      "familyMembers": [
+        {
+          "word": "творить",
+          "stressed": "твори́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "tvorít'",
+          "englishMeaning": "to create, to do",
+          "morphemeBreakdown": "твор + и + ть"
+        },
+        {
+          "word": "сотворить",
+          "stressed": "сотвори́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "sotvorít'",
+          "englishMeaning": "to create (completed)",
+          "morphemeBreakdown": "со + твор + и + ть"
+        },
+        {
+          "word": "Творец",
+          "stressed": "Творе́ц",
+          "partOfSpeech": "noun",
+          "transliteration": "Tvoréts",
+          "englishMeaning": "Creator",
+          "morphemeBreakdown": "твор + ец"
+        },
+        {
+          "word": "творение",
+          "stressed": "творе́ние",
+          "partOfSpeech": "noun",
+          "transliteration": "tvoréniye",
+          "englishMeaning": "creation, creature",
+          "morphemeBreakdown": "твор + ени + е"
+        },
+        {
+          "word": "благотворительность",
+          "stressed": "благотвори́тельность",
+          "partOfSpeech": "noun",
+          "transliteration": "blagotvorítel'nost'",
+          "englishMeaning": "charity (good-doing)",
+          "morphemeBreakdown": "благ + о + твор + и + тельн + ость"
+        }
+      ]
+    },
+    {
+      "rootId": "zhiv",
+      "rootDisplay": "-ЖИВ- / -ЖИЗН-",
+      "coreMeaning": "live / life",
+      "matchPatterns": [
+        "жив",
+        "жизн",
+        "жит"
+      ],
+      "familyMembers": [
+        {
+          "word": "жить",
+          "stressed": "жить",
+          "partOfSpeech": "verb",
+          "transliteration": "zhit'",
+          "englishMeaning": "to live",
+          "morphemeBreakdown": "жи + ть"
+        },
+        {
+          "word": "жизнь",
+          "stressed": "жизнь",
+          "partOfSpeech": "noun",
+          "transliteration": "zhizn'",
+          "englishMeaning": "life",
+          "morphemeBreakdown": "жи + знь"
+        },
+        {
+          "word": "живой",
+          "stressed": "живо́й",
+          "partOfSpeech": "adjective",
+          "transliteration": "zhivóy",
+          "englishMeaning": "living, alive",
+          "morphemeBreakdown": "жив + ой"
+        },
+        {
+          "word": "животное",
+          "stressed": "живо́тное",
+          "partOfSpeech": "noun",
+          "transliteration": "zhivótnoye",
+          "englishMeaning": "animal, living creature",
+          "morphemeBreakdown": "жив + отн + ое"
+        },
+        {
+          "word": "оживить",
+          "stressed": "оживи́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "ozhivít'",
+          "englishMeaning": "to revive, bring to life",
+          "morphemeBreakdown": "о + жив + и + ть"
+        }
+      ]
+    },
+    {
+      "rootId": "lyub",
+      "rootDisplay": "-ЛЮБ-",
+      "coreMeaning": "love / dear",
+      "matchPatterns": [
+        "люб",
+        "любл"
+      ],
+      "familyMembers": [
+        {
+          "word": "любовь",
+          "stressed": "любо́вь",
+          "partOfSpeech": "noun",
+          "transliteration": "lyubóv'",
+          "englishMeaning": "love",
+          "morphemeBreakdown": "люб + овь"
+        },
+        {
+          "word": "любить",
+          "stressed": "люби́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "lyubít'",
+          "englishMeaning": "to love",
+          "morphemeBreakdown": "люб + и + ть"
+        },
+        {
+          "word": "возлюбленный",
+          "stressed": "возлю́бленный",
+          "partOfSpeech": "adjective",
+          "transliteration": "vozlyúblennyy",
+          "englishMeaning": "beloved",
+          "morphemeBreakdown": "воз + любл + енн + ый"
+        },
+        {
+          "word": "полюбить",
+          "stressed": "полюби́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "polyubít'",
+          "englishMeaning": "to come to love",
+          "morphemeBreakdown": "по + люб + и + ть"
+        },
+        {
+          "word": "миролюбивый",
+          "stressed": "миролюби́вый",
+          "partOfSpeech": "adjective",
+          "transliteration": "mirolyubívyy",
+          "englishMeaning": "peace-loving",
+          "morphemeBreakdown": "мир + о + люб + ив + ый"
+        }
+      ]
+    },
+    {
+      "rootId": "mir",
+      "rootDisplay": "-МИР-",
+      "coreMeaning": "peace / world",
+      "matchPatterns": [
+        "мир"
+      ],
+      "familyMembers": [
+        {
+          "word": "мир",
+          "stressed": "мир",
+          "partOfSpeech": "noun",
+          "transliteration": "mir",
+          "englishMeaning": "peace; world",
+          "morphemeBreakdown": "мир"
+        },
+        {
+          "word": "мирный",
+          "stressed": "ми́рный",
+          "partOfSpeech": "adjective",
+          "transliteration": "mírnyy",
+          "englishMeaning": "peaceful",
+          "morphemeBreakdown": "мир + н + ый"
+        },
+        {
+          "word": "миротворец",
+          "stressed": "миротво́рец",
+          "partOfSpeech": "noun",
+          "transliteration": "mirotvórets",
+          "englishMeaning": "peacemaker",
+          "morphemeBreakdown": "мир + о + твор + ец"
+        },
+        {
+          "word": "примирение",
+          "stressed": "примире́ние",
+          "partOfSpeech": "noun",
+          "transliteration": "primiréniye",
+          "englishMeaning": "reconciliation",
+          "morphemeBreakdown": "при + мир + ени + е"
+        },
+        {
+          "word": "смирение",
+          "stressed": "смире́ние",
+          "partOfSpeech": "noun",
+          "transliteration": "smiréniye",
+          "englishMeaning": "humility, meekness",
+          "morphemeBreakdown": "с + мир + ени + е"
+        }
+      ]
+    },
+    {
+      "rootId": "slov",
+      "rootDisplay": "-СЛОВ-",
+      "coreMeaning": "word / speech",
+      "matchPatterns": [
+        "слов"
+      ],
+      "familyMembers": [
+        {
+          "word": "слово",
+          "stressed": "сло́во",
+          "partOfSpeech": "noun",
+          "transliteration": "slóvo",
+          "englishMeaning": "word (Logos)",
+          "morphemeBreakdown": "слов + о"
+        },
+        {
+          "word": "словарь",
+          "stressed": "слова́рь",
+          "partOfSpeech": "noun",
+          "transliteration": "slovár'",
+          "englishMeaning": "dictionary",
+          "morphemeBreakdown": "слов + арь"
+        },
+        {
+          "word": "пословица",
+          "stressed": "посло́вица",
+          "partOfSpeech": "noun",
+          "transliteration": "poslóvitsa",
+          "englishMeaning": "proverb, saying",
+          "morphemeBreakdown": "по + слов + иц + а"
+        },
+        {
+          "word": "благословение",
+          "stressed": "благослове́ние",
+          "partOfSpeech": "noun",
+          "transliteration": "blagoslovéniye",
+          "englishMeaning": "blessing",
+          "morphemeBreakdown": "благ + о + слов + ени + е"
+        },
+        {
+          "word": "злословить",
+          "stressed": "злосло́вить",
+          "partOfSpeech": "verb",
+          "transliteration": "zloslóvit'",
+          "englishMeaning": "to slander, speak evil",
+          "morphemeBreakdown": "зл + о + слов + и + ть"
+        }
+      ]
+    },
+    {
+      "rootId": "prav",
+      "rootDisplay": "-ПРАВ-",
+      "coreMeaning": "right / straight / just",
+      "matchPatterns": [
+        "прав"
+      ],
+      "familyMembers": [
+        {
+          "word": "правда",
+          "stressed": "пра́вда",
+          "partOfSpeech": "noun",
+          "transliteration": "právda",
+          "englishMeaning": "truth, justice",
+          "morphemeBreakdown": "прав + д + а"
+        },
+        {
+          "word": "праведный",
+          "stressed": "пра́ведный",
+          "partOfSpeech": "adjective",
+          "transliteration": "právednyy",
+          "englishMeaning": "righteous, just",
+          "morphemeBreakdown": "прав + едн + ый"
+        },
+        {
+          "word": "оправдать",
+          "stressed": "оправда́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "opravdát'",
+          "englishMeaning": "to justify, acquit",
+          "morphemeBreakdown": "о + прав + д + а + ть"
+        },
+        {
+          "word": "правильный",
+          "stressed": "пра́вильный",
+          "partOfSpeech": "adjective",
+          "transliteration": "právil'nyy",
+          "englishMeaning": "correct, right",
+          "morphemeBreakdown": "прав + иль + н + ый"
+        },
+        {
+          "word": "направить",
+          "stressed": "напра́вить",
+          "partOfSpeech": "verb",
+          "transliteration": "naprávit'",
+          "englishMeaning": "to direct, guide",
+          "morphemeBreakdown": "на + прав + и + ть"
+        }
+      ]
+    },
+    {
+      "rootId": "ver",
+      "rootDisplay": "-ВЕР-",
+      "coreMeaning": "faith / trust / true",
+      "matchPatterns": [
+        "вера",
+        "веры",
+        "вере",
+        "веру",
+        "верой",
+        "верить",
+        "верую",
+        "верует",
+        "верн",
+        "довер",
+        "невер"
+      ],
+      "familyMembers": [
+        {
+          "word": "вера",
+          "stressed": "ве́ра",
+          "partOfSpeech": "noun",
+          "transliteration": "véra",
+          "englishMeaning": "faith, belief",
+          "morphemeBreakdown": "вер + а"
+        },
+        {
+          "word": "верить",
+          "stressed": "ве́рить",
+          "partOfSpeech": "verb",
+          "transliteration": "vérit'",
+          "englishMeaning": "to believe, trust",
+          "morphemeBreakdown": "вер + и + ть"
+        },
+        {
+          "word": "верный",
+          "stressed": "ве́рный",
+          "partOfSpeech": "adjective",
+          "transliteration": "vérnyy",
+          "englishMeaning": "faithful, true",
+          "morphemeBreakdown": "вер + н + ый"
+        },
+        {
+          "word": "доверие",
+          "stressed": "дове́рие",
+          "partOfSpeech": "noun",
+          "transliteration": "dovériye",
+          "englishMeaning": "trust, confidence",
+          "morphemeBreakdown": "до + вер + и + е"
+        },
+        {
+          "word": "неверие",
+          "stressed": "неве́рие",
+          "partOfSpeech": "noun",
+          "transliteration": "nevériye",
+          "englishMeaning": "unbelief, doubt",
+          "morphemeBreakdown": "не + вер + и + е"
+        }
+      ]
+    },
+    {
+      "rootId": "spas",
+      "rootDisplay": "-СПАС-",
+      "coreMeaning": "save / rescue",
+      "matchPatterns": [
+        "спас"
+      ],
+      "familyMembers": [
+        {
+          "word": "спасти",
+          "stressed": "спасти́",
+          "partOfSpeech": "verb",
+          "transliteration": "spastí",
+          "englishMeaning": "to save, rescue",
+          "morphemeBreakdown": "спас + ти"
+        },
+        {
+          "word": "спасение",
+          "stressed": "спасе́ние",
+          "partOfSpeech": "noun",
+          "transliteration": "spaséniye",
+          "englishMeaning": "salvation",
+          "morphemeBreakdown": "спас + ени + е"
+        },
+        {
+          "word": "Спаситель",
+          "stressed": "Спаси́тель",
+          "partOfSpeech": "noun",
+          "transliteration": "Spasítel'",
+          "englishMeaning": "Savior",
+          "morphemeBreakdown": "спас + и + тель"
+        },
+        {
+          "word": "спасибо",
+          "stressed": "спаси́бо",
+          "partOfSpeech": "interjection",
+          "transliteration": "spasíbo",
+          "englishMeaning": "thank you ('God save')",
+          "morphemeBreakdown": "спас + и + бо(г)"
+        },
+        {
+          "word": "спасительный",
+          "stressed": "спаси́тельный",
+          "partOfSpeech": "adjective",
+          "transliteration": "spasítel'nyy",
+          "englishMeaning": "saving, life-giving",
+          "morphemeBreakdown": "спас + и + тельн + ый"
+        }
+      ]
+    },
+    {
+      "rootId": "svyat",
+      "rootDisplay": "-СВЯТ- / -СВЯЩ-",
+      "coreMeaning": "holy / sacred",
+      "matchPatterns": [
+        "свят",
+        "свящ"
+      ],
+      "familyMembers": [
+        {
+          "word": "святой",
+          "stressed": "свято́й",
+          "partOfSpeech": "adjective",
+          "transliteration": "svyatóy",
+          "englishMeaning": "holy, saint",
+          "morphemeBreakdown": "свят + ой"
+        },
+        {
+          "word": "святость",
+          "stressed": "свя́тость",
+          "partOfSpeech": "noun",
+          "transliteration": "svyátost'",
+          "englishMeaning": "holiness",
+          "morphemeBreakdown": "свят + ость"
+        },
+        {
+          "word": "священник",
+          "stressed": "свяще́нник",
+          "partOfSpeech": "noun",
+          "transliteration": "svyashchénnik",
+          "englishMeaning": "priest",
+          "morphemeBreakdown": "свящ + енн + ик"
+        },
+        {
+          "word": "освятить",
+          "stressed": "освяти́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "osvyatít'",
+          "englishMeaning": "to sanctify",
+          "morphemeBreakdown": "о + свят + и + ть"
+        },
+        {
+          "word": "святилище",
+          "stressed": "святи́лище",
+          "partOfSpeech": "noun",
+          "transliteration": "svyatílishche",
+          "englishMeaning": "sanctuary",
+          "morphemeBreakdown": "свят + и + лищ + е"
+        }
+      ]
+    },
+    {
+      "rootId": "dukh",
+      "rootDisplay": "-ДУХ- / -ДУШ-",
+      "coreMeaning": "spirit / breath / soul",
+      "matchPatterns": [
+        "дух",
+        "душ",
+        "дыш",
+        "дых"
+      ],
+      "familyMembers": [
+        {
+          "word": "дух",
+          "stressed": "дух",
+          "partOfSpeech": "noun",
+          "transliteration": "dukh",
+          "englishMeaning": "spirit, Spirit",
+          "morphemeBreakdown": "дух"
+        },
+        {
+          "word": "душа",
+          "stressed": "душа́",
+          "partOfSpeech": "noun",
+          "transliteration": "dushá",
+          "englishMeaning": "soul",
+          "morphemeBreakdown": "душ + а"
+        },
+        {
+          "word": "духовный",
+          "stressed": "духо́вный",
+          "partOfSpeech": "adjective",
+          "transliteration": "dukhóvnyy",
+          "englishMeaning": "spiritual",
+          "morphemeBreakdown": "дух + овн + ый"
+        },
+        {
+          "word": "дыхание",
+          "stressed": "дыха́ние",
+          "partOfSpeech": "noun",
+          "transliteration": "dykhániye",
+          "englishMeaning": "breath",
+          "morphemeBreakdown": "дых + ани + е"
+        },
+        {
+          "word": "вдохновение",
+          "stressed": "вдохнове́ние",
+          "partOfSpeech": "noun",
+          "transliteration": "vdokhnovéniye",
+          "englishMeaning": "inspiration",
+          "morphemeBreakdown": "в + дох + нов + ени + е"
+        }
+      ]
+    },
+    {
+      "rootId": "serd",
+      "rootDisplay": "-СЕРД-",
+      "coreMeaning": "heart / core",
+      "matchPatterns": [
+        "серд",
+        "сердеч"
+      ],
+      "familyMembers": [
+        {
+          "word": "сердце",
+          "stressed": "се́рдце",
+          "partOfSpeech": "noun",
+          "transliteration": "sérdtse",
+          "englishMeaning": "heart",
+          "morphemeBreakdown": "серд + ц + е"
+        },
+        {
+          "word": "милосердие",
+          "stressed": "милосе́рдие",
+          "partOfSpeech": "noun",
+          "transliteration": "milosérdiye",
+          "englishMeaning": "mercy, compassion",
+          "morphemeBreakdown": "мил + о + серд + и + е"
+        },
+        {
+          "word": "усердие",
+          "stressed": "усе́рдие",
+          "partOfSpeech": "noun",
+          "transliteration": "usérdiye",
+          "englishMeaning": "zeal, diligence",
+          "morphemeBreakdown": "у + серд + и + е"
+        },
+        {
+          "word": "сердечный",
+          "stressed": "серде́чный",
+          "partOfSpeech": "adjective",
+          "transliteration": "serdéchnyy",
+          "englishMeaning": "heartfelt",
+          "morphemeBreakdown": "сердеч + н + ый"
+        },
+        {
+          "word": "чистосердечный",
+          "stressed": "чистосерде́чный",
+          "partOfSpeech": "adjective",
+          "transliteration": "chistoserdéchnyy",
+          "englishMeaning": "pure-hearted",
+          "morphemeBreakdown": "чист + о + сердеч + н + ый"
+        }
+      ]
+    },
+    {
+      "rootId": "zna",
+      "rootDisplay": "-ЗНА-",
+      "coreMeaning": "know / recognize",
+      "matchPatterns": [
+        "знат",
+        "знаю",
+        "знае",
+        "знан",
+        "позна",
+        "призна",
+        "знаме"
+      ],
+      "familyMembers": [
+        {
+          "word": "знать",
+          "stressed": "знать",
+          "partOfSpeech": "verb",
+          "transliteration": "znat'",
+          "englishMeaning": "to know",
+          "morphemeBreakdown": "зна + ть"
+        },
+        {
+          "word": "знание",
+          "stressed": "зна́ние",
+          "partOfSpeech": "noun",
+          "transliteration": "znániye",
+          "englishMeaning": "knowledge",
+          "morphemeBreakdown": "зна + ни + е"
+        },
+        {
+          "word": "познать",
+          "stressed": "позна́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "poznát'",
+          "englishMeaning": "to come to know deeply",
+          "morphemeBreakdown": "по + зна + ть"
+        },
+        {
+          "word": "знамение",
+          "stressed": "зна́мение",
+          "partOfSpeech": "noun",
+          "transliteration": "známeniye",
+          "englishMeaning": "sign, miracle",
+          "morphemeBreakdown": "зна + мени + е"
+        },
+        {
+          "word": "признать",
+          "stressed": "призна́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "priznát'",
+          "englishMeaning": "to acknowledge, confess",
+          "morphemeBreakdown": "при + зна + ть"
+        }
+      ]
+    },
+    {
+      "rootId": "uch",
+      "rootDisplay": "-УЧ-",
+      "coreMeaning": "teach / learn",
+      "matchPatterns": [
+        "учит",
+        "учен",
+        "учу",
+        "учат",
+        "науч",
+        "поуч"
+      ],
+      "familyMembers": [
+        {
+          "word": "учить",
+          "stressed": "учи́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "uchít'",
+          "englishMeaning": "to teach; to learn",
+          "morphemeBreakdown": "уч + и + ть"
+        },
+        {
+          "word": "Учитель",
+          "stressed": "Учи́тель",
+          "partOfSpeech": "noun",
+          "transliteration": "Uchítel'",
+          "englishMeaning": "Teacher, Rabbi",
+          "morphemeBreakdown": "уч + и + тель"
+        },
+        {
+          "word": "ученик",
+          "stressed": "учени́к",
+          "partOfSpeech": "noun",
+          "transliteration": "ucheník",
+          "englishMeaning": "disciple, student",
+          "morphemeBreakdown": "уч + ен + ик"
+        },
+        {
+          "word": "учение",
+          "stressed": "уче́ние",
+          "partOfSpeech": "noun",
+          "transliteration": "uchéniye",
+          "englishMeaning": "teaching, doctrine",
+          "morphemeBreakdown": "уч + ени + е"
+        },
+        {
+          "word": "научить",
+          "stressed": "научи́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "nauchít'",
+          "englishMeaning": "to teach (completed)",
+          "morphemeBreakdown": "на + уч + и + ть"
+        }
+      ]
+    },
+    {
+      "rootId": "vid",
+      "rootDisplay": "-ВИД-",
+      "coreMeaning": "see / sight",
+      "matchPatterns": [
+        "вид",
+        "виж",
+        "свидет"
+      ],
+      "familyMembers": [
+        {
+          "word": "видеть",
+          "stressed": "ви́деть",
+          "partOfSpeech": "verb",
+          "transliteration": "vídet'",
+          "englishMeaning": "to see",
+          "morphemeBreakdown": "вид + е + ть"
+        },
+        {
+          "word": "увидеть",
+          "stressed": "уви́деть",
+          "partOfSpeech": "verb",
+          "transliteration": "uvídet'",
+          "englishMeaning": "to catch sight of",
+          "morphemeBreakdown": "у + вид + е + ть"
+        },
+        {
+          "word": "видение",
+          "stressed": "виде́ние",
+          "partOfSpeech": "noun",
+          "transliteration": "vidéniye",
+          "englishMeaning": "vision",
+          "morphemeBreakdown": "вид + ени + е"
+        },
+        {
+          "word": "свидетель",
+          "stressed": "свиде́тель",
+          "partOfSpeech": "noun",
+          "transliteration": "svidétel'",
+          "englishMeaning": "witness",
+          "morphemeBreakdown": "с + вид + е + тель"
+        },
+        {
+          "word": "невидимый",
+          "stressed": "неви́димый",
+          "partOfSpeech": "adjective",
+          "transliteration": "nevídimyy",
+          "englishMeaning": "invisible, unseen",
+          "morphemeBreakdown": "не + вид + им + ый"
+        }
+      ]
+    },
+    {
+      "rootId": "slysh",
+      "rootDisplay": "-СЛЫШ- / -СЛУШ-",
+      "coreMeaning": "hear / listen / obey",
+      "matchPatterns": [
+        "слыш",
+        "слуш",
+        "слух",
+        "послуш"
+      ],
+      "familyMembers": [
+        {
+          "word": "слышать",
+          "stressed": "слы́шать",
+          "partOfSpeech": "verb",
+          "transliteration": "slýshat'",
+          "englishMeaning": "to hear",
+          "morphemeBreakdown": "слыш + а + ть"
+        },
+        {
+          "word": "слушать",
+          "stressed": "слу́шать",
+          "partOfSpeech": "verb",
+          "transliteration": "slúshat'",
+          "englishMeaning": "to listen",
+          "morphemeBreakdown": "слуш + а + ть"
+        },
+        {
+          "word": "услышать",
+          "stressed": "услы́шать",
+          "partOfSpeech": "verb",
+          "transliteration": "uslýshat'",
+          "englishMeaning": "to hear (and answer)",
+          "morphemeBreakdown": "у + слыш + а + ть"
+        },
+        {
+          "word": "послушание",
+          "stressed": "послуша́ние",
+          "partOfSpeech": "noun",
+          "transliteration": "poslushániye",
+          "englishMeaning": "obedience",
+          "morphemeBreakdown": "по + слуш + ани + е"
+        },
+        {
+          "word": "слух",
+          "stressed": "слух",
+          "partOfSpeech": "noun",
+          "transliteration": "slukh",
+          "englishMeaning": "hearing; report",
+          "morphemeBreakdown": "слух"
+        }
+      ]
+    },
+    {
+      "rootId": "dar",
+      "rootDisplay": "-ДАР-",
+      "coreMeaning": "gift / bestow",
+      "matchPatterns": [
+        "дар"
+      ],
+      "familyMembers": [
+        {
+          "word": "дар",
+          "stressed": "дар",
+          "partOfSpeech": "noun",
+          "transliteration": "dar",
+          "englishMeaning": "gift, spiritual gift",
+          "morphemeBreakdown": "дар"
+        },
+        {
+          "word": "дарить",
+          "stressed": "дари́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "darít'",
+          "englishMeaning": "to give as a gift",
+          "morphemeBreakdown": "дар + и + ть"
+        },
+        {
+          "word": "подарок",
+          "stressed": "пода́рок",
+          "partOfSpeech": "noun",
+          "transliteration": "podárok",
+          "englishMeaning": "present, gift",
+          "morphemeBreakdown": "по + дар + ок"
+        },
+        {
+          "word": "даром",
+          "stressed": "да́ром",
+          "partOfSpeech": "adverb",
+          "transliteration": "dárom",
+          "englishMeaning": "freely, without cost",
+          "morphemeBreakdown": "дар + ом"
+        },
+        {
+          "word": "благодарность",
+          "stressed": "благода́рность",
+          "partOfSpeech": "noun",
+          "transliteration": "blagodárnost'",
+          "englishMeaning": "gratitude, thanksgiving",
+          "morphemeBreakdown": "благ + о + дар + н + ость"
+        }
+      ]
+    },
+    {
+      "rootId": "sil",
+      "rootDisplay": "-СИЛ-",
+      "coreMeaning": "power / strength",
+      "matchPatterns": [
+        "сил",
+        "бессил",
+        "усил"
+      ],
+      "familyMembers": [
+        {
+          "word": "сила",
+          "stressed": "си́ла",
+          "partOfSpeech": "noun",
+          "transliteration": "síla",
+          "englishMeaning": "power, strength, might",
+          "morphemeBreakdown": "сил + а"
+        },
+        {
+          "word": "сильный",
+          "stressed": "си́льный",
+          "partOfSpeech": "adjective",
+          "transliteration": "síl'nyy",
+          "englishMeaning": "strong, mighty",
+          "morphemeBreakdown": "сил + ьн + ый"
+        },
+        {
+          "word": "всесильный",
+          "stressed": "всеси́льный",
+          "partOfSpeech": "adjective",
+          "transliteration": "vsesíl'nyy",
+          "englishMeaning": "almighty",
+          "morphemeBreakdown": "вс + е + сил + ьн + ый"
+        },
+        {
+          "word": "усилие",
+          "stressed": "уси́лие",
+          "partOfSpeech": "noun",
+          "transliteration": "usíliye",
+          "englishMeaning": "effort, exertion",
+          "morphemeBreakdown": "у + сил + и + е"
+        },
+        {
+          "word": "бессильный",
+          "stressed": "бесси́льный",
+          "partOfSpeech": "adjective",
+          "transliteration": "bessíl'nyy",
+          "englishMeaning": "powerless, weak",
+          "morphemeBreakdown": "бес + сил + ьн + ый"
+        }
+      ]
+    },
+    {
+      "rootId": "grekh",
+      "rootDisplay": "-ГРЕХ- / -ГРЕШ-",
+      "coreMeaning": "sin",
+      "matchPatterns": [
+        "грех",
+        "греш",
+        "согреш",
+        "безгреш"
+      ],
+      "familyMembers": [
+        {
+          "word": "грех",
+          "stressed": "грех",
+          "partOfSpeech": "noun",
+          "transliteration": "grekh",
+          "englishMeaning": "sin",
+          "morphemeBreakdown": "грех"
+        },
+        {
+          "word": "грешник",
+          "stressed": "гре́шник",
+          "partOfSpeech": "noun",
+          "transliteration": "gréshnik",
+          "englishMeaning": "sinner",
+          "morphemeBreakdown": "греш + н + ик"
+        },
+        {
+          "word": "согрешить",
+          "stressed": "согреши́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "sogreshít'",
+          "englishMeaning": "to commit a sin",
+          "morphemeBreakdown": "со + греш + и + ть"
+        },
+        {
+          "word": "грешный",
+          "stressed": "гре́шный",
+          "partOfSpeech": "adjective",
+          "transliteration": "gréshnyy",
+          "englishMeaning": "sinful",
+          "morphemeBreakdown": "греш + н + ый"
+        },
+        {
+          "word": "безгрешный",
+          "stressed": "безгре́шный",
+          "partOfSpeech": "adjective",
+          "transliteration": "bezgréshnyy",
+          "englishMeaning": "sinless",
+          "morphemeBreakdown": "без + греш + н + ый"
+        }
+      ]
+    },
+    {
+      "rootId": "sud",
+      "rootDisplay": "-СУД-",
+      "coreMeaning": "judge / justice",
+      "matchPatterns": [
+        "суд",
+        "судь",
+        "осуд",
+        "рассуд"
+      ],
+      "familyMembers": [
+        {
+          "word": "суд",
+          "stressed": "суд",
+          "partOfSpeech": "noun",
+          "transliteration": "sud",
+          "englishMeaning": "judgment, court",
+          "morphemeBreakdown": "суд"
+        },
+        {
+          "word": "судья",
+          "stressed": "судья́",
+          "partOfSpeech": "noun",
+          "transliteration": "sud'yá",
+          "englishMeaning": "judge",
+          "morphemeBreakdown": "суд + ь + я"
+        },
+        {
+          "word": "судить",
+          "stressed": "суди́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "sudít'",
+          "englishMeaning": "to judge",
+          "morphemeBreakdown": "суд + и + ть"
+        },
+        {
+          "word": "осудить",
+          "stressed": "осуди́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "osudít'",
+          "englishMeaning": "to condemn",
+          "morphemeBreakdown": "о + суд + и + ть"
+        },
+        {
+          "word": "правосудие",
+          "stressed": "правосу́дие",
+          "partOfSpeech": "noun",
+          "transliteration": "pravosúdiye",
+          "englishMeaning": "justice",
+          "morphemeBreakdown": "прав + о + суд + и + е"
+        }
+      ]
+    },
+    {
+      "rootId": "tsar",
+      "rootDisplay": "-ЦАР-",
+      "coreMeaning": "king / reign",
+      "matchPatterns": [
+        "цар",
+        "воцар"
+      ],
+      "familyMembers": [
+        {
+          "word": "царь",
+          "stressed": "царь",
+          "partOfSpeech": "noun",
+          "transliteration": "tsar'",
+          "englishMeaning": "king (origin of Tsar)",
+          "morphemeBreakdown": "царь"
+        },
+        {
+          "word": "царство",
+          "stressed": "ца́рство",
+          "partOfSpeech": "noun",
+          "transliteration": "tsárstvo",
+          "englishMeaning": "kingdom",
+          "morphemeBreakdown": "цар + ств + о"
+        },
+        {
+          "word": "царствовать",
+          "stressed": "ца́рствовать",
+          "partOfSpeech": "verb",
+          "transliteration": "tsárstvovat'",
+          "englishMeaning": "to reign",
+          "morphemeBreakdown": "цар + ств + ова + ть"
+        },
+        {
+          "word": "царский",
+          "stressed": "ца́рский",
+          "partOfSpeech": "adjective",
+          "transliteration": "tsárskiy",
+          "englishMeaning": "royal, kingly",
+          "morphemeBreakdown": "цар + ск + ий"
+        },
+        {
+          "word": "воцариться",
+          "stressed": "воцари́ться",
+          "partOfSpeech": "verb",
+          "transliteration": "votsarít'sya",
+          "englishMeaning": "to take the throne",
+          "morphemeBreakdown": "во + цар + и + ть + ся"
+        }
+      ]
+    },
+    {
+      "rootId": "rod",
+      "rootDisplay": "-РОД- / -РОЖД-",
+      "coreMeaning": "birth / kin / people",
+      "matchPatterns": [
+        "род",
+        "рожд",
+        "народ",
+        "природ"
+      ],
+      "familyMembers": [
+        {
+          "word": "род",
+          "stressed": "род",
+          "partOfSpeech": "noun",
+          "transliteration": "rod",
+          "englishMeaning": "generation, lineage",
+          "morphemeBreakdown": "род"
+        },
+        {
+          "word": "родить",
+          "stressed": "роди́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "rodít'",
+          "englishMeaning": "to give birth",
+          "morphemeBreakdown": "род + и + ть"
+        },
+        {
+          "word": "народ",
+          "stressed": "наро́д",
+          "partOfSpeech": "noun",
+          "transliteration": "naród",
+          "englishMeaning": "people, nation",
+          "morphemeBreakdown": "на + род"
+        },
+        {
+          "word": "рождение",
+          "stressed": "рожде́ние",
+          "partOfSpeech": "noun",
+          "transliteration": "rozhdéniye",
+          "englishMeaning": "birth",
+          "morphemeBreakdown": "рожд + ени + е"
+        },
+        {
+          "word": "возрождение",
+          "stressed": "возрожде́ние",
+          "partOfSpeech": "noun",
+          "transliteration": "vozrozhdéniye",
+          "englishMeaning": "rebirth, renewal",
+          "morphemeBreakdown": "воз + рожд + ени + е"
+        }
+      ]
+    },
+    {
+      "rootId": "prost",
+      "rootDisplay": "-ПРОСТ- / -ПРОЩ-",
+      "coreMeaning": "forgive / simple",
+      "matchPatterns": [
+        "прост",
+        "прощ"
+      ],
+      "familyMembers": [
+        {
+          "word": "простить",
+          "stressed": "прости́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "prostít'",
+          "englishMeaning": "to forgive",
+          "morphemeBreakdown": "прост + и + ть"
+        },
+        {
+          "word": "прощать",
+          "stressed": "проща́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "proshchát'",
+          "englishMeaning": "to forgive (ongoing)",
+          "morphemeBreakdown": "прощ + а + ть"
+        },
+        {
+          "word": "прощение",
+          "stressed": "проще́ние",
+          "partOfSpeech": "noun",
+          "transliteration": "proshchéniye",
+          "englishMeaning": "forgiveness",
+          "morphemeBreakdown": "прощ + ени + е"
+        },
+        {
+          "word": "простой",
+          "stressed": "просто́й",
+          "partOfSpeech": "adjective",
+          "transliteration": "prostóy",
+          "englishMeaning": "simple, humble",
+          "morphemeBreakdown": "прост + ой"
+        },
+        {
+          "word": "простота",
+          "stressed": "простота́",
+          "partOfSpeech": "noun",
+          "transliteration": "prostotá",
+          "englishMeaning": "simplicity, sincerity",
+          "morphemeBreakdown": "прост + от + а"
+        }
+      ]
+    },
+    {
+      "rootId": "put",
+      "rootDisplay": "-ПУТ-",
+      "coreMeaning": "way / path / journey",
+      "matchPatterns": [
+        "пут"
+      ],
+      "familyMembers": [
+        {
+          "word": "путь",
+          "stressed": "путь",
+          "partOfSpeech": "noun",
+          "transliteration": "put'",
+          "englishMeaning": "way, path, road",
+          "morphemeBreakdown": "путь"
+        },
+        {
+          "word": "путник",
+          "stressed": "пу́тник",
+          "partOfSpeech": "noun",
+          "transliteration": "pútnik",
+          "englishMeaning": "traveler, wayfarer",
+          "morphemeBreakdown": "пут + ник"
+        },
+        {
+          "word": "путешествие",
+          "stressed": "путеше́ствие",
+          "partOfSpeech": "noun",
+          "transliteration": "puteshestviye",
+          "englishMeaning": "journey, travel",
+          "morphemeBreakdown": "пут + е + шеств + и + е"
+        },
+        {
+          "word": "спутник",
+          "stressed": "спу́тник",
+          "partOfSpeech": "noun",
+          "transliteration": "spútnik",
+          "englishMeaning": "companion on the road",
+          "morphemeBreakdown": "с + пут + ник"
+        },
+        {
+          "word": "распутье",
+          "stressed": "распу́тье",
+          "partOfSpeech": "noun",
+          "transliteration": "raspút'ye",
+          "englishMeaning": "crossroads",
+          "morphemeBreakdown": "рас + пут + ь + е"
+        }
+      ]
+    },
+    {
+      "rootId": "dom",
+      "rootDisplay": "-ДОМ-",
+      "coreMeaning": "house / home",
+      "matchPatterns": [
+        "дом"
+      ],
+      "familyMembers": [
+        {
+          "word": "дом",
+          "stressed": "дом",
+          "partOfSpeech": "noun",
+          "transliteration": "dom",
+          "englishMeaning": "house, household",
+          "morphemeBreakdown": "дом"
+        },
+        {
+          "word": "домой",
+          "stressed": "домо́й",
+          "partOfSpeech": "adverb",
+          "transliteration": "domóy",
+          "englishMeaning": "homeward",
+          "morphemeBreakdown": "дом + ой"
+        },
+        {
+          "word": "домашний",
+          "stressed": "дома́шний",
+          "partOfSpeech": "adjective",
+          "transliteration": "domáshniy",
+          "englishMeaning": "of the household",
+          "morphemeBreakdown": "дом + ашн + ий"
+        },
+        {
+          "word": "домостроитель",
+          "stressed": "домострои́тель",
+          "partOfSpeech": "noun",
+          "transliteration": "domostroítel'",
+          "englishMeaning": "steward, manager",
+          "morphemeBreakdown": "дом + о + стро + и + тель"
+        },
+        {
+          "word": "бездомный",
+          "stressed": "бездо́мный",
+          "partOfSpeech": "adjective",
+          "transliteration": "bezdómnyy",
+          "englishMeaning": "homeless",
+          "morphemeBreakdown": "без + дом + н + ый"
+        }
+      ]
+    },
+    {
+      "rootId": "slav",
+      "rootDisplay": "-СЛАВ-",
+      "coreMeaning": "glory / praise / fame",
+      "matchPatterns": [
+        "слав",
+        "прослав",
+        "бесслав"
+      ],
+      "familyMembers": [
+        {
+          "word": "слава",
+          "stressed": "сла́ва",
+          "partOfSpeech": "noun",
+          "transliteration": "sláva",
+          "englishMeaning": "glory",
+          "morphemeBreakdown": "слав + а"
+        },
+        {
+          "word": "славить",
+          "stressed": "сла́вить",
+          "partOfSpeech": "verb",
+          "transliteration": "slávit'",
+          "englishMeaning": "to praise",
+          "morphemeBreakdown": "слав + и + ть"
+        },
+        {
+          "word": "прославить",
+          "stressed": "просла́вить",
+          "partOfSpeech": "verb",
+          "transliteration": "proslávit'",
+          "englishMeaning": "to glorify",
+          "morphemeBreakdown": "про + слав + и + ть"
+        },
+        {
+          "word": "славный",
+          "stressed": "сла́вный",
+          "partOfSpeech": "adjective",
+          "transliteration": "slávnyy",
+          "englishMeaning": "glorious",
+          "morphemeBreakdown": "слав + н + ый"
+        },
+        {
+          "word": "славословие",
+          "stressed": "славосло́вие",
+          "partOfSpeech": "noun",
+          "transliteration": "slavoslóviye",
+          "englishMeaning": "doxology, song of praise",
+          "morphemeBreakdown": "слав + о + слов + и + е"
+        }
+      ]
+    },
+    {
+      "rootId": "mil",
+      "rootDisplay": "-МИЛ-",
+      "coreMeaning": "kind / mercy / dear",
+      "matchPatterns": [
+        "мил",
+        "помил"
+      ],
+      "familyMembers": [
+        {
+          "word": "милость",
+          "stressed": "ми́лость",
+          "partOfSpeech": "noun",
+          "transliteration": "mílost'",
+          "englishMeaning": "mercy, kindness",
+          "morphemeBreakdown": "мил + ость"
+        },
+        {
+          "word": "помиловать",
+          "stressed": "поми́ловать",
+          "partOfSpeech": "verb",
+          "transliteration": "pomílovat'",
+          "englishMeaning": "to have mercy on",
+          "morphemeBreakdown": "по + мил + ова + ть"
+        },
+        {
+          "word": "милостивый",
+          "stressed": "ми́лостивый",
+          "partOfSpeech": "adjective",
+          "transliteration": "mílostivyy",
+          "englishMeaning": "merciful, gracious",
+          "morphemeBreakdown": "мил + остив + ый"
+        },
+        {
+          "word": "милостыня",
+          "stressed": "ми́лостыня",
+          "partOfSpeech": "noun",
+          "transliteration": "mílostynya",
+          "englishMeaning": "alms, charitable giving",
+          "morphemeBreakdown": "мил + остын + я"
+        },
+        {
+          "word": "умиление",
+          "stressed": "умиле́ние",
+          "partOfSpeech": "noun",
+          "transliteration": "umiléniye",
+          "englishMeaning": "tender emotion, awe",
+          "morphemeBreakdown": "у + мил + ени + е"
+        }
+      ]
+    },
+    {
+      "rootId": "mudr",
+      "rootDisplay": "-МУДР-",
+      "coreMeaning": "wise / wisdom",
+      "matchPatterns": [
+        "мудр",
+        "премудр"
+      ],
+      "familyMembers": [
+        {
+          "word": "мудрость",
+          "stressed": "му́дрость",
+          "partOfSpeech": "noun",
+          "transliteration": "múdrost'",
+          "englishMeaning": "wisdom",
+          "morphemeBreakdown": "мудр + ость"
+        },
+        {
+          "word": "мудрый",
+          "stressed": "му́дрый",
+          "partOfSpeech": "adjective",
+          "transliteration": "múdryy",
+          "englishMeaning": "wise",
+          "morphemeBreakdown": "мудр + ый"
+        },
+        {
+          "word": "мудрец",
+          "stressed": "мудре́ц",
+          "partOfSpeech": "noun",
+          "transliteration": "mudréts",
+          "englishMeaning": "wise man, sage",
+          "morphemeBreakdown": "мудр + ец"
+        },
+        {
+          "word": "премудрость",
+          "stressed": "прему́дрость",
+          "partOfSpeech": "noun",
+          "transliteration": "premúdrost'",
+          "englishMeaning": "supreme wisdom",
+          "morphemeBreakdown": "пре + мудр + ость"
+        },
+        {
+          "word": "умудрить",
+          "stressed": "умудри́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "umudrít'",
+          "englishMeaning": "to make wise",
+          "morphemeBreakdown": "у + мудр + и + ть"
+        }
+      ]
+    },
+    {
+      "rootId": "chist",
+      "rootDisplay": "-ЧИСТ- / -ЧИЩ-",
+      "coreMeaning": "clean / pure",
+      "matchPatterns": [
+        "чист",
+        "чищ",
+        "очист",
+        "нечист"
+      ],
+      "familyMembers": [
+        {
+          "word": "чистый",
+          "stressed": "чи́стый",
+          "partOfSpeech": "adjective",
+          "transliteration": "chístyy",
+          "englishMeaning": "clean, pure",
+          "morphemeBreakdown": "чист + ый"
+        },
+        {
+          "word": "чистота",
+          "stressed": "чистота́",
+          "partOfSpeech": "noun",
+          "transliteration": "chistotá",
+          "englishMeaning": "purity, cleanliness",
+          "morphemeBreakdown": "чист + от + а"
+        },
+        {
+          "word": "очистить",
+          "stressed": "очи́стить",
+          "partOfSpeech": "verb",
+          "transliteration": "ochístit'",
+          "englishMeaning": "to cleanse, purify",
+          "morphemeBreakdown": "о + чист + и + ть"
+        },
+        {
+          "word": "очищение",
+          "stressed": "очище́ние",
+          "partOfSpeech": "noun",
+          "transliteration": "ochishchéniye",
+          "englishMeaning": "purification, cleansing",
+          "morphemeBreakdown": "о + чищ + ени + е"
+        },
+        {
+          "word": "нечистый",
+          "stressed": "нечи́стый",
+          "partOfSpeech": "adjective",
+          "transliteration": "nechístyy",
+          "englishMeaning": "unclean, impure",
+          "morphemeBreakdown": "не + чист + ый"
+        }
+      ]
+    },
+    {
+      "rootId": "rad",
+      "rootDisplay": "-РАД-",
+      "coreMeaning": "joy / glad",
+      "matchPatterns": [
+        "радост",
+        "раду",
+        "обрад",
+        "рад"
+      ],
+      "familyMembers": [
+        {
+          "word": "радость",
+          "stressed": "ра́дость",
+          "partOfSpeech": "noun",
+          "transliteration": "rádost'",
+          "englishMeaning": "joy, gladness",
+          "morphemeBreakdown": "рад + ость"
+        },
+        {
+          "word": "радоваться",
+          "stressed": "ра́доваться",
+          "partOfSpeech": "verb",
+          "transliteration": "rádovat'sya",
+          "englishMeaning": "to rejoice",
+          "morphemeBreakdown": "рад + ова + ть + ся"
+        },
+        {
+          "word": "радостный",
+          "stressed": "ра́достный",
+          "partOfSpeech": "adjective",
+          "transliteration": "rádostnyy",
+          "englishMeaning": "joyful",
+          "morphemeBreakdown": "рад + ост + н + ый"
+        },
+        {
+          "word": "обрадовать",
+          "stressed": "обра́довать",
+          "partOfSpeech": "verb",
+          "transliteration": "obrádovat'",
+          "englishMeaning": "to make glad",
+          "morphemeBreakdown": "об + рад + ова + ть"
+        },
+        {
+          "word": "отрада",
+          "stressed": "отра́да",
+          "partOfSpeech": "noun",
+          "transliteration": "otráda",
+          "englishMeaning": "comfort, delight",
+          "morphemeBreakdown": "от + рад + а"
+        }
+      ]
+    },
+    {
+      "rootId": "terp",
+      "rootDisplay": "-ТЕРП-",
+      "coreMeaning": "endure / patient",
+      "matchPatterns": [
+        "терп"
+      ],
+      "familyMembers": [
+        {
+          "word": "терпеть",
+          "stressed": "терпе́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "terpét'",
+          "englishMeaning": "to endure, bear",
+          "morphemeBreakdown": "терп + е + ть"
+        },
+        {
+          "word": "терпение",
+          "stressed": "терпе́ние",
+          "partOfSpeech": "noun",
+          "transliteration": "terpéniye",
+          "englishMeaning": "patience, endurance",
+          "morphemeBreakdown": "терп + ени + е"
+        },
+        {
+          "word": "терпеливый",
+          "stressed": "терпели́вый",
+          "partOfSpeech": "adjective",
+          "transliteration": "terpelívyy",
+          "englishMeaning": "patient",
+          "morphemeBreakdown": "терп + е + лив + ый"
+        },
+        {
+          "word": "долготерпение",
+          "stressed": "долготерпе́ние",
+          "partOfSpeech": "noun",
+          "transliteration": "dolgoterpéniye",
+          "englishMeaning": "long-suffering, forbearance",
+          "morphemeBreakdown": "долг + о + терп + ени + е"
+        },
+        {
+          "word": "претерпеть",
+          "stressed": "претерпе́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "preterpét'",
+          "englishMeaning": "to endure to the end",
+          "morphemeBreakdown": "пре + терп + е + ть"
+        }
+      ]
+    },
+    {
+      "rootId": "khran",
+      "rootDisplay": "-ХРАН-",
+      "coreMeaning": "keep / guard / preserve",
+      "matchPatterns": [
+        "хран",
+        "сохран"
+      ],
+      "familyMembers": [
+        {
+          "word": "хранить",
+          "stressed": "храни́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "khranít'",
+          "englishMeaning": "to keep, guard",
+          "morphemeBreakdown": "хран + и + ть"
+        },
+        {
+          "word": "сохранить",
+          "stressed": "сохрани́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "sokhranít'",
+          "englishMeaning": "to preserve, keep safe",
+          "morphemeBreakdown": "со + хран + и + ть"
+        },
+        {
+          "word": "хранитель",
+          "stressed": "храни́тель",
+          "partOfSpeech": "noun",
+          "transliteration": "khranítel'",
+          "englishMeaning": "keeper, guardian",
+          "morphemeBreakdown": "хран + и + тель"
+        },
+        {
+          "word": "охрана",
+          "stressed": "охра́на",
+          "partOfSpeech": "noun",
+          "transliteration": "okhrána",
+          "englishMeaning": "guard, protection",
+          "morphemeBreakdown": "о + хран + а"
+        },
+        {
+          "word": "хранилище",
+          "stressed": "храни́лище",
+          "partOfSpeech": "noun",
+          "transliteration": "khranílishche",
+          "englishMeaning": "storehouse, treasury",
+          "morphemeBreakdown": "хран + и + лищ + е"
+        }
+      ]
+    },
+    {
+      "rootId": "zov",
+      "rootDisplay": "-ЗОВ- / -ЗВ-",
+      "coreMeaning": "call / summon",
+      "matchPatterns": [
+        "призв",
+        "призыв",
+        "зван",
+        "назв",
+        "воззв"
+      ],
+      "familyMembers": [
+        {
+          "word": "звать",
+          "stressed": "звать",
+          "partOfSpeech": "verb",
+          "transliteration": "zvat'",
+          "englishMeaning": "to call",
+          "morphemeBreakdown": "зв + а + ть"
+        },
+        {
+          "word": "призвать",
+          "stressed": "призва́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "prizvát'",
+          "englishMeaning": "to call, summon",
+          "morphemeBreakdown": "при + зв + а + ть"
+        },
+        {
+          "word": "призвание",
+          "stressed": "призва́ние",
+          "partOfSpeech": "noun",
+          "transliteration": "prizvániye",
+          "englishMeaning": "calling, vocation",
+          "morphemeBreakdown": "при + зв + ани + е"
+        },
+        {
+          "word": "назвать",
+          "stressed": "назва́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "nazvát'",
+          "englishMeaning": "to name",
+          "morphemeBreakdown": "на + зв + а + ть"
+        },
+        {
+          "word": "воззвать",
+          "stressed": "воззва́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "vozzvát'",
+          "englishMeaning": "to cry out to",
+          "morphemeBreakdown": "воз + зв + а + ть"
+        }
+      ]
+    },
+    {
+      "rootId": "mol",
+      "rootDisplay": "-МОЛ-",
+      "coreMeaning": "pray / entreat",
+      "matchPatterns": [
+        "молит",
+        "молю",
+        "умол",
+        "мольб"
+      ],
+      "familyMembers": [
+        {
+          "word": "молиться",
+          "stressed": "моли́ться",
+          "partOfSpeech": "verb",
+          "transliteration": "molít'sya",
+          "englishMeaning": "to pray",
+          "morphemeBreakdown": "мол + и + ть + ся"
+        },
+        {
+          "word": "молитва",
+          "stressed": "моли́тва",
+          "partOfSpeech": "noun",
+          "transliteration": "molítva",
+          "englishMeaning": "prayer",
+          "morphemeBreakdown": "мол + итв + а"
+        },
+        {
+          "word": "мольба",
+          "stressed": "мольба́",
+          "partOfSpeech": "noun",
+          "transliteration": "mol'bá",
+          "englishMeaning": "plea, supplication",
+          "morphemeBreakdown": "мол + ьб + а"
+        },
+        {
+          "word": "умолять",
+          "stressed": "умоля́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "umolyát'",
+          "englishMeaning": "to implore, beg",
+          "morphemeBreakdown": "у + мол + я + ть"
+        },
+        {
+          "word": "помолиться",
+          "stressed": "помоли́ться",
+          "partOfSpeech": "verb",
+          "transliteration": "pomolít'sya",
+          "englishMeaning": "to say a prayer",
+          "morphemeBreakdown": "по + мол + и + ть + ся"
+        }
+      ]
+    },
+    {
+      "rootId": "pis",
+      "rootDisplay": "-ПИС-",
+      "coreMeaning": "write / scripture",
+      "matchPatterns": [
+        "писа",
+        "пиш",
+        "напис",
+        "перепис"
+      ],
+      "familyMembers": [
+        {
+          "word": "писать",
+          "stressed": "писа́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "pisát'",
+          "englishMeaning": "to write",
+          "morphemeBreakdown": "пис + а + ть"
+        },
+        {
+          "word": "Писание",
+          "stressed": "Писа́ние",
+          "partOfSpeech": "noun",
+          "transliteration": "Pisániye",
+          "englishMeaning": "Scripture, writing",
+          "morphemeBreakdown": "пис + ани + е"
+        },
+        {
+          "word": "написать",
+          "stressed": "написа́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "napisát'",
+          "englishMeaning": "to write down",
+          "morphemeBreakdown": "на + пис + а + ть"
+        },
+        {
+          "word": "письмо",
+          "stressed": "письмо́",
+          "partOfSpeech": "noun",
+          "transliteration": "pis'mó",
+          "englishMeaning": "letter, epistle",
+          "morphemeBreakdown": "пис + ьм + о"
+        },
+        {
+          "word": "перепись",
+          "stressed": "пе́репись",
+          "partOfSpeech": "noun",
+          "transliteration": "pérepis'",
+          "englishMeaning": "census, registration",
+          "morphemeBreakdown": "пере + пис + ь"
+        }
+      ]
+    },
+    {
+      "rootId": "sluzh",
+      "rootDisplay": "-СЛУЖ- / -СЛУГ-",
+      "coreMeaning": "serve / minister",
+      "matchPatterns": [
+        "служ",
+        "слуг"
+      ],
+      "familyMembers": [
+        {
+          "word": "слуга",
+          "stressed": "слуга́",
+          "partOfSpeech": "noun",
+          "transliteration": "slugá",
+          "englishMeaning": "servant",
+          "morphemeBreakdown": "слуг + а"
+        },
+        {
+          "word": "служить",
+          "stressed": "служи́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "sluzhít'",
+          "englishMeaning": "to serve, minister",
+          "morphemeBreakdown": "служ + и + ть"
+        },
+        {
+          "word": "служение",
+          "stressed": "служе́ние",
+          "partOfSpeech": "noun",
+          "transliteration": "sluzhéniye",
+          "englishMeaning": "ministry, service",
+          "morphemeBreakdown": "служ + ени + е"
+        },
+        {
+          "word": "служитель",
+          "stressed": "служи́тель",
+          "partOfSpeech": "noun",
+          "transliteration": "sluzhítel'",
+          "englishMeaning": "minister, deacon",
+          "morphemeBreakdown": "служ + и + тель"
+        },
+        {
+          "word": "заслужить",
+          "stressed": "заслужи́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "zasluzhít'",
+          "englishMeaning": "to deserve, earn",
+          "morphemeBreakdown": "за + служ + и + ть"
+        }
+      ]
+    },
+    {
+      "rootId": "del",
+      "rootDisplay": "-ДЕЛ-",
+      "coreMeaning": "do / work / deed",
+      "matchPatterns": [
+        "дела",
+        "дело",
+        "дел",
+        "сдела",
+        "добродетел"
+      ],
+      "familyMembers": [
+        {
+          "word": "дело",
+          "stressed": "де́ло",
+          "partOfSpeech": "noun",
+          "transliteration": "délo",
+          "englishMeaning": "deed, work, matter",
+          "morphemeBreakdown": "дел + о"
+        },
+        {
+          "word": "делать",
+          "stressed": "де́лать",
+          "partOfSpeech": "verb",
+          "transliteration": "délat'",
+          "englishMeaning": "to do, make",
+          "morphemeBreakdown": "дел + а + ть"
+        },
+        {
+          "word": "сделать",
+          "stressed": "сде́лать",
+          "partOfSpeech": "verb",
+          "transliteration": "sdélat'",
+          "englishMeaning": "to complete, do",
+          "morphemeBreakdown": "с + дел + а + ть"
+        },
+        {
+          "word": "делатель",
+          "stressed": "де́латель",
+          "partOfSpeech": "noun",
+          "transliteration": "délatel'",
+          "englishMeaning": "worker, laborer",
+          "morphemeBreakdown": "дел + а + тель"
+        },
+        {
+          "word": "добродетель",
+          "stressed": "доброде́тель",
+          "partOfSpeech": "noun",
+          "transliteration": "dobrodétel'",
+          "englishMeaning": "virtue (good-deed)",
+          "morphemeBreakdown": "добр + о + де + тель"
+        }
+      ]
+    },
+    {
+      "rootId": "dobr",
+      "rootDisplay": "-ДОБР-",
+      "coreMeaning": "good / kind",
+      "matchPatterns": [
+        "добр"
+      ],
+      "familyMembers": [
+        {
+          "word": "добро",
+          "stressed": "добро́",
+          "partOfSpeech": "noun",
+          "transliteration": "dobró",
+          "englishMeaning": "good, goodness",
+          "morphemeBreakdown": "добр + о"
+        },
+        {
+          "word": "добрый",
+          "stressed": "до́брый",
+          "partOfSpeech": "adjective",
+          "transliteration": "dóbryy",
+          "englishMeaning": "good, kind",
+          "morphemeBreakdown": "добр + ый"
+        },
+        {
+          "word": "доброта",
+          "stressed": "доброта́",
+          "partOfSpeech": "noun",
+          "transliteration": "dobrotá",
+          "englishMeaning": "kindness",
+          "morphemeBreakdown": "добр + от + а"
+        },
+        {
+          "word": "одобрить",
+          "stressed": "одо́брить",
+          "partOfSpeech": "verb",
+          "transliteration": "odóbrit'",
+          "englishMeaning": "to approve",
+          "morphemeBreakdown": "о + добр + и + ть"
+        },
+        {
+          "word": "добровольно",
+          "stressed": "доброво́льно",
+          "partOfSpeech": "adverb",
+          "transliteration": "dobrovól'no",
+          "englishMeaning": "willingly, voluntarily",
+          "morphemeBreakdown": "добр + о + воль + н + о"
+        }
+      ]
+    },
+    {
+      "rootId": "velik",
+      "rootDisplay": "-ВЕЛИК- / -ВЕЛИЧ-",
+      "coreMeaning": "great / majesty",
+      "matchPatterns": [
+        "велик",
+        "велич"
+      ],
+      "familyMembers": [
+        {
+          "word": "великий",
+          "stressed": "вели́кий",
+          "partOfSpeech": "adjective",
+          "transliteration": "velíkiy",
+          "englishMeaning": "great",
+          "morphemeBreakdown": "велик + ий"
+        },
+        {
+          "word": "величие",
+          "stressed": "вели́чие",
+          "partOfSpeech": "noun",
+          "transliteration": "velíchiye",
+          "englishMeaning": "majesty, greatness",
+          "morphemeBreakdown": "велич + и + е"
+        },
+        {
+          "word": "возвеличить",
+          "stressed": "возвели́чить",
+          "partOfSpeech": "verb",
+          "transliteration": "vozvelíchit'",
+          "englishMeaning": "to magnify, exalt",
+          "morphemeBreakdown": "воз + велич + и + ть"
+        },
+        {
+          "word": "великодушие",
+          "stressed": "великоду́шие",
+          "partOfSpeech": "noun",
+          "transliteration": "velikodúshiye",
+          "englishMeaning": "magnanimity, generosity",
+          "morphemeBreakdown": "велик + о + душ + и + е"
+        },
+        {
+          "word": "величественный",
+          "stressed": "вели́чественный",
+          "partOfSpeech": "adjective",
+          "transliteration": "velíchestvennyy",
+          "englishMeaning": "majestic",
+          "morphemeBreakdown": "велич + еств + енн + ый"
+        }
+      ]
+    },
+    {
+      "rootId": "vol",
+      "rootDisplay": "-ВОЛ-",
+      "coreMeaning": "will / freedom",
+      "matchPatterns": [
+        "вол",
+        "довол",
+        "невол"
+      ],
+      "familyMembers": [
+        {
+          "word": "воля",
+          "stressed": "во́ля",
+          "partOfSpeech": "noun",
+          "transliteration": "vólya",
+          "englishMeaning": "will; freedom",
+          "morphemeBreakdown": "вол + я"
+        },
+        {
+          "word": "довольный",
+          "stressed": "дово́льный",
+          "partOfSpeech": "adjective",
+          "transliteration": "dovól'nyy",
+          "englishMeaning": "content, satisfied",
+          "morphemeBreakdown": "до + воль + н + ый"
+        },
+        {
+          "word": "благоволение",
+          "stressed": "благоволе́ние",
+          "partOfSpeech": "noun",
+          "transliteration": "blagovoléniye",
+          "englishMeaning": "goodwill, favor",
+          "morphemeBreakdown": "благ + о + вол + ени + е"
+        },
+        {
+          "word": "своеволие",
+          "stressed": "своево́лие",
+          "partOfSpeech": "noun",
+          "transliteration": "svoyevóliye",
+          "englishMeaning": "self-will, stubbornness",
+          "morphemeBreakdown": "сво + е + вол + и + е"
+        },
+        {
+          "word": "невольник",
+          "stressed": "нево́льник",
+          "partOfSpeech": "noun",
+          "transliteration": "nevól'nik",
+          "englishMeaning": "captive, slave",
+          "morphemeBreakdown": "не + воль + ник"
+        }
+      ]
+    },
+    {
+      "rootId": "krep",
+      "rootDisplay": "-КРЕП-",
+      "coreMeaning": "firm / strong / fortify",
+      "matchPatterns": [
+        "креп",
+        "укреп"
+      ],
+      "familyMembers": [
+        {
+          "word": "крепкий",
+          "stressed": "кре́пкий",
+          "partOfSpeech": "adjective",
+          "transliteration": "krépkiy",
+          "englishMeaning": "strong, firm, sturdy",
+          "morphemeBreakdown": "креп + к + ий"
+        },
+        {
+          "word": "крепость",
+          "stressed": "кре́пость",
+          "partOfSpeech": "noun",
+          "transliteration": "krépost'",
+          "englishMeaning": "fortress, stronghold",
+          "morphemeBreakdown": "креп + ость"
+        },
+        {
+          "word": "укрепить",
+          "stressed": "укрепи́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "ukrepít'",
+          "englishMeaning": "to strengthen",
+          "morphemeBreakdown": "у + креп + и + ть"
+        },
+        {
+          "word": "укреплять",
+          "stressed": "укрепля́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "ukreplyát'",
+          "englishMeaning": "to fortify (ongoing)",
+          "morphemeBreakdown": "у + креп + л + я + ть"
+        },
+        {
+          "word": "подкрепить",
+          "stressed": "подкрепи́ть",
+          "partOfSpeech": "verb",
+          "transliteration": "podkrepít'",
+          "englishMeaning": "to refresh, sustain",
+          "morphemeBreakdown": "под + креп + и + ть"
+        }
+      ]
+    },
+    {
+      "rootId": "nebo",
+      "rootDisplay": "-НЕБ-",
+      "coreMeaning": "sky / heaven",
+      "matchPatterns": [
+        "неб"
+      ],
+      "familyMembers": [
+        {
+          "word": "небо",
+          "stressed": "не́бо",
+          "partOfSpeech": "noun",
+          "transliteration": "nébo",
+          "englishMeaning": "sky, heaven",
+          "morphemeBreakdown": "неб + о"
+        },
+        {
+          "word": "небеса",
+          "stressed": "небеса́",
+          "partOfSpeech": "noun",
+          "transliteration": "nebesá",
+          "englishMeaning": "the heavens (plural)",
+          "morphemeBreakdown": "неб + ес + а"
+        },
+        {
+          "word": "небесный",
+          "stressed": "небе́сный",
+          "partOfSpeech": "adjective",
+          "transliteration": "nebésnyy",
+          "englishMeaning": "heavenly",
+          "morphemeBreakdown": "неб + ес + н + ый"
+        },
+        {
+          "word": "поднебесная",
+          "stressed": "поднебе́сная",
+          "partOfSpeech": "noun",
+          "transliteration": "podnebésnaya",
+          "englishMeaning": "everything under heaven",
+          "morphemeBreakdown": "под + неб + ес + н + ая"
+        },
+        {
+          "word": "небосвод",
+          "stressed": "небосво́д",
+          "partOfSpeech": "noun",
+          "transliteration": "nebosvód",
+          "englishMeaning": "firmament, vault of sky",
+          "morphemeBreakdown": "неб + о + свод"
+        }
+      ]
+    },
+    {
+      "rootId": "zem",
+      "rootDisplay": "-ЗЕМ-",
+      "coreMeaning": "earth / land / ground",
+      "matchPatterns": [
+        "земл",
+        "земн",
+        "подзем"
+      ],
+      "familyMembers": [
+        {
+          "word": "земля",
+          "stressed": "земля́",
+          "partOfSpeech": "noun",
+          "transliteration": "zemlyá",
+          "englishMeaning": "earth, land, soil",
+          "morphemeBreakdown": "земл + я"
+        },
+        {
+          "word": "земной",
+          "stressed": "земно́й",
+          "partOfSpeech": "adjective",
+          "transliteration": "zemnóy",
+          "englishMeaning": "earthly",
+          "morphemeBreakdown": "зем + н + ой"
+        },
+        {
+          "word": "земледелец",
+          "stressed": "земледе́лец",
+          "partOfSpeech": "noun",
+          "transliteration": "zemledélets",
+          "englishMeaning": "farmer, vinegrower",
+          "morphemeBreakdown": "земл + е + дел + ец"
+        },
+        {
+          "word": "землетрясение",
+          "stressed": "землетрясе́ние",
+          "partOfSpeech": "noun",
+          "transliteration": "zemletryaséniye",
+          "englishMeaning": "earthquake",
+          "morphemeBreakdown": "земл + е + тряс + ени + е"
+        },
+        {
+          "word": "чужеземец",
+          "stressed": "чужезе́мец",
+          "partOfSpeech": "noun",
+          "transliteration": "chuzhezémets",
+          "englishMeaning": "foreigner, stranger",
+          "morphemeBreakdown": "чуж + е + зем + ец"
+        }
+      ]
+    },
+    {
+      "rootId": "voda",
+      "rootDisplay": "-ВОД- (water)",
+      "coreMeaning": "water",
+      "matchPatterns": [
+        "вода",
+        "воды",
+        "воде",
+        "воду",
+        "водой",
+        "водн",
+        "наводн",
+        "водо"
+      ],
+      "familyMembers": [
+        {
+          "word": "вода",
+          "stressed": "вода́",
+          "partOfSpeech": "noun",
+          "transliteration": "vodá",
+          "englishMeaning": "water",
+          "morphemeBreakdown": "вод + а"
+        },
+        {
+          "word": "водный",
+          "stressed": "во́дный",
+          "partOfSpeech": "adjective",
+          "transliteration": "vódnyy",
+          "englishMeaning": "aquatic, of water",
+          "morphemeBreakdown": "вод + н + ый"
+        },
+        {
+          "word": "наводнение",
+          "stressed": "наводне́ние",
+          "partOfSpeech": "noun",
+          "transliteration": "navodnéniye",
+          "englishMeaning": "flood",
+          "morphemeBreakdown": "на + вод + н + ени + е"
+        },
+        {
+          "word": "водоём",
+          "stressed": "водоём",
+          "partOfSpeech": "noun",
+          "transliteration": "vodoyóm",
+          "englishMeaning": "body of water, pool",
+          "morphemeBreakdown": "вод + о + ём"
+        },
+        {
+          "word": "безводный",
+          "stressed": "безво́дный",
+          "partOfSpeech": "adjective",
+          "transliteration": "bezvódnyy",
+          "englishMeaning": "waterless, arid",
+          "morphemeBreakdown": "без + вод + н + ый"
+        }
+      ]
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 import 'models/bible_models.dart';
 
 /// Tiny embedded offline starter seed (~2 KB) containing Genesis 1:1–5
-/// in English (BSB) and Russian (rus_syn) so first launch works immediately
+/// in English (BSB) and Russian (BTI) so first launch works immediately
 /// even with zero internet connectivity.
 abstract final class StarterSeed {
   static const String defaultBridgeId = 'BSB';
-  static const String defaultTargetId = 'rus_syn';
+  static const String defaultTargetId = 'BTI';
 
   static const List<BibleTranslation> defaultTranslations = [
     BibleTranslation(
@@ -18,30 +18,30 @@ abstract final class StarterSeed {
       languageEnglishName: 'English',
       numberOfBooks: 66,
       totalNumberOfChapters: 1189,
-      totalNumberOfVerses: 31102,
-      licenseUrl: 'https://berean.bible/',
-      simpleCompleteTranslationApiLink: '/api/BSB/complete.simple.json',
-      listOfBooksApiLink: '/api/BSB/books.json',
+      totalNumberOfVerses: 31086,
+      simpleCompleteTranslationApiLink:
+          'https://bolls.life/static/translations/BSB.zip',
     ),
     BibleTranslation(
-      id: 'rus_syn',
-      name: 'Синодальный перевод',
-      englishName: 'Russian Synodal Bible',
-      shortName: 'SYN',
+      id: 'BTI',
+      name: 'Новый перевод (BTI)',
+      englishName: 'Russian New Translation (BTI)',
+      shortName: 'BTI',
       language: 'rus',
       languageName: 'Русский',
       languageEnglishName: 'Russian',
       numberOfBooks: 66,
       totalNumberOfChapters: 1189,
       totalNumberOfVerses: 31102,
-      licenseUrl: 'https://ebible.org/Scriptures/details.php?id=russyn',
-      simpleCompleteTranslationApiLink: '/api/rus_syn/complete.simple.json',
-      listOfBooksApiLink: '/api/rus_syn/books.json',
+      simpleCompleteTranslationApiLink:
+          'https://bolls.life/static/translations/BTI.zip',
     ),
   ];
 
   static List<BibleBook> defaultBooksFor(String translationId) {
-    final isRus = translationId.startsWith('rus');
+    final isRus = translationId == 'BTI' ||
+        translationId == 'BTK' ||
+        translationId.startsWith('rus');
     return [
       BibleBook(
         id: 'GEN',
@@ -83,14 +83,17 @@ abstract final class StarterSeed {
   }
 
   static BibleChapter? getGenesisStarterChapter(String translationId) {
-    if (translationId == 'rus_syn' || translationId.startsWith('rus')) {
-      return const BibleChapter(
-        translationId: 'rus_syn',
+    if (translationId == 'BTI' ||
+        translationId == 'BTK' ||
+        translationId == 'rus_syn' ||
+        translationId.startsWith('rus')) {
+      return BibleChapter(
+        translationId: translationId,
         bookId: 'GEN',
         bookName: 'Бытие',
         chapterNumber: 1,
         source: BibleDataSource.starterSeed,
-        verses: [
+        verses: const [
           BibleVerse(
             bookId: 'GEN',
             chapterNumber: 1,

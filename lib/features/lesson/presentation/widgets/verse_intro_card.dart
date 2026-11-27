@@ -5,8 +5,8 @@ import '../../../../core/audio/audio_service.dart';
 import '../../../../core/language/script_helper.dart';
 import '../../../../core/l10n/generated/app_localizations.dart';
 import '../../../../core/theme/liquid_glass.dart';
+import '../../../../core/widgets/word_mini_pill.dart';
 import '../../data/lesson_models.dart';
-import 'word_breakdown_sheet.dart';
 
 /// 1. Verse Discovery card: presents parallel verse (Bridge + Target) with
 /// tappable words for instant TTS + breakdown popover.
@@ -34,6 +34,13 @@ class VerseIntroCard extends StatefulWidget {
 
 class _VerseIntroCardState extends State<VerseIntroCard> {
   String? _selectedWord;
+  final WordMiniPillController _miniPill = WordMiniPillController();
+
+  @override
+  void dispose() {
+    _miniPill.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -138,19 +145,19 @@ class _VerseIntroCardState extends State<VerseIntroCard> {
                   }
 
                   final isSelected = _selectedWord == token.cleanWord;
-                  return MouseRegion(
-                    cursor: SystemMouseCursors.click,
-                    child: GestureDetector(
-                      onTap: () {
-                        setState(() => _selectedWord = token.cleanWord);
-                        showWordBreakdownSheet(
-                          context,
-                          word: token.cleanWord,
-                          languageCode: widget.targetLanguageCode,
-                          audioService: widget.audioService,
-                          verseContextBridge: pair.bridgeText,
-                        );
-                      },
+                  return Builder(
+                    builder: (wordContext) => MouseRegion(
+                      cursor: SystemMouseCursors.click,
+                      child: GestureDetector(
+                        onTap: () {
+                          setState(() => _selectedWord = token.cleanWord);
+                          _miniPill.show(
+                            anchorContext: wordContext,
+                            word: token.cleanWord,
+                            languageCode: widget.targetLanguageCode,
+                            audioService: widget.audioService,
+                          );
+                        },
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 160),
                         padding: const EdgeInsets.symmetric(
@@ -168,13 +175,14 @@ class _VerseIntroCardState extends State<VerseIntroCard> {
                                 : glass.borderFade,
                           ),
                         ),
-                        child: Text(
-                          token.raw,
-                          style: AppTypography.scriptureStyle(
-                            fontSize: 21,
-                            fontWeight: FontWeight.w600,
-                            color: glass.textPrimary,
-                            height: 1.3,
+                          child: Text(
+                            token.raw,
+                            style: AppTypography.scriptureStyle(
+                              fontSize: 21,
+                              fontWeight: FontWeight.w600,
+                              color: glass.textPrimary,
+                              height: 1.3,
+                            ),
                           ),
                         ),
                       ),

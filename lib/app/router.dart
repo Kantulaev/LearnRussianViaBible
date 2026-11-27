@@ -2,12 +2,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../features/audio_loop/presentation/commute_mode_screen.dart';
 import '../features/auth/presentation/google_sign_in_screen.dart';
 import '../features/auth/providers/auth_provider.dart';
 import '../features/bible_reader/presentation/bible_reader_screen.dart';
+import '../features/daily_widget/presentation/daily_drill_screen.dart';
 import '../features/learning_path/presentation/learning_path_screen.dart';
 import '../features/lesson/data/lesson_models.dart';
 import '../features/lesson/presentation/lesson_screen.dart';
+import '../features/memorizer/presentation/memorizer_screen.dart';
 import '../features/profile/presentation/profile_screen.dart';
 import '../features/settings/presentation/settings_screen.dart';
 import '../features/social/presentation/friends_screen.dart';
@@ -66,6 +69,20 @@ final routerProvider = Provider<GoRouter>((ref) {
               );
           return LessonScreen(args: args);
         },
+      ),
+      GoRoute(
+        path: '/memorizer',
+        builder: (context, state) => const MemorizerScreen(),
+      ),
+      GoRoute(
+        path: '/commute',
+        builder: (context, state) => const CommuteModeScreen(),
+      ),
+      GoRoute(
+        path: '/daily-drill/:verseId',
+        builder: (context, state) => DailyDrillScreen(
+          verseId: state.pathParameters['verseId'] ?? 'GEN_01_01',
+        ),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {

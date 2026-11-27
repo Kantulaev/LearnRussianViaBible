@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/audio/ui_sound_service.dart';
+import '../../../core/audio/wav_synth_generator.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../bible_api/data/models/bible_models.dart';
 import '../../bible_api/providers/bible_providers.dart';
@@ -31,6 +33,7 @@ class LessonSessionState {
     this.showStressMarks = true,
     this.showHint = false,
     this.isMistakeReview = false,
+    this.comboCount = 0,
   });
 
   final bool isLoading;
@@ -52,6 +55,7 @@ class LessonSessionState {
   final bool showStressMarks;
   final bool showHint;
   final bool isMistakeReview;
+  final int comboCount;
 
   LessonExercise? get currentExercise =>
       currentIndex >= 0 && currentIndex < exercises.length
@@ -85,6 +89,7 @@ class LessonSessionState {
     bool? showStressMarks,
     bool? showHint,
     bool? isMistakeReview,
+    int? comboCount,
   }) {
     return LessonSessionState(
       isLoading: isLoading ?? this.isLoading,
@@ -106,6 +111,7 @@ class LessonSessionState {
       showStressMarks: showStressMarks ?? this.showStressMarks,
       showHint: showHint ?? this.showHint,
       isMistakeReview: isMistakeReview ?? this.isMistakeReview,
+      comboCount: comboCount ?? this.comboCount,
     );
   }
 }
@@ -154,7 +160,8 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
           mistakes: mistakes,
           targetLanguageCode: targetLang,
         );
-        state = state.copyWith(
+        ref.read(uiSoundServiceProvider).play(UiSoundEffect.lessonComplete);
+    state = state.copyWith(
           isLoading: false,
           exercises: reviewExercises,
           chapterPool: mistakes
@@ -204,14 +211,16 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
         maxSteps: 7,
       );
 
-      state = state.copyWith(
+      ref.read(uiSoundServiceProvider).play(UiSoundEffect.lessonComplete);
+    state = state.copyWith(
         isLoading: false,
         exercises: generated,
         chapterPool: allVerses,
         targetLanguageCode: targetLang,
       );
     } catch (e) {
-      state = state.copyWith(
+      ref.read(uiSoundServiceProvider).play(UiSoundEffect.lessonComplete);
+    state = state.copyWith(
         isLoading: false,
         errorMessage: e.toString(),
       );
@@ -219,14 +228,17 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
   }
 
   void toggleTransliteration() {
+    ref.read(uiSoundServiceProvider).play(UiSoundEffect.lessonComplete);
     state = state.copyWith(showTransliteration: !state.showTransliteration);
   }
 
   void toggleStressMarks() {
+    ref.read(uiSoundServiceProvider).play(UiSoundEffect.lessonComplete);
     state = state.copyWith(showStressMarks: !state.showStressMarks);
   }
 
   void toggleHint() {
+    ref.read(uiSoundServiceProvider).play(UiSoundEffect.lessonComplete);
     state = state.copyWith(showHint: !state.showHint);
   }
 
@@ -276,6 +288,14 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
           .resolveMistake(current.versePair.verseId);
     }
 
+    final nextCombo = isCorrect ? state.comboCount + 1 : 0;
+    if (isCorrect) {
+      ref.read(uiSoundServiceProvider).playCorrectForCombo(nextCombo);
+    } else {
+      ref.read(uiSoundServiceProvider).play(UiSoundEffect.wrong);
+    }
+
+    ref.read(uiSoundServiceProvider).play(UiSoundEffect.lessonComplete);
     state = state.copyWith(
       exercises: nextExercises,
       totalAttempts: nextTotal,
@@ -283,6 +303,7 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
       isFeedbackVisible: true,
       isLastAnswerCorrect: isCorrect,
       lastCorrectAnswer: correctAnswerText,
+      comboCount: nextCombo,
     );
   }
 
@@ -293,7 +314,8 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
   Future<void> _advanceOrFinish() async {
     final nextIdx = state.currentIndex + 1;
     if (nextIdx < state.exercises.length) {
-      state = state.copyWith(
+      ref.read(uiSoundServiceProvider).play(UiSoundEffect.lessonComplete);
+    state = state.copyWith(
         currentIndex: nextIdx,
         isFeedbackVisible: false,
         showHint: false,
@@ -318,6 +340,7 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
           accuracyPct: (state.accuracy * 100).round(),
         );
 
+    ref.read(uiSoundServiceProvider).play(UiSoundEffect.lessonComplete);
     state = state.copyWith(
       isFeedbackVisible: false,
       isCompleted: true,

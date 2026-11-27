@@ -187,6 +187,23 @@ class AppDatabase {
     );
   }
 
+  Future<List<BibleChapter>> getAllOfflineChapters(String translationId) async {
+    final snapshots = await _offlineChapterStore.find(
+      _db,
+      finder: Finder(
+        filter: Filter.equals('translationId', translationId),
+      ),
+    );
+    return snapshots
+        .map(
+          (s) => BibleChapter.fromStorageJson(
+            s.value,
+            source: BibleDataSource.offlineDownload,
+          ),
+        )
+        .toList(growable: false);
+  }
+
   Future<List<DownloadedTranslationInfo>> getAllOfflineTranslations() async {
     final snapshots = await _offlineMetaStore.find(
       _db,

@@ -54,15 +54,8 @@ class CurriculumUnit {
     };
   }
 
-  Color accentColor(GlassThemeExtension glass) {
-    return switch (unitNumber) {
-      1 => glass.accentSapphire,
-      2 => glass.accentViolet,
-      3 => glass.accentAmber,
-      4 => glass.accentEmerald,
-      _ => glass.accentSapphire,
-    };
-  }
+  Color accentColor(GlassThemeExtension glass) =>
+      GlassTokens.unitColorFor(unitNumber);
 }
 
 /// Canonical 4-unit Scripture Learning Path curriculum.

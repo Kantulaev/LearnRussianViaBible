@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
+import '../language/russian_stress_service.dart';
+
 /// Abstract audio pronunciation interface allowing TTS now and pre-recorded
 /// chapter audio streams/files later without touching exercise widgets.
 abstract class AudioService {
@@ -96,7 +98,6 @@ class FlutterTtsAudioService implements AudioService {
   /// Normalizes user-facing speed (`1.0x` normal, `0.65x` slow) to `flutter_tts`
   /// platform speech rate scale (`0.0`..`1.0`, where `0.5` is natural default on
   /// mobile/desktop and `~1.0` on web).
-  @visibleForTesting
   static double mapSpeechRate(double speed, {required bool isWeb}) {
     final clamped = speed.clamp(0.4, 1.5);
     if (isWeb) {
@@ -111,7 +112,7 @@ class FlutterTtsAudioService implements AudioService {
     required String languageCode,
     double speed = 1.0,
   }) async {
-    final clean = text.trim();
+    final clean = RussianStressService.stripStress(text).trim();
     if (clean.isEmpty) return;
 
     try {

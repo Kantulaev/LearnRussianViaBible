@@ -1,13 +1,17 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/audio/audio_providers.dart';
+import '../../../core/language/russian_stress_service.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/theme/liquid_glass.dart';
+import '../../../core/widgets/biblical_mascot_rig.dart';
+import '../../../core/widgets/stressed_russian_text.dart';
 import '../../learning_path/providers/progression_provider.dart';
 import '../data/lesson_models.dart';
 import '../providers/lesson_controller.dart';
@@ -35,12 +39,23 @@ class LessonScreen extends ConsumerStatefulWidget {
 }
 
 class _LessonScreenState extends ConsumerState<LessonScreen> {
+  final FocusNode _keyboardFocusNode = FocusNode();
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref.read(lessonSessionProvider.notifier).start(widget.args);
+      if (mounted) {
+        _keyboardFocusNode.requestFocus();
+      }
     });
+  }
+
+  @override
+  void dispose() {
+    _keyboardFocusNode.dispose();
+    super.dispose();
   }
 
   void _handleGradedSubmit({
@@ -71,7 +86,23 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
     final progression = ref.watch(progressionProvider);
     final audio = ref.watch(audioServiceProvider);
 
-    return Scaffold(
+    return KeyboardListener(
+      focusNode: _keyboardFocusNode,
+      onKeyEvent: (event) {
+        if (event is! KeyDownEvent) return;
+        if (event.logicalKey == LogicalKeyboardKey.space &&
+            session.currentExercise != null) {
+          audio.speak(
+            session.currentExercise!.versePair.targetText,
+            languageCode: session.targetLanguageCode,
+            speed: 1.0,
+          );
+        } else if (event.logicalKey == LogicalKeyboardKey.enter &&
+            session.isFeedbackVisible) {
+          notifier.continueAfterFeedback();
+        }
+      },
+      child: Scaffold(
       backgroundColor: Colors.transparent,
       body: AmbientBackground(
         child: SafeArea(
@@ -86,6 +117,10 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                       streakDays: progression.currentStreak,
                       previousLevel: session.previousLevel,
                       newLevel: session.newLevel,
+                      lessonTexts: session.chapterPool
+                          .map((v) => v.targetText)
+                          .toList(growable: false),
+                      audioService: audio,
                       onDone: () {
                         audio.stop();
                         context.pop();
@@ -110,13 +145,15 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                               const SizedBox(width: 12),
                               Expanded(
                                 child: GlassContainer(
-                                  height: 14,
+                                  height: 16,
                                   padding: const EdgeInsets.all(2),
                                   borderRadius: const BorderRadius.all(
                                     Radius.circular(GlassTokens.radiusPill),
                                   ),
                                   showShadow: false,
-                                  child: FractionallySizedBox(
+                                  child: AnimatedFractionallySizedBox(
+                                    duration: const Duration(milliseconds: 360),
+                                    curve: Curves.easeOutCubic,
                                     alignment: Alignment.centerLeft,
                                     widthFactor: session.progress,
                                     child: Container(
@@ -128,13 +165,59 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                                           colors: [
                                             glass.accentSapphire,
                                             glass.accentEmerald,
+                                            glass.accentGold,
                                           ],
                                         ),
                                       ),
-                                    ),
+                                    )
+                                        .animate(
+                                          onPlay: (c) => c.repeat(),
+                                        )
+                                        .shimmer(
+                                          duration: 1800.ms,
+                                          color: Colors.white
+                                              .withValues(alpha: 0.35),
+                                        ),
                                   ),
                                 ),
                               ),
+                              if (session.comboCount >= 2) ...[
+                                const SizedBox(width: 8),
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 10,
+                                    vertical: 5,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(
+                                      GlassTokens.radiusPill,
+                                    ),
+                                    gradient: LinearGradient(
+                                      colors: [
+                                        glass.accentAmber,
+                                        glass.accentGold,
+                                      ],
+                                    ),
+                                  ),
+                                  child: Text(
+                                    '${session.comboCount}x 🔥',
+                                    style: const TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w900,
+                                      color: Colors.black,
+                                    ),
+                                  ),
+                                )
+                                    .animate(
+                                      key: ValueKey(session.comboCount),
+                                    )
+                                    .scale(
+                                      begin: const Offset(0.7, 0.7),
+                                      end: const Offset(1.0, 1.0),
+                                      duration: 280.ms,
+                                      curve: Curves.elasticOut,
+                                    ),
+                              ],
                               const SizedBox(width: 12),
                               GlassContainer(
                                 padding: const EdgeInsets.symmetric(
@@ -215,13 +298,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                                   onTap: notifier.toggleTransliteration,
                                 ),
                                 const SizedBox(width: 8),
-                                _ToggleChip(
-                                  icon: LucideIcons.sparkles,
-                                  label: l10n.stressMarksToggle,
-                                  active: session.showStressMarks,
-                                  activeColor: glass.accentViolet,
-                                  onTap: notifier.toggleStressMarks,
-                                ),
+                                const StressMarkTogglePill(),
                                 const SizedBox(width: 8),
                                 _ToggleChip(
                                   icon: LucideIcons.lightbulb,
@@ -265,6 +342,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
           ),
         ),
       ),
+    ),
     );
   }
 
@@ -313,10 +391,25 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 16),
-                GlassButton(
-                  tintColor: glass.accentSapphire,
-                  onPressed: () => notifier.start(widget.args),
-                  child: Text(l10n.retryButton),
+                Wrap(
+                  spacing: 10,
+                  runSpacing: 10,
+                  alignment: WrapAlignment.center,
+                  children: [
+                    GlassButton(
+                      tintColor: glass.accentSapphire,
+                      onPressed: () {
+                        audio.stop();
+                        context.go('/settings');
+                      },
+                      child: Text(l10n.tabSettings),
+                    ),
+                    GlassButton(
+                      tintColor: glass.accentAmber,
+                      onPressed: () => notifier.start(widget.args),
+                      child: Text(l10n.retryButton),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -325,7 +418,20 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
       );
     }
 
+    final showStress = ref.watch(showStressMarksProvider);
     final exercise = session.currentExercise!;
+    final companion = BiblicalCharacterId.forUnit(bookUsfm: widget.args.bookId);
+    final mascotEmotion = session.isFeedbackVisible
+        ? (session.isLastAnswerCorrect
+            ? MascotEmotion.happy
+            : MascotEmotion.encouraging)
+        : MascotEmotion.thinking;
+    final mascotPrompt = session.isFeedbackVisible
+        ? (session.isLastAnswerCorrect
+            ? 'Awesome! You nailed it!'
+            : 'Almost there—give it another shot!')
+        : 'Tap any Russian word to hear it aloud!';
+
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(
         16,
@@ -336,6 +442,15 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: BiblicalMascotWidget(
+              character: companion,
+              emotion: mascotEmotion,
+              size: MediaQuery.sizeOf(context).width < 420 ? 76 : 96,
+              speechBubbleText: mascotPrompt,
+            ),
+          ),
           if (session.showHint && exercise.hintText != null)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
@@ -381,7 +496,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                     targetLanguageCode: session.targetLanguageCode,
                     audioService: audio,
                     showTransliteration: session.showTransliteration,
-                    showStressMarks: session.showStressMarks,
+                    showStressMarks: showStress,
                     onContinue: notifier.completeDiscovery,
                   ),
                 WordBankExercise() => WordBankExerciseWidget(
@@ -389,7 +504,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                     targetLanguageCode: session.targetLanguageCode,
                     audioService: audio,
                     showTransliteration: session.showTransliteration,
-                    showStressMarks: session.showStressMarks,
+                    showStressMarks: showStress,
                     isLocked: session.isFeedbackVisible,
                     onCheck: _handleGradedSubmit,
                   ),
@@ -398,7 +513,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                     targetLanguageCode: session.targetLanguageCode,
                     audioService: audio,
                     showTransliteration: session.showTransliteration,
-                    showStressMarks: session.showStressMarks,
+                    showStressMarks: showStress,
                     isLocked: session.isFeedbackVisible,
                     onCheck: _handleGradedSubmit,
                   ),
@@ -407,7 +522,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                     targetLanguageCode: session.targetLanguageCode,
                     audioService: audio,
                     showTransliteration: session.showTransliteration,
-                    showStressMarks: session.showStressMarks,
+                    showStressMarks: showStress,
                     isLocked: session.isFeedbackVisible,
                     onComplete: _handleGradedSubmit,
                   ),
@@ -416,7 +531,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                     targetLanguageCode: session.targetLanguageCode,
                     audioService: audio,
                     showTransliteration: session.showTransliteration,
-                    showStressMarks: session.showStressMarks,
+                    showStressMarks: showStress,
                     isLocked: session.isFeedbackVisible,
                     onCheck: _handleGradedSubmit,
                   ),

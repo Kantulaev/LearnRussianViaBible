@@ -5,13 +5,26 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/audio/audio_providers.dart';
 import '../../../core/audio/audio_service.dart';
+import '../../../core/language/russian_stress_service.dart';
+import '../../../core/language/russian_tokenizer.dart';
 import '../../../core/language/script_helper.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/theme/liquid_glass.dart';
+import '../../../core/widgets/stressed_russian_text.dart';
+import '../../../core/widgets/word_mini_pill.dart';
+import '../../audio_loop/providers/audio_loop_controller.dart';
 import '../../bible_api/data/models/bible_models.dart';
 import '../../bible_api/providers/bible_providers.dart';
+import '../../biblical_bridge/data/biblical_terms_matcher.dart';
+import '../../biblical_bridge/presentation/biblical_glossary_screen.dart';
+import '../../grammar_xray/data/grammar_analyzer_service.dart';
+import '../../grammar_xray/data/grammar_models.dart';
+import '../../grammar_xray/presentation/xray_legend_bar.dart';
 import '../../lesson/data/lesson_models.dart';
-import '../../lesson/presentation/widgets/word_breakdown_sheet.dart';
+import '../../memorizer/providers/memorizer_provider.dart';
+import '../../pronunciation/presentation/pronunciation_coach_sheet.dart';
+import '../../share_cards/presentation/share_card_studio_sheet.dart';
+import '../../study_tracks/data/chapter_difficulty_scorer.dart';
 import '../providers/bible_reader_provider.dart';
 
 /// Parallel Bible Reader supporting side-by-side and stacked verse browsing,
@@ -77,11 +90,18 @@ class BibleReaderScreen extends ConsumerWidget {
                               AppTypography.uiHeading(color: glass.textPrimary),
                         ),
                       ),
-                      if (chapterAsync.asData?.value case final ch?)
+                      if (chapterAsync.asData?.value case final ch?) ...[
+                        _CefrPill(
+                          level: ChapterDifficultyScorer.scoreChapter(
+                            ch.verses.map((v) => v.targetText).toList(),
+                          ),
+                        ),
+                        const SizedBox(width: 6),
                         _SourcePill(
                           source: ch.targetSource,
                           l10n: l10n,
                         ),
+                      ],
                     ],
                   ),
                   const SizedBox(height: 12),
@@ -213,6 +233,8 @@ class BibleReaderScreen extends ConsumerWidget {
                           ),
                         ),
                         const SizedBox(width: 8),
+                        const StressMarkTogglePill(showLabel: true),
+                        const SizedBox(width: 8),
                         GlassButton(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 12,
@@ -221,61 +243,132 @@ class BibleReaderScreen extends ConsumerWidget {
                           borderRadius: const BorderRadius.all(
                             Radius.circular(GlassTokens.radiusPill),
                           ),
-                          tintColor: selection.showStressMarks
-                              ? glass.accentViolet
+                          tintColor: selection.xrayEnabled
+                              ? glass.accentAmber
                               : null,
-                          tintOpacity: selection.showStressMarks ? 0.24 : 0.0,
-                          onPressed: selNotifier.toggleStressMarks,
-                          child: Text(
-                            l10n.stressMarksToggle,
-                            style: Theme.of(context).textTheme.labelSmall,
+                          tintOpacity: selection.xrayEnabled ? 0.28 : 0.0,
+                          onPressed: selNotifier.toggleXRay,
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(LucideIcons.eye, size: 14),
+                              const SizedBox(width: 5),
+                              Text(
+                                'X-Ray',
+                                style: Theme.of(context).textTheme.labelSmall,
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        GlassButton(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 7,
+                          ),
+                          borderRadius: const BorderRadius.all(
+                            Radius.circular(GlassTokens.radiusPill),
+                          ),
+                          tintColor: glass.accentAmber,
+                          tintOpacity: 0.14,
+                          onPressed: () {
+                            Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) => BiblicalGlossaryScreen(
+                                  audioService: audio,
+                                ),
+                              ),
+                            );
+                          },
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(LucideIcons.bookMarked, size: 14),
+                              const SizedBox(width: 5),
+                              Text(
+                                'Glossary',
+                                style: Theme.of(context).textTheme.labelSmall,
+                              ),
+                            ],
                           ),
                         ),
                       ],
                     ),
                   ),
+                  if (selection.xrayEnabled) ...[
+                    const SizedBox(height: 10),
+                    XRayLegendBar(
+                      selectedCase: selection.selectedXRayCase,
+                      onSelectCase: selNotifier.selectXRayCase,
+                    ),
+                  ],
                 ],
               ),
             ),
           ),
         ),
 
-        // Instant Lesson Generator CTA
+        // Instant Lesson Generator + Commute Mode CTA
         if (chapterAsync.asData?.value case final ch?)
           SliverPadding(
             padding: const EdgeInsets.fromLTRB(16, 2, 16, 12),
             sliver: SliverToBoxAdapter(
-              child: GlassButton(
-                expand: true,
-                tintColor: glass.accentEmerald,
-                tintOpacity: 0.30,
-                onPressed: ch.verses.isEmpty
-                    ? null
-                    : () {
-                        context.push(
-                          '/lesson',
-                          extra: LessonLaunchArgs(
-                            title: '${ch.targetBookName} ${ch.chapterNumber}',
-                            bookId: ch.bookId,
-                            chapterNumber: ch.chapterNumber,
-                            baseXp: 30,
-                            preloadedChapter: ch,
+              child: Row(
+                children: [
+                  Expanded(
+                    child: GlassButton(
+                      expand: true,
+                      tintColor: glass.accentEmerald,
+                      tintOpacity: 0.30,
+                      onPressed: ch.verses.isEmpty
+                          ? null
+                          : () {
+                              context.push(
+                                '/lesson',
+                                extra: LessonLaunchArgs(
+                                  title:
+                                      '${ch.targetBookName} ${ch.chapterNumber}',
+                                  bookId: ch.bookId,
+                                  chapterNumber: ch.chapterNumber,
+                                  baseXp: 30,
+                                  preloadedChapter: ch,
+                                ),
+                              );
+                            },
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(LucideIcons.sparkles, size: 18),
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: Text(
+                              l10n.playLessonFromChapter,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
-                        );
-                      },
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(LucideIcons.sparkles, size: 18),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                        l10n.playLessonFromChapter,
-                        overflow: TextOverflow.ellipsis,
+                        ],
                       ),
                     ),
-                  ],
-                ),
+                  ),
+                  const SizedBox(width: 8),
+                  GlassIconButton(
+                    icon: LucideIcons.headphones,
+                    size: 46,
+                    iconSize: 20,
+                    tooltip: 'Listen in Commute Mode',
+                    tintColor: glass.accentViolet,
+                    onPressed: ch.verses.isEmpty
+                        ? null
+                        : () {
+                            ref.read(audioLoopProvider.notifier).loadVerses(
+                                  verses: ch.verses,
+                                  title:
+                                      '${ch.targetBookName} ${ch.chapterNumber}',
+                                );
+                            context.push('/commute');
+                          },
+                  ),
+                ],
               ),
             ),
           ),
@@ -361,6 +454,9 @@ class BibleReaderScreen extends ConsumerWidget {
                     sideBySide: selection.sideBySide,
                     showTransliteration: selection.showTransliteration,
                     showStressMarks: selection.showStressMarks,
+                    xrayEnabled: selection.xrayEnabled,
+                    selectedXRayCase: selection.selectedXRayCase,
+                    onJumpToChapter: selNotifier.jumpTo,
                   ),
                 );
               },
@@ -534,6 +630,38 @@ class BibleReaderScreen extends ConsumerWidget {
   }
 }
 
+class _CefrPill extends StatelessWidget {
+  const _CefrPill({required this.level});
+
+  final String level;
+
+  @override
+  Widget build(BuildContext context) {
+    final glass = context.glass;
+    final color = switch (level) {
+      'A1' => glass.accentEmerald,
+      'A2' => glass.accentSapphire,
+      'B1' => glass.accentAmber,
+      _ => glass.accentViolet,
+    };
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(GlassTokens.radiusPill),
+        color: color.withValues(alpha: 0.22),
+        border: Border.all(color: color.withValues(alpha: 0.55)),
+      ),
+      child: Text(
+        level,
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+              color: glass.textPrimary,
+              fontWeight: FontWeight.w900,
+            ),
+      ),
+    );
+  }
+}
+
 class _SourcePill extends StatelessWidget {
   const _SourcePill({required this.source, required this.l10n});
 
@@ -568,7 +696,7 @@ class _SourcePill extends StatelessWidget {
   }
 }
 
-class _ParallelVerseCard extends StatelessWidget {
+class _ParallelVerseCard extends ConsumerStatefulWidget {
   const _ParallelVerseCard({
     required this.pair,
     required this.targetLanguageCode,
@@ -577,6 +705,9 @@ class _ParallelVerseCard extends StatelessWidget {
     required this.sideBySide,
     required this.showTransliteration,
     required this.showStressMarks,
+    required this.xrayEnabled,
+    required this.selectedXRayCase,
+    required this.onJumpToChapter,
   });
 
   final ParallelVersePair pair;
@@ -586,15 +717,51 @@ class _ParallelVerseCard extends StatelessWidget {
   final bool sideBySide;
   final bool showTransliteration;
   final bool showStressMarks;
+  final bool xrayEnabled;
+  final RussianCase? selectedXRayCase;
+  final void Function(String bookId, int chapterNumber) onJumpToChapter;
+
+  @override
+  ConsumerState<_ParallelVerseCard> createState() => _ParallelVerseCardState();
+}
+
+class _ParallelVerseCardState extends ConsumerState<_ParallelVerseCard> {
+  static const _grammarAnalyzer = GrammarAnalyzerService();
+  final WordMiniPillController _miniPill = WordMiniPillController();
+  BiblicalTermsMatcher? _matcher;
+  String? _selectedWord;
+
+  @override
+  void initState() {
+    super.initState();
+    BiblicalTermsMatcher.load().then((m) {
+      if (mounted) setState(() => _matcher = m);
+    }).catchError((_) {});
+  }
+
+  @override
+  void dispose() {
+    _miniPill.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     final glass = context.glass;
-    final displayTarget = showStressMarks
-        ? helper.applyStressMarks(pair.targetText)
-        : pair.targetText;
-    final tokens = helper.tokenizePreservingLayout(displayTarget);
-    final translit = helper.transliterate(pair.targetText);
+    final brightness = Theme.of(context).brightness;
+    final pair = widget.pair;
+    final showStress = ref.watch(showStressMarksProvider);
+    final stressService = ref.watch(russianStressServiceProvider);
+    final displayTarget = showStress
+        ? stressService.addStressToText(
+            widget.helper.applyStressMarks(pair.targetText),
+          )
+        : RussianStressService.stripStress(pair.targetText);
+    final tokens = RussianTokenizer.tokenize(displayTarget);
+    final translit = widget.helper.transliterate(pair.targetText);
+    final grammarTags = widget.xrayEnabled
+        ? _grammarAnalyzer.analyzeVerse(pair.targetText)
+        : const <int, WordGrammarTag>{};
 
     final targetColumn = Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -615,33 +782,100 @@ class _ParallelVerseCard extends StatelessWidget {
                 ),
               );
             }
-            return MouseRegion(
-              cursor: SystemMouseCursors.click,
-              child: GestureDetector(
-                onTap: () => showWordBreakdownSheet(
-                  context,
-                  word: token.cleanWord,
-                  languageCode: targetLanguageCode,
-                  audioService: audioService,
-                  verseContextBridge: pair.bridgeText,
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
-                  child: Text(
-                    token.raw,
-                    style: AppTypography.scriptureStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.w600,
-                      color: glass.textPrimary,
-                      height: 1.45,
+
+            final tag = grammarTags[token.wordIndex];
+            final caseColor = tag?.russianCase?.colorForBrightness(brightness);
+            final isDimmed = widget.xrayEnabled &&
+                widget.selectedXRayCase != null &&
+                tag?.russianCase != widget.selectedXRayCase;
+            final isBiblicalTerm = _matcher?.matchWord(token.cleanWord) != null;
+
+            return Builder(
+              builder: (wordContext) => MouseRegion(
+                cursor: SystemMouseCursors.click,
+                child: GestureDetector(
+                  onTap: () {
+                    setState(() => _selectedWord = token.cleanWord);
+                    _miniPill.show(
+                      anchorContext: wordContext,
+                      word: token.cleanWord,
+                      languageCode: widget.targetLanguageCode,
+                      audioService: widget.audioService,
+                    );
+                  },
+                  child: AnimatedOpacity(
+                    duration: const Duration(milliseconds: 160),
+                    opacity: isDimmed ? 0.35 : 1.0,
+                    child: Container(
+                      decoration: _selectedWord == token.cleanWord
+                          ? BoxDecoration(
+                              borderRadius: BorderRadius.circular(6),
+                              color: glass.accentSapphire.withValues(alpha: 0.22),
+                            )
+                          : null,
+                      padding:
+                          const EdgeInsets.symmetric(horizontal: 2, vertical: 1),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (widget.xrayEnabled && tag?.verbAspect != null)
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 4,
+                              vertical: 1,
+                            ),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(4),
+                              color: glass.accentViolet.withValues(alpha: 0.25),
+                            ),
+                            child: Text(
+                              tag!.verbAspect!.badge,
+                              style: TextStyle(
+                                fontSize: 9,
+                                fontWeight: FontWeight.w800,
+                                color: glass.textPrimary,
+                              ),
+                            ),
+                          ),
+                        Container(
+                          decoration: BoxDecoration(
+                            border: caseColor != null
+                                ? Border(
+                                    bottom: BorderSide(
+                                      color: caseColor,
+                                      width: 2.2,
+                                    ),
+                                  )
+                                : (isBiblicalTerm
+                                    ? Border(
+                                        bottom: BorderSide(
+                                          color: glass.accentAmber
+                                              .withValues(alpha: 0.75),
+                                          width: 1.5,
+                                        ),
+                                      )
+                                    : null),
+                          ),
+                          child: Text(
+                            token.raw,
+                            style: AppTypography.scriptureStyle(
+                              fontSize: 18,
+                              fontWeight: FontWeight.w600,
+                              color: glass.textPrimary,
+                              height: 1.45,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ),
               ),
+              ),
             );
           }).toList(),
         ),
-        if (showTransliteration && translit != pair.targetText) ...[
+        if (widget.showTransliteration && translit != pair.targetText) ...[
           const SizedBox(height: 6),
           Text(
             translit,
@@ -686,13 +920,66 @@ class _ParallelVerseCard extends StatelessWidget {
                 ),
               ),
               const Spacer(),
+              Consumer(
+                builder: (context, ref, _) {
+                  final deck = ref.watch(memorizerDeckProvider);
+                  final isSaved = deck.any((c) => c.verseId == pair.verseId);
+                  return GlassIconButton(
+                    icon: LucideIcons.brain,
+                    size: 34,
+                    iconSize: 16,
+                    tooltip: isSaved ? 'In Memory Deck' : 'Add to Memory Deck',
+                    tintColor:
+                        isSaved ? glass.accentViolet : glass.textSecondary,
+                    onPressed: () {
+                      ref.read(memorizerDeckProvider.notifier).toggleVerse(
+                            verseId: pair.verseId,
+                            reference:
+                                '${pair.bookId} ${pair.chapterNumber}:${pair.verseNumber}',
+                            targetText: pair.targetText,
+                            bridgeText: pair.bridgeText,
+                          );
+                    },
+                  );
+                },
+              ),
+              const SizedBox(width: 6),
+              GlassIconButton(
+                icon: LucideIcons.share2,
+                size: 34,
+                iconSize: 16,
+                tooltip: 'Share Card',
+                tintColor: glass.accentAmber,
+                onPressed: () => showShareCardStudioSheet(
+                  context,
+                  reference:
+                      '${pair.bookId} ${pair.chapterNumber}:${pair.verseNumber}',
+                  russianText: pair.targetText,
+                  bridgeText: pair.bridgeText,
+                ),
+              ),
+              const SizedBox(width: 6),
+              GlassIconButton(
+                icon: LucideIcons.mic,
+                size: 34,
+                iconSize: 16,
+                tooltip: 'Speak This Verse',
+                tintColor: glass.accentEmerald,
+                onPressed: () => showPronunciationCoachSheet(
+                  context,
+                  russianText: pair.targetText,
+                  reference:
+                      '${pair.bookId} ${pair.chapterNumber}:${pair.verseNumber}',
+                ),
+              ),
+              const SizedBox(width: 6),
               GlassIconButton(
                 icon: LucideIcons.volume2,
                 size: 34,
                 iconSize: 16,
-                onPressed: () => audioService.speak(
+                onPressed: () => widget.audioService.speak(
                   pair.targetText,
-                  languageCode: targetLanguageCode,
+                  languageCode: widget.targetLanguageCode,
                   speed: 1.0,
                 ),
               ),
@@ -701,9 +988,9 @@ class _ParallelVerseCard extends StatelessWidget {
                 icon: LucideIcons.turtle,
                 size: 34,
                 iconSize: 16,
-                onPressed: () => audioService.speak(
+                onPressed: () => widget.audioService.speak(
                   pair.targetText,
-                  languageCode: targetLanguageCode,
+                  languageCode: widget.targetLanguageCode,
                   speed: 0.65,
                 ),
               ),
@@ -712,7 +999,8 @@ class _ParallelVerseCard extends StatelessWidget {
           const SizedBox(height: 10),
           LayoutBuilder(
             builder: (context, constraints) {
-              final useSideBySide = sideBySide && constraints.maxWidth >= 460;
+              final useSideBySide =
+                  widget.sideBySide && constraints.maxWidth >= 460;
               if (useSideBySide) {
                 return Row(
                   crossAxisAlignment: CrossAxisAlignment.start,

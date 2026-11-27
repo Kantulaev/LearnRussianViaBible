@@ -6,10 +6,24 @@ abstract final class GlassTokens {
   static const double blurCard = 22.0;
   static const double blurElevated = 26.0;
 
-  static const double radiusSm = 14.0;
+  static const double radiusSm = 16.0;
   static const double radiusMd = 20.0;
   static const double radiusLg = 26.0;
   static const double radiusPill = 999.0;
+
+  static const List<Color> unitPalette = [
+    Color(0xFF0EA5E9), // Unit 1: Electric Sky
+    Color(0xFF8B5CF6), // Unit 2: Royal Violet
+    Color(0xFF10B981), // Unit 3: Fresh Emerald
+    Color(0xFFF97316), // Unit 4: Warm Tangerine
+    Color(0xFFEAB308), // Unit 5: Sunny Gold
+    Color(0xFFEC4899), // Unit 6: Rose Berry
+  ];
+
+  static Color unitColorFor(int unitNumber) {
+    final idx = (unitNumber - 1).abs() % unitPalette.length;
+    return unitPalette[idx];
+  }
 
   static const double borderStroke = 1.25;
 
@@ -88,12 +102,12 @@ class GlassThemeExtension extends ThemeExtension<GlassThemeExtension> {
     textPrimary: Color(0xFFF8FAFC),
     textSecondary: Color(0xFFB8C4DC),
     textTertiary: Color(0xFF7D8BA8),
-    accentSapphire: Color(0xFF5DA4FF),
+    accentSapphire: Color(0xFF38BDF8),
     accentViolet: Color(0xFFA78BFA),
-    accentAmber: Color(0xFFFFB84D),
-    accentEmerald: Color(0xFF34D399),
-    accentCoral: Color(0xFFFB7185),
-    accentGold: Color(0xFFFBBF24),
+    accentAmber: Color(0xFFFB923C),
+    accentEmerald: Color(0xFF22C55E),
+    accentCoral: Color(0xFFF43F5E),
+    accentGold: Color(0xFFFACC15),
   );
 
   static const light = GlassThemeExtension(
@@ -113,11 +127,11 @@ class GlassThemeExtension extends ThemeExtension<GlassThemeExtension> {
     textPrimary: Color(0xFF0F172A),
     textSecondary: Color(0xFF475569),
     textTertiary: Color(0xFF64748B),
-    accentSapphire: Color(0xFF2563EB),
-    accentViolet: Color(0xFF7C3AED),
-    accentAmber: Color(0xFFD97706),
-    accentEmerald: Color(0xFF059669),
-    accentCoral: Color(0xFFE11D48),
+    accentSapphire: Color(0xFF0EA5E9),
+    accentViolet: Color(0xFF8B5CF6),
+    accentAmber: Color(0xFFF97316),
+    accentEmerald: Color(0xFF22C55E),
+    accentCoral: Color(0xFFF43F5E),
     accentGold: Color(0xFFD97706),
   );
 

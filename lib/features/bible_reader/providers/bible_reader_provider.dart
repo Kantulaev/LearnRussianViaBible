@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../bible_api/data/models/bible_models.dart';
 import '../../bible_api/providers/bible_providers.dart';
+import '../../grammar_xray/data/grammar_models.dart';
 
 @immutable
 class BibleReaderSelection {
@@ -12,6 +13,8 @@ class BibleReaderSelection {
     this.sideBySide = true,
     this.showTransliteration = true,
     this.showStressMarks = true,
+    this.xrayEnabled = false,
+    this.selectedXRayCase,
   });
 
   final String bookId;
@@ -19,6 +22,8 @@ class BibleReaderSelection {
   final bool sideBySide;
   final bool showTransliteration;
   final bool showStressMarks;
+  final bool xrayEnabled;
+  final RussianCase? selectedXRayCase;
 
   BibleReaderSelection copyWith({
     String? bookId,
@@ -26,6 +31,9 @@ class BibleReaderSelection {
     bool? sideBySide,
     bool? showTransliteration,
     bool? showStressMarks,
+    bool? xrayEnabled,
+    RussianCase? selectedXRayCase,
+    bool clearSelectedXRayCase = false,
   }) {
     return BibleReaderSelection(
       bookId: bookId ?? this.bookId,
@@ -33,6 +41,10 @@ class BibleReaderSelection {
       sideBySide: sideBySide ?? this.sideBySide,
       showTransliteration: showTransliteration ?? this.showTransliteration,
       showStressMarks: showStressMarks ?? this.showStressMarks,
+      xrayEnabled: xrayEnabled ?? this.xrayEnabled,
+      selectedXRayCase: clearSelectedXRayCase
+          ? null
+          : (selectedXRayCase ?? this.selectedXRayCase),
     );
   }
 }
@@ -55,6 +67,13 @@ class BibleReaderSelectionNotifier extends Notifier<BibleReaderSelection> {
     state = state.copyWith(chapterNumber: chapter < 1 ? 1 : chapter);
   }
 
+  void jumpTo(String bookId, int chapter) {
+    state = state.copyWith(
+      bookId: bookId.toUpperCase(),
+      chapterNumber: chapter < 1 ? 1 : chapter,
+    );
+  }
+
   void toggleLayoutMode() {
     state = state.copyWith(sideBySide: !state.sideBySide);
   }
@@ -65,6 +84,20 @@ class BibleReaderSelectionNotifier extends Notifier<BibleReaderSelection> {
 
   void toggleStressMarks() {
     state = state.copyWith(showStressMarks: !state.showStressMarks);
+  }
+
+  void toggleXRay() {
+    state = state.copyWith(
+      xrayEnabled: !state.xrayEnabled,
+      clearSelectedXRayCase: state.xrayEnabled,
+    );
+  }
+
+  void selectXRayCase(RussianCase? c) {
+    state = state.copyWith(
+      selectedXRayCase: c,
+      clearSelectedXRayCase: c == null,
+    );
   }
 }
 

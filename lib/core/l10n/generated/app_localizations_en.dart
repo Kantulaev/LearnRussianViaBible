@@ -282,7 +282,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dailyGoalLabel => 'Daily XP Goal';
 
   @override
-  String get translationsSection => 'Bible Translations (HelloAO)';
+  String get translationsSection => 'Bible Translations (Bolls · Offline JSON)';
 
   @override
   String get bridgeTranslationLabel => 'Bridge Language (You Know)';
@@ -292,7 +292,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get searchTranslationsHint =>
-      'Search 1,500+ translations or languages...';
+      'Search best modern translation per language...';
 
   @override
   String get filterAll => 'All';

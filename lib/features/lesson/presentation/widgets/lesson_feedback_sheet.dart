@@ -64,6 +64,20 @@ class LessonFeedbackSheet extends StatelessWidget {
                 ),
               ],
             ),
+            if (isCorrect &&
+                correctAnswer.isNotEmpty &&
+                (correctAnswer.startsWith('That also works!') ||
+                    correctAnswer.startsWith('Tiny typo,'))) ...[
+              const SizedBox(height: 8),
+              Text(
+                correctAnswer,
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: glass.textSecondary,
+                      fontWeight: FontWeight.w600,
+                      height: 1.35,
+                    ),
+              ),
+            ],
             if (!isCorrect && correctAnswer.isNotEmpty) ...[
               const SizedBox(height: 12),
               Text(

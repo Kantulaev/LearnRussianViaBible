@@ -284,7 +284,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dailyGoalLabel => 'Дневная цель XP';
 
   @override
-  String get translationsSection => 'Переводы Библии (HelloAO)';
+  String get translationsSection => 'Переводы Библии (Bolls · Офлайн JSON)';
 
   @override
   String get bridgeTranslationLabel => 'Родной язык (опора)';
@@ -294,7 +294,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get searchTranslationsHint =>
-      'Поиск среди 1500+ переводов и языков...';
+      'Поиск: 1 лучший современный перевод на язык...';
 
   @override
   String get filterAll => 'Все';
