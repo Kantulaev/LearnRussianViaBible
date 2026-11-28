@@ -7,9 +7,13 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app/router.dart';
+import 'core/audio/web_audio_unlocker_stub.dart'
+    if (dart.library.js_interop) 'core/audio/web_audio_unlocker_web.dart';
+import 'core/config/app_brand.dart';
 import 'core/firebase/firebase_telemetry.dart';
 import 'core/l10n/generated/app_localizations.dart';
 import 'core/storage/app_database.dart';
+import 'core/storage/local_bible_index.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/data/auth_service.dart';
 import 'features/auth/providers/auth_provider.dart';
@@ -23,6 +27,9 @@ import 'firebase_options.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   LucideIcons.forceCompileTimeTreeShaking();
+  if (kIsWeb) {
+    installWebAudioUnlocker();
+  }
 
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
@@ -42,10 +49,12 @@ Future<void> main() async {
   final results = await Future.wait([
     SharedPreferences.getInstance(),
     AppDatabase.open(),
+    LocalBibleIndex.loadFromAssets(),
   ]);
 
   final prefs = results[0] as SharedPreferences;
   final database = results[1] as AppDatabase;
+  final localBibleIndex = results[2] as LocalBibleIndex;
   final rawProgression =
       await database.getProgressJson(ProgressionNotifier.storageKey);
   final initialProgression = rawProgression != null
@@ -66,6 +75,7 @@ Future<void> main() async {
       overrides: [
         sharedPreferencesProvider.overrideWithValue(prefs),
         appDatabaseProvider.overrideWithValue(database),
+        initialLocalBibleIndexProvider.overrideWithValue(localBibleIndex),
         initialProgressionProvider.overrideWithValue(initialProgression),
         authServiceProvider.overrideWithValue(authService),
         cloudSyncServiceProvider.overrideWithValue(FirestoreCloudSyncService()),
@@ -85,7 +95,7 @@ class ScriptureLingoApp extends ConsumerWidget {
     final router = ref.watch(routerProvider);
 
     return MaterialApp.router(
-      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
+      onGenerateTitle: (context) => AppBrand.appName,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       darkTheme: AppTheme.dark(),

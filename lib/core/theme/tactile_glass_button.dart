@@ -7,8 +7,11 @@ import '../audio/ui_sound_service.dart';
 import '../audio/wav_synth_generator.dart';
 import 'glass_tokens.dart';
 
-/// Duolingo-inspired 3D-pressable Liquid Glass button with glossy top specular
-/// highlight, 3.5px bottom 3D lip, snappy press depression, and Web hover lift.
+/// Warm Human Design 3D-pressable tactile button (`WarmTactileButton`) with
+/// a 3px warm darker lip, spring press depression, minimum 44x44 touch
+/// comfort, and subtle hover lift.
+typedef WarmTactileButton = TactileGlassButton;
+
 class TactileGlassButton extends StatefulWidget {
   const TactileGlassButton({
     super.key,

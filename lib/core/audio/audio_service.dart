@@ -1,7 +1,3 @@
-import 'package:flutter/foundation.dart';
-import 'package:flutter_tts/flutter_tts.dart';
-
-import '../language/russian_stress_service.dart';
 
 /// Abstract audio pronunciation interface allowing TTS now and pre-recorded
 /// chapter audio streams/files later without touching exercise widgets.
@@ -74,73 +70,6 @@ abstract final class LanguageLocaleMapper {
   static String toTtsLocale(String code) {
     final normalized = code.trim().toLowerCase();
     return _iso3ToBcp47[normalized] ?? normalized;
-  }
-}
-
-/// Cross-platform TTS implementation backed by `flutter_tts`.
-class FlutterTtsAudioService implements AudioService {
-  FlutterTtsAudioService({FlutterTts? tts}) : _tts = tts ?? FlutterTts();
-
-  final FlutterTts _tts;
-  bool _initialized = false;
-  String? _lastLocale;
-
-  Future<void> _ensureInitialized() async {
-    if (_initialized) return;
-    _initialized = true;
-    try {
-      await _tts.awaitSpeakCompletion(false);
-    } catch (_) {
-      // Ignore if platform plugin doesn't support awaitSpeakCompletion.
-    }
-  }
-
-  /// Normalizes user-facing speed (`1.0x` normal, `0.65x` slow) to `flutter_tts`
-  /// platform speech rate scale (`0.0`..`1.0`, where `0.5` is natural default on
-  /// mobile/desktop and `~1.0` on web).
-  static double mapSpeechRate(double speed, {required bool isWeb}) {
-    final clamped = speed.clamp(0.4, 1.5);
-    if (isWeb) {
-      return clamped.clamp(0.5, 1.5);
-    }
-    return (0.5 * clamped).clamp(0.2, 0.85);
-  }
-
-  @override
-  Future<void> speak(
-    String text, {
-    required String languageCode,
-    double speed = 1.0,
-  }) async {
-    final clean = RussianStressService.stripStress(text).trim();
-    if (clean.isEmpty) return;
-
-    try {
-      await _ensureInitialized();
-      final locale = LanguageLocaleMapper.toTtsLocale(languageCode);
-      if (_lastLocale != locale) {
-        await _tts.setLanguage(locale);
-        _lastLocale = locale;
-      }
-      await _tts.setSpeechRate(mapSpeechRate(speed, isWeb: kIsWeb));
-      await _tts.setPitch(1.0);
-      await _tts.stop();
-      await _tts.speak(clean);
-    } catch (_) {
-      // Gracefully ignore missing TTS voices on headless/test environments.
-    }
-  }
-
-  @override
-  Future<void> stop() async {
-    try {
-      await _tts.stop();
-    } catch (_) {}
-  }
-
-  @override
-  Future<void> dispose() async {
-    await stop();
   }
 }
 

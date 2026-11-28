@@ -3,12 +3,14 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/audio/audio_providers.dart';
-import '../../../core/audio/edge_tts_client.dart';
-import '../../../core/audio/speaking_wave_indicator.dart';
 import '../../../core/audio/ui_sound_service.dart';
 import '../../../core/audio/wav_synth_generator.dart';
+import '../../../core/audio/web_audio_unlocker_stub.dart'
+    if (dart.library.js_interop) '../../../core/audio/web_audio_unlocker_web.dart';
+import '../../../core/config/app_brand.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/theme/liquid_glass.dart';
+import '../../../core/widgets/app_logo.dart';
 import '../../bible_api/data/models/bible_models.dart';
 import '../../bible_api/data/starter_seed.dart';
 import '../../bible_api/providers/bible_providers.dart';
@@ -295,9 +297,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                 ),
               ),
               const SizedBox(height: 14),
-              const _VoiceAudioSettingsCard(),
-              const SizedBox(height: 14),
               const _SoundEffectsSettingsCard(),
+              const SizedBox(height: 14),
+              const _AudioDiagnosticCard(),
+              const SizedBox(height: 14),
+              const _AboutBrandCard(),
               const SizedBox(height: 14),
 
               // Streamed Chapter Cache Card
@@ -488,7 +492,12 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           )
         else
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 112),
+            padding: EdgeInsets.fromLTRB(
+              16,
+              0,
+              16,
+              mobileNavScrollBottomPadding(context),
+            ),
             sliver: SliverList.separated(
               itemCount: filtered.length,
               separatorBuilder: (_, _) => const SizedBox(height: 8),
@@ -605,59 +614,117 @@ class _SoundEffectsSettingsCard extends ConsumerWidget {
   }
 }
 
-class _VoiceAudioSettingsCard extends ConsumerWidget {
-  const _VoiceAudioSettingsCard();
-
-  static const String _sampleVerse = 'В начале сотворил Бог небо и землю.';
+class _AudioDiagnosticCard extends ConsumerStatefulWidget {
+  const _AudioDiagnosticCard();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final glass = context.glass;
-    final ttsState = ref.watch(ttsPlaybackProvider);
-    final ttsNotifier = ref.read(ttsPlaybackProvider.notifier);
-    final audio = ref.read(audioServiceProvider);
-    final isTesting = ttsState.isSpeaking(_sampleVerse);
+  ConsumerState<_AudioDiagnosticCard> createState() =>
+      _AudioDiagnosticCardState();
+}
 
+class _AudioDiagnosticCardState extends ConsumerState<_AudioDiagnosticCard> {
+  String? _statusHint;
+
+  @override
+  Widget build(BuildContext context) {
+    final glass = context.glass;
     return GlassCard(
-      tintColor: glass.accentViolet,
+      tintColor: glass.accentEmerald,
       tintOpacity: 0.12,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Icon(LucideIcons.volume2, size: 18, color: glass.accentViolet),
+              Icon(LucideIcons.volume2, size: 18, color: glass.accentEmerald),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
-                  'Voice & Neural Audio',
+                  'Voice & Safari Audio Check',
                   style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
+                        fontWeight: FontWeight.w800,
                       ),
                 ),
               ),
-              GlassButton(
+              TactileGlassButton(
+                color: glass.accentEmerald,
                 padding:
-                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                tintColor: glass.accentSapphire,
-                tintOpacity: 0.25,
-                onPressed: () => audio.speak(
-                  _sampleVerse,
-                  languageCode: 'rus',
-                  speed: 1.0,
-                ),
-                child: Row(
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                onPressed: () {
+                  ref.read(audioServiceProvider).speak(
+                        'Мир вам! В начале сотворил Бог небо и землю.',
+                        languageCode: 'rus',
+                      );
+                  setState(() {
+                    _statusHint = hasWebRussianVoice
+                        ? 'Playing Russian sample. If muted on iPhone, raise media volume & check Silent Mode.'
+                        : 'No Russian voice detected in browser — iOS Settings -> Accessibility -> Spoken Content -> Voices -> Russian.';
+                  });
+                },
+                child: const Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    if (isTesting)
-                      SpeakingWaveIndicator(color: glass.textPrimary, size: 14)
-                    else
-                      const Icon(LucideIcons.play, size: 14),
-                    const SizedBox(width: 6),
+                    Icon(LucideIcons.play, size: 14, color: Colors.white),
+                    SizedBox(width: 6),
                     Text(
-                      'Test Voice',
+                      'Test Russian Voice',
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          if (_statusHint != null) ...[
+            const SizedBox(height: 10),
+            Text(
+              _statusHint!,
+              style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: glass.textSecondary,
+                    height: 1.4,
+                  ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _AboutBrandCard extends StatelessWidget {
+  const _AboutBrandCard();
+
+  @override
+  Widget build(BuildContext context) {
+    final glass = context.glass;
+    return GlassCard(
+      tintColor: glass.accentAmber,
+      tintOpacity: 0.10,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              const AppLogoWidget(size: 46, showShadow: false),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      AppBrand.appName,
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w900,
+                          ),
+                    ),
+                    Text(
+                      '${AppBrand.tagline} · v${AppBrand.version}',
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                            fontWeight: FontWeight.w700,
+                            color: glass.textSecondary,
                           ),
                     ),
                   ],
@@ -665,45 +732,21 @@ class _VoiceAudioSettingsCard extends ConsumerWidget {
               ),
             ],
           ),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            children: [
-              for (final voice in RussianNeuralVoice.values)
-                GlassButton(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  tintColor: ttsState.selectedVoice == voice
-                      ? glass.accentViolet
-                      : null,
-                  tintOpacity: ttsState.selectedVoice == voice ? 0.28 : 0.0,
-                  onPressed: () => ttsNotifier.setVoice(voice),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        voice.displayName,
-                        style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                              fontWeight: FontWeight.w800,
-                            ),
-                      ),
-                      Text(
-                        voice.subtitle,
-                        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                              color: glass.textSecondary,
-                            ),
-                      ),
-                    ],
-                  ),
-                ),
-            ],
-          ),
           const SizedBox(height: 10),
-          _SettingsSwitchRow(
-            label: 'Auto-play Russian audio in Listening & Memorizer',
-            value: ttsState.autoPlayEnabled,
-            onChanged: ttsNotifier.setAutoPlay,
+          Text(
+            AppBrand.longDescription,
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: glass.textSecondary,
+                  height: 1.45,
+                ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            AppBrand.supportEmail,
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  color: glass.accentAmber,
+                  fontWeight: FontWeight.w700,
+                ),
           ),
         ],
       ),

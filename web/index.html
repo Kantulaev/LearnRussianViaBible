@@ -1,58 +1,141 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
   <base href="$FLUTTER_BASE_HREF">
 
   <meta charset="UTF-8">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="LearnRussianViaBible — Learn Russian and other languages through parallel Bible texts.">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
 
-  <!--
-    Uncomment the tag below to lay the app out underneath the parts of the
-    screen that the device obstructs, such as a display cutout, the rounded
-    corners of the screen, or a home indicator.
+  <title>LearnRussianViaBible — Learn Russian Through the Bible | Interactive Language Game</title>
+  <meta name="description" content="Learn Russian naturally through parallel Bible verses, warm voice pronunciation, Russian stress marks, and 10 interactive brain-training mini-games. Works offline on Web, iPhone, Android, and Desktop.">
+  <meta name="keywords" content="learn russian, bible russian game, parallel bible, russian stress marks, russian vocabulary, language learning game, LearnRussianViaBible">
+  <meta name="author" content="LearnRussianViaBible">
+  <meta name="robots" content="index, follow">
 
-    Without it, the browser keeps the app clear of them, and `SafeArea` and
-    `MediaQuery.paddingOf` report no padding. With it, the app covers the whole
-    screen, and it is up to the app to keep its own content out of the way,
-    which is what `SafeArea` is for.
-  -->
-  <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
+  <!-- Open Graph / WhatsApp / Telegram / Social Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://learnrussianviabible.web.app/">
+  <meta property="og:title" content="LearnRussianViaBible — Learn Russian Through the Bible">
+  <meta property="og:description" content="Progress gently from 2-word verses to full Scripture passages with warm pronunciation, stress marks, and 10 offline brain-training games.">
+  <meta property="og:image" content="https://learnrussianviabible.web.app/og-preview.png">
+  <meta property="og:locale" content="en_US">
 
-  <!-- iOS meta tags & icons -->
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="LearnRussianViaBible — Learn Russian Through the Bible">
+  <meta name="twitter:description" content="Warm, peaceful Russian language learning through parallel Scripture & 10 interactive mini-games.">
+  <meta name="twitter:image" content="https://learnrussianviabible.web.app/og-preview.png">
+
+  <!-- iOS Safari & PWA Support -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="LearnRussianViaBible">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="icon" type="image/png" href="favicon.png"/>
-
-  <title>LearnRussianViaBible</title>
+  <meta name="theme-color" content="#FAF6F0" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1A1614" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="favicon.png">
   <link rel="manifest" href="manifest.json">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100dvh;
+      min-height: -webkit-fill-available;
+      overflow: hidden;
+      overscroll-behavior: none;
+      -webkit-tap-highlight-color: transparent;
+      background-color: #FAF6F0;
+      font-family: -apple-system, BlinkMacSystemFont, "Nunito", "Segoe UI", sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      html, body {
+        background-color: #1A1614;
+      }
+      #warm-splash {
+        background: linear-gradient(180deg, #221D1A 0%, #1A1614 100%);
+        color: #F5EFE6;
+      }
+      #warm-splash .subtitle {
+        color: #B8A99A;
+      }
+    }
+    #warm-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      background: linear-gradient(180deg, #FFFDF9 0%, #FAF6F0 55%, #F5EDE2 100%);
+      color: #2C221E;
+      transition: opacity 0.35s ease;
+    }
+    #warm-splash.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    #warm-splash .logo-badge {
+      width: 82px;
+      height: 82px;
+      border-radius: 24px;
+      background: linear-gradient(135deg, #E89B48 0%, #D9822B 100%);
+      box-shadow: 0 12px 30px rgba(217, 130, 43, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: warmPulse 2s ease-in-out infinite;
+    }
+    #warm-splash .title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+    #warm-splash .subtitle {
+      font-size: 14px;
+      color: #6E5D53;
+    }
+    @keyframes warmPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+  </style>
 </head>
 <body>
-  <!--
-    You can customize the "flutter_bootstrap.js" script.
-    This is useful to provide a custom configuration to the Flutter loader
-    or to give the user feedback during the initialization process.
+  <div id="warm-splash" aria-hidden="true">
+    <div class="logo-badge">
+      <svg width="46" height="46" viewBox="0 0 46 46" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M23 11V6M15.5 13.5L12.5 9.5M30.5 13.5L33.5 9.5" stroke="#FFF8EC" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M21.5 19.5C16.5 16.5 10.5 18 8 19.5V33C11 31.2 17 30.8 21.5 34V19.5Z" fill="#FFFBF4"/>
+        <path d="M24.5 19.5C29.5 16.5 35.5 18 38 19.5V33C35 31.2 29 30.8 24.5 34V19.5Z" fill="#FFFBF4"/>
+        <rect x="21.5" y="34" width="3" height="5" rx="1.5" fill="#2F8F6B"/>
+      </svg>
+    </div>
+    <div class="title">LearnRussianViaBible</div>
+    <div class="subtitle">Warm, gentle Russian through Scripture…</div>
+  </div>
 
-    For more details:
-    * https://docs.flutter.dev/platform-integration/web/initialization
-  -->
+  <noscript>
+    <main style="max-width:720px;margin:48px auto;padding:24px;font-family:sans-serif;color:#2C221E;">
+      <h1>LearnRussianViaBible — Learn Russian Through the Bible</h1>
+      <p>Master Russian naturally from two-word Bible verses to full passages with Russian stress marks, warm voice pronunciation, parallel translations, and 10 offline brain-training mini-games.</p>
+    </main>
+  </noscript>
+
+  <script>
+    window.addEventListener('flutter-first-frame', function () {
+      var el = document.getElementById('warm-splash');
+      if (el) {
+        el.classList.add('hidden');
+        setTimeout(function () { el.remove(); }, 380);
+      }
+    });
+  </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

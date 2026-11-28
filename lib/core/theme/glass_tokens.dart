@@ -1,23 +1,35 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Design tokens for the Modern Apple Liquid Glass design system.
+/// Shared bottom clearance constant for mobile floating navigation bar.
+const double kMobileNavTotalHeight = 76.0;
+
+/// Helper returning exact scroll bottom padding to clear mobile nav + safe area.
+double mobileNavScrollBottomPadding(BuildContext context) {
+  final isWide = MediaQuery.sizeOf(context).width >= GlassTokens.wideBreakpoint;
+  if (isWide) return 32.0;
+  return MediaQuery.paddingOf(context).bottom + kMobileNavTotalHeight + 28.0;
+}
+
+/// Design tokens for the Warm Human Design system
+/// ("Sunlit Linen & Olive Grove" Light Mode & "Evening Candlelight" Dark Mode).
 abstract final class GlassTokens {
-  static const double blurSubtle = 18.0;
-  static const double blurCard = 22.0;
-  static const double blurElevated = 26.0;
+  static const double blurSubtle = 0.0;
+  static const double blurCard = 0.0;
+  static const double blurElevated = 0.0;
 
   static const double radiusSm = 16.0;
   static const double radiusMd = 20.0;
-  static const double radiusLg = 26.0;
+  static const double radiusLg = 24.0;
   static const double radiusPill = 999.0;
 
   static const List<Color> unitPalette = [
-    Color(0xFF0EA5E9), // Unit 1: Electric Sky
-    Color(0xFF8B5CF6), // Unit 2: Royal Violet
-    Color(0xFF10B981), // Unit 3: Fresh Emerald
-    Color(0xFFF97316), // Unit 4: Warm Tangerine
-    Color(0xFFEAB308), // Unit 5: Sunny Gold
-    Color(0xFFEC4899), // Unit 6: Rose Berry
+    Color(0xFF0EA5E9), // Unit 1: Sky
+    Color(0xFF2F8F6B), // Unit 2: Olive-Emerald
+    Color(0xFF8265A7), // Unit 3: Warm Fig / Lavender
+    Color(0xFFD9822B), // Unit 4: Honey Gold-Amber
+    Color(0xFFEC4899), // Unit 5: Warm Rose
+    Color(0xFFF97316), // Unit 6: Apricot Clay
+    Color(0xFF3A82A8), // Unit 7: Galilean Sky
   ];
 
   static Color unitColorFor(int unitNumber) {
@@ -25,13 +37,14 @@ abstract final class GlassTokens {
     return unitPalette[idx];
   }
 
-  static const double borderStroke = 1.25;
+  static const double borderStroke = 1.2;
+  static const double minTouchTarget = 44.0;
 
   static const double wideBreakpoint = 720.0;
   static const double maxContentWidth = 800.0;
 
-  static const Duration springDuration = Duration(milliseconds: 280);
-  static const Duration ambientDuration = Duration(seconds: 16);
+  static const Duration springDuration = Duration(milliseconds: 240);
+  static const Duration ambientDuration = Duration(seconds: 18);
 }
 
 /// Theme extension supplying Light and Dark Liquid Glass color tokens.
@@ -87,52 +100,52 @@ class GlassThemeExtension extends ThemeExtension<GlassThemeExtension> {
 
   static const dark = GlassThemeExtension(
     isDark: true,
-    meshBase: Color(0xFF070B18),
-    meshSapphire: Color(0xFF1A4B9C),
-    meshViolet: Color(0xFF563A9C),
-    meshAmber: Color(0xFFD98A2B),
-    surfaceFillTop: Color(0x2BFFFFFF),
-    surfaceFillBottom: Color(0x12FFFFFF),
-    surfaceFillElevated: Color(0x36FFFFFF),
-    borderHighlight: Color(0x99FFFFFF),
-    borderMid: Color(0x38FFFFFF),
-    borderFade: Color(0x14FFFFFF),
-    innerSpecular: Color(0x28FFFFFF),
-    shadowColor: Color(0x5508122E),
-    textPrimary: Color(0xFFF8FAFC),
-    textSecondary: Color(0xFFB8C4DC),
-    textTertiary: Color(0xFF7D8BA8),
-    accentSapphire: Color(0xFF38BDF8),
-    accentViolet: Color(0xFFA78BFA),
-    accentAmber: Color(0xFFFB923C),
-    accentEmerald: Color(0xFF22C55E),
-    accentCoral: Color(0xFFF43F5E),
-    accentGold: Color(0xFFFACC15),
+    meshBase: Color(0xFF1A1614),
+    meshSapphire: Color(0xFF241E1B),
+    meshViolet: Color(0xFF2A211D),
+    meshAmber: Color(0xFF33261B),
+    surfaceFillTop: Color(0xFF292320),
+    surfaceFillBottom: Color(0xFF241E1B),
+    surfaceFillElevated: Color(0xFF312A26),
+    borderHighlight: Color(0xFF473B34),
+    borderMid: Color(0xFF3D332D),
+    borderFade: Color(0xFF302823),
+    innerSpecular: Color(0xFF3A312B),
+    shadowColor: Color(0x40120D0A),
+    textPrimary: Color(0xFFF5EFE6),
+    textSecondary: Color(0xFFB8A99A),
+    textTertiary: Color(0xFF8C7E71),
+    accentSapphire: Color(0xFF64A8CC),
+    accentViolet: Color(0xFFA98EC9),
+    accentAmber: Color(0xFFF0A84C),
+    accentEmerald: Color(0xFF4DB88E),
+    accentCoral: Color(0xFFE07A7A),
+    accentGold: Color(0xFFF0A84C),
   );
 
   static const light = GlassThemeExtension(
     isDark: false,
-    meshBase: Color(0xFFF3F6FC),
-    meshSapphire: Color(0xFFB8DCFF),
-    meshViolet: Color(0xFFDCD3FF),
-    meshAmber: Color(0xFFFFE5B4),
-    surfaceFillTop: Color(0xB8FFFFFF),
-    surfaceFillBottom: Color(0x70FFFFFF),
-    surfaceFillElevated: Color(0xCCFFFFFF),
-    borderHighlight: Color(0xFFFFFFFF),
-    borderMid: Color(0x99FFFFFF),
-    borderFade: Color(0x3D94A3B8),
-    innerSpecular: Color(0xD8FFFFFF),
-    shadowColor: Color(0x245175B8),
-    textPrimary: Color(0xFF0F172A),
-    textSecondary: Color(0xFF475569),
-    textTertiary: Color(0xFF64748B),
-    accentSapphire: Color(0xFF0EA5E9),
-    accentViolet: Color(0xFF8B5CF6),
-    accentAmber: Color(0xFFF97316),
-    accentEmerald: Color(0xFF22C55E),
-    accentCoral: Color(0xFFF43F5E),
-    accentGold: Color(0xFFD97706),
+    meshBase: Color(0xFFFAF6F0),
+    meshSapphire: Color(0xFFF5EDE2),
+    meshViolet: Color(0xFFFEF3E2),
+    meshAmber: Color(0xFFF7E5CE),
+    surfaceFillTop: Color(0xFFFFFFFF),
+    surfaceFillBottom: Color(0xFFFFFDF8),
+    surfaceFillElevated: Color(0xFFFFFFFF),
+    borderHighlight: Color(0xFFEAE0D4),
+    borderMid: Color(0xFFE5D9CA),
+    borderFade: Color(0xFFEFE5D9),
+    innerSpecular: Color(0xFFFFFBF4),
+    shadowColor: Color(0x144A3728),
+    textPrimary: Color(0xFF2C221E),
+    textSecondary: Color(0xFF6E5D53),
+    textTertiary: Color(0xFF9C897E),
+    accentSapphire: Color(0xFF3A82A8),
+    accentViolet: Color(0xFF8265A7),
+    accentAmber: Color(0xFFD9822B),
+    accentEmerald: Color(0xFF2F8F6B),
+    accentCoral: Color(0xFFD65A5A),
+    accentGold: Color(0xFFE89B48),
   );
 
   @override

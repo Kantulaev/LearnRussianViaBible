@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -20,25 +21,54 @@ class WordMiniPillController {
 
   bool get isShowing => _entry != null;
 
-  /// Resolves a concise English translation for [word] without opening any
-  /// modal dialog or bottom sheet.
+  /// Resolves a concise translation for [word] without opening any
+  /// modal dialog or bottom sheet, preferring smart alignment against
+  /// [parallelVerseText] when available.
   static Future<String> resolveConciseTranslation({
     required String word,
     required String languageCode,
+    String? parallelVerseText,
+    String? targetVerseText,
+    int? wordIndex,
   }) async {
     final helper = ScriptHelperRegistry.forLanguage(languageCode);
-    final gloss = helper.quickGloss(word);
+    final isParallelCjk = parallelVerseText != null &&
+        RegExp(r'[\u4e00-\u9fff\u3040-\u30ff]').hasMatch(parallelVerseText);
+
+    // For English/Latin parallel verses, check known glosses/terms first
+    // if they match or refine the parallel verse.
+    final gloss = !isParallelCjk ? helper.quickGloss(word) : null;
     if (gloss != null && gloss.trim().isNotEmpty) {
       return gloss.trim();
     }
 
-    try {
-      final matcher = await BiblicalTermsMatcher.load();
-      final term = matcher.matchWord(word);
-      if (term != null && term.englishEquivalent.isNotEmpty) {
-        return term.englishEquivalent;
+    if (!isParallelCjk) {
+      try {
+        final matcher = await BiblicalTermsMatcher.load();
+        final term = matcher.matchWord(word);
+        if (term != null && term.englishEquivalent.isNotEmpty) {
+          return term.englishEquivalent;
+        }
+      } catch (_) {}
+    }
+
+    // Smart alignment directly from the neighboring parallel translation.
+    if (parallelVerseText != null && parallelVerseText.trim().isNotEmpty) {
+      final aligned = alignFromParallelVerse(
+        word: word,
+        targetVerseText: targetVerseText,
+        parallelVerseText: parallelVerseText,
+        wordIndex: wordIndex,
+      );
+      if (aligned != null && aligned.isNotEmpty) {
+        return aligned;
       }
-    } catch (_) {}
+    }
+
+    final fallbackGloss = helper.quickGloss(word);
+    if (fallbackGloss != null && fallbackGloss.trim().isNotEmpty) {
+      return fallbackGloss.trim();
+    }
 
     final translit = helper.transliterate(word);
     if (translit.isNotEmpty && translit != word) {
@@ -47,13 +77,79 @@ class WordMiniPillController {
     return word;
   }
 
-  /// Speaks [word] immediately and displays a floating Liquid Glass mini-pill
-  /// anchored above (or below if near top) [anchorContext].
+  /// Smartly aligns [word] (at [wordIndex] in [targetVerseText]) to the
+  /// corresponding word or short phrase in [parallelVerseText] without needing
+  /// an external dictionary.
+  static String? alignFromParallelVerse({
+    required String word,
+    required String parallelVerseText,
+    String? targetVerseText,
+    int? wordIndex,
+  }) {
+    final cleanTarget = (targetVerseText ?? '').trim();
+    final targetWords = RegExp(r"[\p{L}\p{M}]+", unicode: true)
+        .allMatches(cleanTarget)
+        .map((m) => m.group(0)!)
+        .toList(growable: false);
+
+    final totalWords = targetWords.length;
+    final idx = (wordIndex ??
+            targetWords.indexWhere(
+              (w) => w.toLowerCase() == word.toLowerCase(),
+            ))
+        .clamp(0, math.max(0, totalWords - 1));
+    final ratio = totalWords <= 1 ? 0.5 : idx / (totalWords - 1);
+
+    final isCjk =
+        RegExp(r'[\u4e00-\u9fff\u3040-\u30ff]').hasMatch(parallelVerseText);
+    if (isCjk) {
+      final chars = parallelVerseText
+          .replaceAll(RegExp(r'[\s\p{P}\p{S}]+', unicode: true), '');
+      if (chars.isEmpty) return null;
+      final center = (ratio * (chars.length - 1)).round();
+      final isShortParticle = word.length <= 2;
+      final span = isShortParticle ? 1 : 2;
+      final start = (center - (span > 1 ? 1 : 0))
+          .clamp(0, math.max(0, chars.length - span))
+          .toInt();
+      final end = (start + span).clamp(start + 1, chars.length).toInt();
+      return chars.substring(start, end);
+    }
+
+    final bridgeWords = RegExp(r"[\p{L}\p{M}'’-]+", unicode: true)
+        .allMatches(parallelVerseText)
+        .map((m) => m.group(0)!)
+        .toList(growable: false);
+    if (bridgeWords.isEmpty) return null;
+
+    var center = (ratio * (bridgeWords.length - 1)).round();
+    const skipArticles = {'the', 'a', 'an', 'of', 'to', 'el', 'la', 'le', 'un'};
+    final isShortRussian = word.length <= 2;
+
+    if (!isShortRussian && skipArticles.contains(bridgeWords[center].toLowerCase())) {
+      for (final delta in const [1, -1, 2, -2]) {
+        final cand = center + delta;
+        if (cand >= 0 &&
+            cand < bridgeWords.length &&
+            !skipArticles.contains(bridgeWords[cand].toLowerCase())) {
+          center = cand;
+          break;
+        }
+      }
+    }
+    return bridgeWords[center];
+  }
+
+  /// Speaks [word] immediately (with tactile micro-SFX) without showing any
+  /// floating tooltip overlay.
   Future<void> show({
     required BuildContext anchorContext,
     required String word,
     required String languageCode,
     required AudioService audioService,
+    String? parallelVerseText,
+    String? targetVerseText,
+    int? wordIndex,
   }) async {
     dismiss();
 
@@ -64,69 +160,6 @@ class WordMiniPillController {
           .read(uiSoundServiceProvider)
           .play(UiSoundEffect.wordPeek);
     } catch (_) {}
-
-    final renderBox = anchorContext.findRenderObject() as RenderBox?;
-    final overlay = Overlay.maybeOf(anchorContext);
-    if (renderBox == null || !renderBox.hasSize || overlay == null) return;
-
-    final wordTopLeft = renderBox.localToGlobal(Offset.zero);
-    final wordRect = wordTopLeft & renderBox.size;
-    final translation = await resolveConciseTranslation(
-      word: word,
-      languageCode: languageCode,
-    );
-
-    if (!anchorContext.mounted) return;
-    dismiss();
-
-    final mediaSize = MediaQuery.sizeOf(anchorContext);
-    final topPadding = MediaQuery.paddingOf(anchorContext).top;
-
-    final showBelow = wordRect.top - topPadding < 76;
-    const maxPillWidth = 220.0;
-    const edgePadding = 12.0;
-
-    final targetCenterX = wordRect.center.dx;
-    final left = (targetCenterX - (maxPillWidth / 2)).clamp(
-      edgePadding,
-      (mediaSize.width - maxPillWidth - edgePadding).clamp(
-        edgePadding,
-        double.infinity,
-      ),
-    );
-    final arrowOffsetX = (targetCenterX - left).clamp(16.0, maxPillWidth - 16.0);
-
-    _entry = OverlayEntry(
-      builder: (ctx) => Stack(
-        children: [
-          Positioned.fill(
-            child: GestureDetector(
-              behavior: HitTestBehavior.translucent,
-              onTap: dismiss,
-              onPanStart: (_) => dismiss(),
-            ),
-          ),
-          Positioned(
-            left: left,
-            top: showBelow ? wordRect.bottom + 6 : null,
-            bottom: showBelow
-                ? null
-                : (mediaSize.height - wordRect.top) + 6,
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: maxPillWidth),
-              child: WordMiniPill(
-                translation: translation,
-                pointsDown: !showBelow,
-                arrowOffsetX: arrowOffsetX,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-
-    overlay.insert(_entry!);
-    _dismissTimer = Timer(const Duration(milliseconds: 3500), dismiss);
   }
 
   void dismiss() {
@@ -202,19 +235,11 @@ class WordMiniPill extends StatelessWidget {
 
     return Column(
       mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
-        if (!pointsDown)
-          Padding(
-            padding: EdgeInsets.only(left: (arrowOffsetX - 6).clamp(8.0, 180.0)),
-            child: arrow,
-          ),
+        if (!pointsDown) arrow,
         pill,
-        if (pointsDown)
-          Padding(
-            padding: EdgeInsets.only(left: (arrowOffsetX - 6).clamp(8.0, 180.0)),
-            child: arrow,
-          ),
+        if (pointsDown) arrow,
       ],
     )
         .animate()

@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../widgets/app_logo.dart';
 import 'glass_container.dart';
 import 'glass_tokens.dart';
 
@@ -104,8 +105,6 @@ class GlassNavigationRail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final glass = context.glass;
-
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 16, 0, 16),
       child: GlassContainer(
@@ -123,26 +122,7 @@ class GlassNavigationRail extends StatelessWidget {
               padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
               child: Row(
                 children: [
-                  Container(
-                    width: 36,
-                    height: 36,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          glass.accentSapphire,
-                          glass.accentViolet,
-                        ],
-                      ),
-                    ),
-                    child: const Icon(
-                      LucideIcons.sparkles,
-                      size: 18,
-                      color: Colors.white,
-                    ),
-                  ),
+                  const AppLogoWidget(size: 36, showShadow: false),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Text(

@@ -55,7 +55,7 @@ class LessonFeedbackSheet extends StatelessWidget {
                   child: Text(
                     isCorrect
                         ? l10n.feedbackCorrectTitle
-                        : l10n.feedbackIncorrectTitle,
+                        : 'So close — let’s try it together!',
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w800,
                           color: glass.textPrimary,

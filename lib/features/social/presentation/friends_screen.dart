@@ -380,7 +380,12 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
           )
         else
           SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 112),
+            padding: EdgeInsets.fromLTRB(
+              16,
+              0,
+              16,
+              mobileNavScrollBottomPadding(context),
+            ),
             sliver: SliverList.separated(
               itemCount: friendsState.leaderboard.length,
               separatorBuilder: (_, _) => const SizedBox(height: 10),

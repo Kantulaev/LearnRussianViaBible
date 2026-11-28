@@ -3,8 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/config/app_brand.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/theme/liquid_glass.dart';
+import '../../../core/widgets/app_logo.dart';
 import '../data/auth_models.dart';
 import '../providers/auth_provider.dart';
 
@@ -46,33 +48,7 @@ class GoogleSignInScreen extends ConsumerWidget {
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       Center(
-                        child: Container(
-                          width: 82,
-                          height: 82,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            gradient: LinearGradient(
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                              colors: [
-                                glass.accentSapphire,
-                                glass.accentViolet,
-                                glass.accentAmber,
-                              ],
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: glass.accentSapphire.withValues(alpha: 0.4),
-                                blurRadius: 28,
-                              ),
-                            ],
-                          ),
-                          child: const Icon(
-                            LucideIcons.sparkles,
-                            size: 38,
-                            color: Colors.white,
-                          ),
-                        )
+                        child: const AppLogoWidget(size: 84)
                             .animate()
                             .scale(
                               begin: const Offset(0.75, 0.75),
@@ -82,7 +58,17 @@ class GoogleSignInScreen extends ConsumerWidget {
                             )
                             .fadeIn(duration: 240.ms),
                       ),
-                      const SizedBox(height: 22),
+                      const SizedBox(height: 18),
+                      Text(
+                        AppBrand.appName,
+                        textAlign: TextAlign.center,
+                        style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                              color: glass.accentAmber,
+                              fontWeight: FontWeight.w900,
+                              letterSpacing: 0.3,
+                            ),
+                      ),
+                      const SizedBox(height: 4),
                       Text(
                         l10n.signInTitle,
                         textAlign: TextAlign.center,

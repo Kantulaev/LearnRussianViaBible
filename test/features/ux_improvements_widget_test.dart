@@ -16,7 +16,7 @@ import 'package:bible_game/features/study_tracks/providers/study_tracks_provider
 
 void main() {
   testWidgets(
-      'Tapping a Russian word shows WordMiniPill and does NOT open a modal sheet',
+      'Tapping a Russian word speaks the word without showing WordMiniPill or modal sheet',
       (tester) async {
     final audio = NoOpAudioService();
     const exercise = VerseDiscoveryExercise(
@@ -59,7 +59,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 200));
 
-    expect(find.byType(WordMiniPill), findsOneWidget);
+    expect(find.byType(WordMiniPill), findsNothing);
     expect(find.byType(BottomSheet), findsNothing);
     expect(find.byType(Dialog), findsNothing);
     expect(audio.spokenLog.last.text, 'начале');

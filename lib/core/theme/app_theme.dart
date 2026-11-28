@@ -3,8 +3,8 @@ import 'package:google_fonts/google_fonts.dart';
 
 import 'glass_tokens.dart';
 
-/// Typography helpers pairing warm rounded UI headings/buttons (`Nunito`)
-/// with crisp, legible Cyrillic Scripture text (`Rubik`) supporting `\u0301`.
+/// Warm Human Design typography helpers pairing friendly `Nunito` headings &
+/// UI labels with crisp legible Cyrillic Scripture (`Rubik` / `Lora`).
 abstract final class AppTypography {
   static TextStyle scriptureStyle({
     double fontSize = 20,
@@ -19,6 +19,20 @@ abstract final class AppTypography {
       color: color,
       height: height,
       letterSpacing: letterSpacing,
+    );
+  }
+
+  static TextStyle literaryVerseStyle({
+    double fontSize = 19,
+    FontWeight fontWeight = FontWeight.w500,
+    Color? color,
+    double height = 1.6,
+  }) {
+    return GoogleFonts.lora(
+      fontSize: fontSize,
+      fontWeight: fontWeight,
+      color: color,
+      height: height,
     );
   }
 
@@ -37,7 +51,8 @@ abstract final class AppTypography {
   }
 }
 
-/// Light and Dark Material 3 themes wired to [GlassThemeExtension].
+/// Light ("Sunlit Linen & Olive Grove") and Dark ("Evening Candlelight")
+/// Material 3 themes wired to [GlassThemeExtension].
 abstract final class AppTheme {
   static ThemeData light() => _buildTheme(Brightness.light);
 
@@ -52,11 +67,11 @@ abstract final class AppTheme {
       brightness: brightness,
       scaffoldBackgroundColor: glass.meshBase,
       colorScheme: ColorScheme.fromSeed(
-        seedColor: glass.accentSapphire,
+        seedColor: glass.accentAmber,
         brightness: brightness,
-        primary: glass.accentSapphire,
-        secondary: glass.accentViolet,
-        tertiary: glass.accentAmber,
+        primary: glass.accentAmber,
+        secondary: glass.accentEmerald,
+        tertiary: glass.accentSapphire,
         error: glass.accentCoral,
         surface: glass.meshBase,
       ),

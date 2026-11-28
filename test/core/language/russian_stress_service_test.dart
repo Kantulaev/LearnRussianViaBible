@@ -25,7 +25,7 @@ void main() {
     test('preserves punctuation and handles hyphenated words', () {
       expect(
         service.addStressToText('«В начале, — кто-нибудь сказал — Бога!»'),
-        '«В нача\u0301ле, — кто-нибу\u0301дь сказал — Бо\u0301га!»',
+        '«В нача\u0301ле, — кто-нибу\u0301дь сказа\u0301л — Бо\u0301га!»',
       );
     });
 

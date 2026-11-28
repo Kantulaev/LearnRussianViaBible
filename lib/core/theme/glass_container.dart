@@ -1,15 +1,12 @@
-import 'dart:ui';
-
 import 'package:material_ui/material_ui.dart';
 
 import 'glass_tokens.dart';
 
-/// Core Apple Liquid Glass surface primitive featuring optional backdrop blur,
-/// translucent fill, inner specular highlight, soft diffused shadow,
-/// and a directional light-refraction border.
-///
-/// Set [useBackdropFilter] to `false` for high-density scrolling list items to
-/// preserve locked 120fps frame times while keeping full Liquid Glass styling.
+/// Aliased as [WarmCard] — high-performance 60 fps Warm Human Design surface
+/// featuring sunlit warm paper gradients, soft sand borders, and diffused
+/// warm-brown elevation shadows (with zero expensive `BackdropFilter` GPU blur).
+typedef WarmCard = GlassContainer;
+
 class GlassContainer extends StatelessWidget {
   const GlassContainer({
     super.key,
@@ -21,13 +18,13 @@ class GlassContainer extends StatelessWidget {
     this.borderRadius = const BorderRadius.all(
       Radius.circular(GlassTokens.radiusLg),
     ),
-    this.blurSigma = GlassTokens.blurCard,
+    this.blurSigma = 0.0,
     this.tintColor,
-    this.tintOpacity = 0.14,
+    this.tintOpacity = 0.10,
     this.elevated = false,
     this.borderWidth = GlassTokens.borderStroke,
     this.showShadow = true,
-    this.useBackdropFilter = true,
+    this.useBackdropFilter = false,
   });
 
   final Widget child;
@@ -46,90 +43,65 @@ class GlassContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final glass = context.glass;
+    final theme = context.glass;
     final topColor = tintColor != null
         ? Color.alphaBlend(
-            tintColor!.withValues(alpha: tintOpacity + (glass.isDark ? 0.04 : 0.02)),
-            elevated ? glass.surfaceFillElevated : glass.surfaceFillTop,
+            tintColor!.withValues(
+              alpha: (tintOpacity * (theme.isDark ? 0.55 : 0.45)).clamp(0.03, 0.25),
+            ),
+            elevated ? theme.surfaceFillElevated : theme.surfaceFillTop,
           )
-        : (elevated ? glass.surfaceFillElevated : glass.surfaceFillTop);
+        : (elevated ? theme.surfaceFillElevated : theme.surfaceFillTop);
     final bottomColor = tintColor != null
         ? Color.alphaBlend(
-            tintColor!.withValues(alpha: tintOpacity * 0.55),
-            glass.surfaceFillBottom,
+            tintColor!.withValues(
+              alpha: (tintOpacity * 0.28).clamp(0.02, 0.16),
+            ),
+            theme.surfaceFillBottom,
           )
-        : glass.surfaceFillBottom;
+        : theme.surfaceFillBottom;
 
-    final borderTopLeft = tintColor != null
-        ? Color.lerp(glass.borderHighlight, tintColor!, 0.35)!
-        : glass.borderHighlight;
-    final borderMid = tintColor != null
-        ? Color.lerp(glass.borderMid, tintColor!, 0.25)!
-        : glass.borderMid;
-    final borderBottomRight = tintColor != null
-        ? Color.lerp(glass.borderFade, tintColor!, 0.15)!
-        : glass.borderFade;
+    final borderColor = tintColor != null
+        ? Color.lerp(theme.borderHighlight, tintColor!, 0.28)!
+        : theme.borderHighlight;
 
     final effectiveShadowColor = tintColor != null
-        ? tintColor!.withValues(alpha: glass.isDark ? 0.22 : 0.16)
-        : glass.shadowColor;
-
-    final paintedContent = CustomPaint(
-      painter: _DirectionalGlassBorderPainter(
-        borderRadius: borderRadius,
-        strokeWidth: borderWidth,
-        highlightColor: borderTopLeft,
-        midColor: borderMid,
-        fadeColor: borderBottomRight,
-        innerSpecularColor: glass.innerSpecular,
-      ),
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: borderRadius,
-          gradient: LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: [topColor, bottomColor],
-          ),
-        ),
-        child: Padding(
-          padding: padding ?? EdgeInsets.zero,
-          child: child,
-        ),
-      ),
-    );
+        ? Color.lerp(theme.shadowColor, tintColor!, 0.16)!
+            .withValues(alpha: theme.isDark ? 0.30 : 0.14)
+        : theme.shadowColor;
 
     return Container(
       width: width,
       height: height,
       margin: margin,
-      decoration: showShadow
-          ? BoxDecoration(
-              borderRadius: borderRadius,
-              boxShadow: [
+      decoration: BoxDecoration(
+        borderRadius: borderRadius,
+        border: Border.all(color: borderColor, width: borderWidth),
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [topColor, bottomColor],
+        ),
+        boxShadow: showShadow
+            ? [
                 BoxShadow(
                   color: effectiveShadowColor,
-                  blurRadius: elevated ? 28 : 18,
-                  spreadRadius: -4,
-                  offset: const Offset(0, 8),
+                  blurRadius: elevated ? 20 : 12,
+                  spreadRadius: -2,
+                  offset: Offset(0, elevated ? 7 : 4),
                 ),
-              ],
-            )
-          : null,
-      child: ClipRRect(
-        borderRadius: borderRadius,
-        child: useBackdropFilter
-            ? BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: blurSigma, sigmaY: blurSigma),
-                child: paintedContent,
-              )
-            : paintedContent,
+              ]
+            : null,
+      ),
+      child: Padding(
+        padding: padding ?? EdgeInsets.zero,
+        child: child,
       ),
     );
   }
 }
 
-/// Convenience card wrapper around [GlassContainer] with standard padding.
+/// Convenience card wrapper around [GlassContainer] / [WarmCard].
 class GlassCard extends StatelessWidget {
   const GlassCard({
     super.key,
@@ -137,13 +109,13 @@ class GlassCard extends StatelessWidget {
     this.padding = const EdgeInsets.all(18),
     this.margin,
     this.tintColor,
-    this.tintOpacity = 0.14,
+    this.tintOpacity = 0.10,
     this.borderRadius = const BorderRadius.all(
       Radius.circular(GlassTokens.radiusLg),
     ),
-    this.blurSigma = GlassTokens.blurCard,
+    this.blurSigma = 0.0,
     this.elevated = false,
-    this.useBackdropFilter = true,
+    this.useBackdropFilter = false,
     this.onTap,
   });
 
@@ -166,9 +138,7 @@ class GlassCard extends StatelessWidget {
       tintColor: tintColor,
       tintOpacity: tintOpacity,
       borderRadius: borderRadius,
-      blurSigma: blurSigma,
       elevated: elevated,
-      useBackdropFilter: useBackdropFilter,
       child: child,
     );
 
@@ -182,66 +152,5 @@ class GlassCard extends StatelessWidget {
         child: container,
       ),
     );
-  }
-}
-
-class _DirectionalGlassBorderPainter extends CustomPainter {
-  const _DirectionalGlassBorderPainter({
-    required this.borderRadius,
-    required this.strokeWidth,
-    required this.highlightColor,
-    required this.midColor,
-    required this.fadeColor,
-    required this.innerSpecularColor,
-  });
-
-  final BorderRadius borderRadius;
-  final double strokeWidth;
-  final Color highlightColor;
-  final Color midColor;
-  final Color fadeColor;
-  final Color innerSpecularColor;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final rect = Offset.zero & size;
-    final rrect = borderRadius.toRRect(rect);
-
-    final innerRect = rect.deflate(strokeWidth);
-    final innerRRect = borderRadius.toRRect(innerRect);
-    final innerPaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.0
-      ..shader = LinearGradient(
-        begin: Alignment.topCenter,
-        end: Alignment.center,
-        colors: [
-          innerSpecularColor,
-          innerSpecularColor.withValues(alpha: 0.0),
-        ],
-      ).createShader(innerRect);
-    canvas.drawRRect(innerRRect, innerPaint);
-
-    final borderPaint = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = strokeWidth
-      ..shader = LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: [highlightColor, midColor, fadeColor],
-        stops: const [0.0, 0.45, 1.0],
-      ).createShader(rect);
-
-    canvas.drawRRect(rrect.deflate(strokeWidth / 2), borderPaint);
-  }
-
-  @override
-  bool shouldRepaint(covariant _DirectionalGlassBorderPainter oldDelegate) {
-    return oldDelegate.borderRadius != borderRadius ||
-        oldDelegate.strokeWidth != strokeWidth ||
-        oldDelegate.highlightColor != highlightColor ||
-        oldDelegate.midColor != midColor ||
-        oldDelegate.fadeColor != fadeColor ||
-        oldDelegate.innerSpecularColor != innerSpecularColor;
   }
 }

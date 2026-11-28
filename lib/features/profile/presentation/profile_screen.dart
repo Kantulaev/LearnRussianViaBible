@@ -33,7 +33,12 @@ class ProfileScreen extends ConsumerWidget {
     final achievements = _buildAchievements(progression, l10n);
 
     return ListView(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 112),
+      padding: EdgeInsets.fromLTRB(
+        16,
+        16,
+        16,
+        mobileNavScrollBottomPadding(context),
+      ),
       children: [
         // Google Account & Cloud Sync Card
         if (authUser != null) ...[

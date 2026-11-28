@@ -439,7 +439,12 @@ class BibleReaderScreen extends ConsumerWidget {
             ),
           ),
           data: (chapter) => SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 0, 16, 112),
+            padding: EdgeInsets.fromLTRB(
+              16,
+              0,
+              16,
+              mobileNavScrollBottomPadding(context),
+            ),
             sliver: SliverList.separated(
               itemCount: chapter.verses.length,
               separatorBuilder: (_, _) => const SizedBox(height: 12),
@@ -801,6 +806,9 @@ class _ParallelVerseCardState extends ConsumerState<_ParallelVerseCard> {
                       word: token.cleanWord,
                       languageCode: widget.targetLanguageCode,
                       audioService: widget.audioService,
+                      parallelVerseText: pair.bridgeText,
+                      targetVerseText: pair.targetText,
+                      wordIndex: token.wordIndex,
                     );
                   },
                   child: AnimatedOpacity(
@@ -890,8 +898,9 @@ class _ParallelVerseCardState extends ConsumerState<_ParallelVerseCard> {
 
     final bridgeColumn = Text(
       pair.bridgeText,
-      style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            color: glass.textSecondary,
+      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
+            color: glass.textPrimary.withValues(alpha: 0.88),
+            fontSize: 17,
             height: 1.5,
           ),
     );
@@ -1002,18 +1011,19 @@ class _ParallelVerseCardState extends ConsumerState<_ParallelVerseCard> {
               final useSideBySide =
                   widget.sideBySide && constraints.maxWidth >= 460;
               if (useSideBySide) {
-                return Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(child: targetColumn),
-                    Container(
-                      width: 1,
-                      height: 48,
-                      margin: const EdgeInsets.symmetric(horizontal: 14),
-                      color: glass.borderMid,
-                    ),
-                    Expanded(child: bridgeColumn),
-                  ],
+                return IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(child: targetColumn),
+                      Container(
+                        width: 1,
+                        margin: const EdgeInsets.symmetric(horizontal: 14),
+                        color: glass.borderMid,
+                      ),
+                      Expanded(child: bridgeColumn),
+                    ],
+                  ),
                 );
               }
               return Column(

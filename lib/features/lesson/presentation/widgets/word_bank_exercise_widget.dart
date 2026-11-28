@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/audio/audio_service.dart';
 import '../../../../core/audio/ui_sound_service.dart';
 import '../../../../core/audio/wav_synth_generator.dart';
+import '../../../../core/language/russian_tokenizer.dart';
 import '../../../../core/language/script_helper.dart';
 import '../../../../core/l10n/generated/app_localizations.dart';
 import '../../../../core/theme/liquid_glass.dart';
@@ -60,7 +61,7 @@ class _WordBankExerciseWidgetState extends State<WordBankExerciseWidget> {
           .play(UiSoundEffect.chipPick);
     } catch (_) {}
     widget.audioService.speak(
-      word,
+      PunctuationAwareTokenizer.cleanForLookup(word),
       languageCode: widget.targetLanguageCode,
       speed: 1.0,
     );

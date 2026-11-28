@@ -55,7 +55,7 @@ class BollsApiClient {
     'polish': 'UBG',
     'polski': 'UBG',
     'arabic': 'NAV',
-    'chinese': 'CUV',
+    'chinese': 'CUNPS',
     'korean': 'RNKSV',
     'japanese': 'JLB',
     'turkish': 'YTC',

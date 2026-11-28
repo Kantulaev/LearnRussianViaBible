@@ -11,7 +11,7 @@ class TtsPlaybackState {
     this.isPlaying = false,
     this.isLoading = false,
     this.currentlySpeakingId,
-    this.selectedVoice = RussianNeuralVoice.svetlana,
+    this.selectedVoice = RussianNeuralVoice.googleHd,
     this.autoPlayEnabled = true,
     this.slowSpeedRate = 0.68,
   });
@@ -69,7 +69,7 @@ class TtsPlaybackNotifier extends Notifier<TtsPlaybackState> {
     state = state.copyWith(selectedVoice: voice);
     final service = ref.read(audioServiceProvider);
     if (service is NeuralTtsService) {
-      service.selectedVoice = voice;
+      service.setSelectedVoice(voice);
     }
   }
 

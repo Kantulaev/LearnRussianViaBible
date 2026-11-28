@@ -1,236 +1,369 @@
 {
-  "version": "1.0.0",
+  "version": "2.0.0",
   "tracks": [
     {
       "id": "track_a1",
       "cefrLevel": "A1",
-      "title": "Foundations & Simple Actions",
-      "subtitle": "Short sentences, high-frequency verbs & core nouns",
-      "description": "Ideal starting point for beginners. Build Cyrillic reading fluency through rhythmic chapters with concrete nouns and clear past-tense patterns.",
-      "accentColorHex": "#38BDF8",
-      "estimatedHours": 6,
+      "title": "Foundations & Tiny Verses",
+      "subtitle": "2–9 word micro-verses, simple calls & beatitudes",
+      "description": "Ultra-gradual start: master 2–4 word Bible gems before flowing into 5–9 word rhythmic verses.",
+      "accentColorHex": "#0EA5E9",
+      "estimatedHours": 4,
       "units": [
         {
-          "id": "a1_u1",
-          "title": "The Creation Story",
-          "subtitle": "Genesis 1 — Light, earth, water & past tense",
+          "id": "u1",
+          "title": "First Words & Tiny Verses",
+          "subtitle": "Level A0 · 2 to 4 words",
+          "bookUsfm": "JHN",
+          "bookNumber": 43,
+          "chapter": 11,
+          "grammarFocus": "Short imperatives, negation (Не...) & 2-word classics",
+          "lessons": [
+            {
+              "id": "u1_l1",
+              "title": "Two-Word Classics",
+              "bookUsfm": "JHN",
+              "bookNumber": 43,
+              "chapter": 11,
+              "verseStart": 35,
+              "verseEnd": 35,
+              "verseRefs": [
+                {
+                  "bookUsfm": "JHN",
+                  "bookNumber": 43,
+                  "chapter": 11,
+                  "verse": 35
+                },
+                {
+                  "bookUsfm": "1TH",
+                  "bookNumber": 52,
+                  "chapter": 5,
+                  "verse": 16
+                },
+                {
+                  "bookUsfm": "1TH",
+                  "bookNumber": 52,
+                  "chapter": 5,
+                  "verse": 17
+                },
+                {
+                  "bookUsfm": "HEB",
+                  "bookNumber": 58,
+                  "chapter": 13,
+                  "verse": 1
+                }
+              ],
+              "keyVocabulary": []
+            },
+            {
+              "id": "u1_l2",
+              "title": "Simple \"Do Not...\" (Не...)",
+              "bookUsfm": "EXO",
+              "bookNumber": 2,
+              "chapter": 20,
+              "verseStart": 13,
+              "verseEnd": 15,
+              "verseRefs": [
+                {
+                  "bookUsfm": "EXO",
+                  "bookNumber": 2,
+                  "chapter": 20,
+                  "verse": 13
+                },
+                {
+                  "bookUsfm": "EXO",
+                  "bookNumber": 2,
+                  "chapter": 20,
+                  "verse": 14
+                },
+                {
+                  "bookUsfm": "EXO",
+                  "bookNumber": 2,
+                  "chapter": 20,
+                  "verse": 15
+                },
+                {
+                  "bookUsfm": "1TH",
+                  "bookNumber": 52,
+                  "chapter": 5,
+                  "verse": 19
+                }
+              ],
+              "keyVocabulary": []
+            },
+            {
+              "id": "u1_l3",
+              "title": "Short Calls (3–4 words)",
+              "bookUsfm": "1TH",
+              "bookNumber": 52,
+              "chapter": 5,
+              "verseStart": 20,
+              "verseEnd": 25,
+              "verseRefs": [
+                {
+                  "bookUsfm": "1TH",
+                  "bookNumber": 52,
+                  "chapter": 5,
+                  "verse": 20
+                },
+                {
+                  "bookUsfm": "1TH",
+                  "bookNumber": 52,
+                  "chapter": 5,
+                  "verse": 21
+                },
+                {
+                  "bookUsfm": "1TH",
+                  "bookNumber": 52,
+                  "chapter": 5,
+                  "verse": 25
+                },
+                {
+                  "bookUsfm": "LUK",
+                  "bookNumber": 42,
+                  "chapter": 17,
+                  "verse": 32
+                }
+              ],
+              "keyVocabulary": []
+            }
+          ]
+        },
+        {
+          "id": "u2",
+          "title": "Light, Beginnings & Blessings",
+          "subtitle": "Level A1-Early · 5 to 7 words",
           "bookUsfm": "GEN",
           "bookNumber": 1,
           "chapter": 1,
-          "grammarFocus": "Past tense gender endings (-л, -ла, -ло) and core prepositions (в, на, над)",
+          "grammarFocus": "Nominative adjectives & short Beatitudes",
           "lessons": [
             {
-              "id": "a1_u1_l1",
+              "id": "u2_l1",
               "title": "In the Beginning",
               "bookUsfm": "GEN",
               "bookNumber": 1,
               "chapter": 1,
               "verseStart": 1,
-              "verseEnd": 5,
-              "keyVocabulary": [
-                "нача́ло",
-                "Бог",
-                "не́бо",
-                "земля́",
-                "свет",
-                "тьма",
-                "день",
-                "ночь"
-              ]
+              "verseEnd": 1,
+              "verseRefs": [
+                {
+                  "bookUsfm": "GEN",
+                  "bookNumber": 1,
+                  "chapter": 1,
+                  "verse": 1
+                },
+                {
+                  "bookUsfm": "JHN",
+                  "bookNumber": 43,
+                  "chapter": 1,
+                  "verse": 2
+                },
+                {
+                  "bookUsfm": "PSA",
+                  "bookNumber": 19,
+                  "chapter": 150,
+                  "verse": 6
+                },
+                {
+                  "bookUsfm": "1CO",
+                  "bookNumber": 46,
+                  "chapter": 16,
+                  "verse": 14
+                }
+              ],
+              "keyVocabulary": []
             },
             {
-              "id": "a1_u1_l2",
-              "title": "Sky, Waters & Land",
-              "bookUsfm": "GEN",
-              "bookNumber": 1,
-              "chapter": 1,
-              "verseStart": 6,
-              "verseEnd": 13,
-              "keyVocabulary": [
-                "вода́",
-                "мо́ре",
-                "су́ша",
-                "трава́",
-                "де́рево",
-                "плод"
-              ]
-            },
-            {
-              "id": "a1_u1_l3",
-              "title": "Sun, Moon & Living Creatures",
-              "bookUsfm": "GEN",
-              "bookNumber": 1,
-              "chapter": 1,
-              "verseStart": 14,
-              "verseEnd": 25,
-              "keyVocabulary": [
-                "звезда́",
-                "вре́мя",
-                "ры́ба",
-                "пти́ца",
-                "живо́тное"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "a1_u2",
-          "title": "In the Beginning Was the Word",
-          "subtitle": "John 1 — High-repetition core vocabulary",
-          "bookUsfm": "JHN",
-          "bookNumber": 43,
-          "chapter": 1,
-          "grammarFocus": "Verb 'быть' in past tense (был, была́, бы́ло) and simple negation with 'не'",
-          "lessons": [
-            {
-              "id": "a1_u2_l1",
-              "title": "The Word & the Light",
-              "bookUsfm": "JHN",
-              "bookNumber": 43,
-              "chapter": 1,
-              "verseStart": 1,
-              "verseEnd": 5,
-              "keyVocabulary": [
-                "сло́во",
-                "жизнь",
-                "челове́к",
-                "свети́ть",
-                "тьма"
-              ]
-            },
-            {
-              "id": "a1_u2_l2",
-              "title": "A Witness to the Light",
-              "bookUsfm": "JHN",
-              "bookNumber": 43,
-              "chapter": 1,
-              "verseStart": 6,
-              "verseEnd": 12,
-              "keyVocabulary": [
-                "и́мя",
-                "мир",
-                "ве́рить",
-                "де́ти",
-                "власть"
-              ]
-            },
-            {
-              "id": "a1_u2_l3",
-              "title": "Grace and Truth",
-              "bookUsfm": "JHN",
-              "bookNumber": 43,
-              "chapter": 1,
-              "verseStart": 14,
-              "verseEnd": 18,
-              "keyVocabulary": [
-                "сла́ва",
-                "благода́ть",
-                "и́стина",
-                "Оте́ц",
-                "Сын"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "a1_u3",
-          "title": "The Good Shepherd",
-          "subtitle": "Psalm 23 — Possessives & calm imagery",
-          "bookUsfm": "PSA",
-          "bookNumber": 19,
-          "chapter": 23,
-          "grammarFocus": "Possessive pronouns (мой, моя́, моё) and Instrumental case with 'с' (со мно́й)",
-          "lessons": [
-            {
-              "id": "a1_u3_l1",
-              "title": "Green Pastures & Still Waters",
-              "bookUsfm": "PSA",
-              "bookNumber": 19,
-              "chapter": 23,
-              "verseStart": 1,
-              "verseEnd": 3,
-              "keyVocabulary": [
-                "Госпо́дь",
-                "па́стырь",
-                "вода́",
-                "душа́",
-                "путь"
-              ]
-            },
-            {
-              "id": "a1_u3_l2",
-              "title": "No Fear in the Valley",
-              "bookUsfm": "PSA",
-              "bookNumber": 19,
-              "chapter": 23,
+              "id": "u2_l2",
+              "title": "Short Beatitudes",
+              "bookUsfm": "MAT",
+              "bookNumber": 40,
+              "chapter": 5,
               "verseStart": 4,
-              "verseEnd": 6,
-              "keyVocabulary": [
-                "доли́на",
-                "зло",
-                "дом",
-                "ми́лость",
-                "всегда́"
-              ]
+              "verseEnd": 8,
+              "verseRefs": [
+                {
+                  "bookUsfm": "MAT",
+                  "bookNumber": 40,
+                  "chapter": 5,
+                  "verse": 4
+                },
+                {
+                  "bookUsfm": "MAT",
+                  "bookNumber": 40,
+                  "chapter": 5,
+                  "verse": 5
+                },
+                {
+                  "bookUsfm": "MAT",
+                  "bookNumber": 40,
+                  "chapter": 5,
+                  "verse": 7
+                },
+                {
+                  "bookUsfm": "MAT",
+                  "bookNumber": 40,
+                  "chapter": 5,
+                  "verse": 8
+                }
+              ],
+              "keyVocabulary": []
+            },
+            {
+              "id": "u2_l3",
+              "title": "Daily Strength",
+              "bookUsfm": "PHP",
+              "bookNumber": 50,
+              "chapter": 4,
+              "verseStart": 13,
+              "verseEnd": 13,
+              "verseRefs": [
+                {
+                  "bookUsfm": "PHP",
+                  "bookNumber": 50,
+                  "chapter": 4,
+                  "verse": 13
+                },
+                {
+                  "bookUsfm": "COL",
+                  "bookNumber": 51,
+                  "chapter": 3,
+                  "verse": 2
+                },
+                {
+                  "bookUsfm": "1CO",
+                  "bookNumber": 46,
+                  "chapter": 16,
+                  "verse": 13
+                },
+                {
+                  "bookUsfm": "1JN",
+                  "bookNumber": 62,
+                  "chapter": 5,
+                  "verse": 21
+                }
+              ],
+              "keyVocabulary": []
             }
           ]
         },
         {
-          "id": "a1_u4",
-          "title": "Action in Galilee",
-          "subtitle": "Mark 1 — Fast-paced action verbs",
-          "bookUsfm": "MRK",
-          "bookNumber": 41,
-          "chapter": 1,
-          "grammarFocus": "Basic verbs of motion (идти́, прийти́, вы́йти) and short commands",
+          "id": "u3",
+          "title": "Faith, Joy & Peace",
+          "subtitle": "Level A1 · 7 to 9 words",
+          "bookUsfm": "ROM",
+          "bookNumber": 45,
+          "chapter": 12,
+          "grammarFocus": "Instrumental case & contrast conjunctions (а / но)",
           "lessons": [
             {
-              "id": "a1_u4_l1",
-              "title": "Voice in the Wilderness",
-              "bookUsfm": "MRK",
-              "bookNumber": 41,
-              "chapter": 1,
-              "verseStart": 1,
-              "verseEnd": 8,
-              "keyVocabulary": [
-                "го́лос",
-                "пусты́ня",
-                "доро́га",
-                "вода́",
-                "Дух"
-              ]
+              "id": "u3_l1",
+              "title": "Walking in Faith",
+              "bookUsfm": "2CO",
+              "bookNumber": 47,
+              "chapter": 5,
+              "verseStart": 7,
+              "verseEnd": 7,
+              "verseRefs": [
+                {
+                  "bookUsfm": "2CO",
+                  "bookNumber": 47,
+                  "chapter": 5,
+                  "verse": 7
+                },
+                {
+                  "bookUsfm": "ROM",
+                  "bookNumber": 45,
+                  "chapter": 12,
+                  "verse": 15
+                },
+                {
+                  "bookUsfm": "ROM",
+                  "bookNumber": 45,
+                  "chapter": 12,
+                  "verse": 21
+                },
+                {
+                  "bookUsfm": "JHN",
+                  "bookNumber": 43,
+                  "chapter": 8,
+                  "verse": 32
+                }
+              ],
+              "keyVocabulary": []
             },
             {
-              "id": "a1_u4_l2",
-              "title": "Calling the First Disciples",
-              "bookUsfm": "MRK",
-              "bookNumber": 41,
+              "id": "u3_l2",
+              "title": "Let There Be Light",
+              "bookUsfm": "GEN",
+              "bookNumber": 1,
               "chapter": 1,
-              "verseStart": 14,
-              "verseEnd": 20,
-              "keyVocabulary": [
-                "вре́мя",
-                "ца́рство",
-                "брат",
-                "ло́дка",
-                "идти́"
-              ]
+              "verseStart": 3,
+              "verseEnd": 3,
+              "verseRefs": [
+                {
+                  "bookUsfm": "GEN",
+                  "bookNumber": 1,
+                  "chapter": 1,
+                  "verse": 3
+                },
+                {
+                  "bookUsfm": "PHP",
+                  "bookNumber": 50,
+                  "chapter": 4,
+                  "verse": 4
+                },
+                {
+                  "bookUsfm": "JHN",
+                  "bookNumber": 43,
+                  "chapter": 1,
+                  "verse": 4
+                },
+                {
+                  "bookUsfm": "LUK",
+                  "bookNumber": 42,
+                  "chapter": 6,
+                  "verse": 36
+                }
+              ],
+              "keyVocabulary": []
             },
             {
-              "id": "a1_u4_l3",
-              "title": "Teaching and Healing",
-              "bookUsfm": "MRK",
-              "bookNumber": 41,
-              "chapter": 1,
+              "id": "u3_l3",
+              "title": "Heart & Treasure",
+              "bookUsfm": "MAT",
+              "bookNumber": 40,
+              "chapter": 6,
               "verseStart": 21,
-              "verseEnd": 28,
-              "keyVocabulary": [
-                "учи́ть",
-                "синаго́га",
-                "власть",
-                "сло́во",
-                "слух"
-              ]
+              "verseEnd": 21,
+              "verseRefs": [
+                {
+                  "bookUsfm": "MAT",
+                  "bookNumber": 40,
+                  "chapter": 6,
+                  "verse": 21
+                },
+                {
+                  "bookUsfm": "MAT",
+                  "bookNumber": 40,
+                  "chapter": 5,
+                  "verse": 3
+                },
+                {
+                  "bookUsfm": "MAT",
+                  "bookNumber": 40,
+                  "chapter": 5,
+                  "verse": 9
+                },
+                {
+                  "bookUsfm": "1JN",
+                  "bookNumber": 62,
+                  "chapter": 4,
+                  "verse": 19
+                }
+              ],
+              "keyVocabulary": []
             }
           ]
         }
@@ -239,195 +372,235 @@
     {
       "id": "track_a2",
       "cefrLevel": "A2",
-      "title": "Everyday Dialogues & Questions",
-      "subtitle": "Natural conversations, questions & personal pronouns",
-      "description": "Transition to real conversational Russian using vivid dialogues, questions, travel scenes, and everyday family vocabulary.",
-      "accentColorHex": "#34D399",
-      "estimatedHours": 8,
+      "title": "Wisdom, Way & Love",
+      "subtitle": "8–13 word rhythmic proverbs & Gospel declarations",
+      "description": "Read connected Scripture clauses naturally with comma awareness.",
+      "accentColorHex": "#F59E0B",
+      "estimatedHours": 5,
       "units": [
         {
-          "id": "a2_u1",
-          "title": "Conversation at the Well",
-          "subtitle": "John 4 — Asking questions & everyday requests",
+          "id": "u4",
+          "title": "Time, Words & Kindness",
+          "subtitle": "Level A2-Early · 8 to 11 words",
+          "bookUsfm": "ECC",
+          "bookNumber": 21,
+          "chapter": 3,
+          "grammarFocus": "Infinitive pairs & proverbial contrasts",
+          "lessons": [
+            {
+              "id": "u4_l1",
+              "title": "A Time for Everything",
+              "bookUsfm": "ECC",
+              "bookNumber": 21,
+              "chapter": 3,
+              "verseStart": 1,
+              "verseEnd": 4,
+              "verseRefs": [
+                {
+                  "bookUsfm": "ECC",
+                  "bookNumber": 21,
+                  "chapter": 3,
+                  "verse": 1
+                },
+                {
+                  "bookUsfm": "ECC",
+                  "bookNumber": 21,
+                  "chapter": 3,
+                  "verse": 2
+                },
+                {
+                  "bookUsfm": "ECC",
+                  "bookNumber": 21,
+                  "chapter": 3,
+                  "verse": 4
+                },
+                {
+                  "bookUsfm": "HEB",
+                  "bookNumber": 58,
+                  "chapter": 13,
+                  "verse": 8
+                }
+              ],
+              "keyVocabulary": []
+            },
+            {
+              "id": "u4_l2",
+              "title": "Gentle Answers",
+              "bookUsfm": "PRO",
+              "bookNumber": 20,
+              "chapter": 15,
+              "verseStart": 1,
+              "verseEnd": 1,
+              "verseRefs": [
+                {
+                  "bookUsfm": "PRO",
+                  "bookNumber": 20,
+                  "chapter": 10,
+                  "verse": 12
+                },
+                {
+                  "bookUsfm": "PRO",
+                  "bookNumber": 20,
+                  "chapter": 15,
+                  "verse": 1
+                },
+                {
+                  "bookUsfm": "PRO",
+                  "bookNumber": 20,
+                  "chapter": 17,
+                  "verse": 22
+                },
+                {
+                  "bookUsfm": "JHN",
+                  "bookNumber": 43,
+                  "chapter": 1,
+                  "verse": 5
+                }
+              ],
+              "keyVocabulary": []
+            },
+            {
+              "id": "u4_l3",
+              "title": "Living in Harmony",
+              "bookUsfm": "ROM",
+              "bookNumber": 45,
+              "chapter": 12,
+              "verseStart": 9,
+              "verseEnd": 12,
+              "verseRefs": [
+                {
+                  "bookUsfm": "ROM",
+                  "bookNumber": 45,
+                  "chapter": 12,
+                  "verse": 9
+                },
+                {
+                  "bookUsfm": "ROM",
+                  "bookNumber": 45,
+                  "chapter": 12,
+                  "verse": 12
+                },
+                {
+                  "bookUsfm": "EPH",
+                  "bookNumber": 49,
+                  "chapter": 6,
+                  "verse": 1
+                },
+                {
+                  "bookUsfm": "1PE",
+                  "bookNumber": 60,
+                  "chapter": 5,
+                  "verse": 7
+                }
+              ],
+              "keyVocabulary": []
+            }
+          ]
+        },
+        {
+          "id": "u5",
+          "title": "The Way, Truth & Love",
+          "subtitle": "Level A2 · 10 to 13 words",
           "bookUsfm": "JHN",
           "bookNumber": 43,
-          "chapter": 4,
-          "grammarFocus": "Question words (кто, что, где, как, почему́) and direct dialogue",
+          "chapter": 14,
+          "grammarFocus": "Dashes in nominal predicates & imperative sequences",
           "lessons": [
             {
-              "id": "a2_u1_l1",
-              "title": "Give Me a Drink",
+              "id": "u5_l1",
+              "title": "The Word & The Shepherd",
               "bookUsfm": "JHN",
               "bookNumber": 43,
-              "chapter": 4,
-              "verseStart": 5,
-              "verseEnd": 10,
-              "keyVocabulary": [
-                "го́род",
-                "коло́дец",
-                "же́нщина",
-                "пить",
-                "дар"
-              ]
-            },
-            {
-              "id": "a2_u1_l2",
-              "title": "Living Water",
-              "bookUsfm": "JHN",
-              "bookNumber": 43,
-              "chapter": 4,
-              "verseStart": 11,
-              "verseEnd": 15,
-              "keyVocabulary": [
-                "живо́й",
-                "жа́жда",
-                "ве́чный",
-                "исто́чник"
-              ]
-            },
-            {
-              "id": "a2_u1_l3",
-              "title": "Worship in Spirit and Truth",
-              "bookUsfm": "JHN",
-              "bookNumber": 43,
-              "chapter": 4,
-              "verseStart": 19,
-              "verseEnd": 26,
-              "keyVocabulary": [
-                "проро́к",
-                "гора́",
-                "иска́ть",
-                "и́стина",
-                "Месси́я"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "a2_u2",
-          "title": "Loyalty and Family",
-          "subtitle": "Ruth 1 — Family terms & future tense",
-          "bookUsfm": "RUT",
-          "bookNumber": 8,
-          "chapter": 1,
-          "grammarFocus": "Simple & compound future tense (пойду́, бу́ду жить) and Genitive of belonging",
-          "lessons": [
-            {
-              "id": "a2_u2_l1",
-              "title": "Journey Back Home",
-              "bookUsfm": "RUT",
-              "bookNumber": 8,
               "chapter": 1,
-              "verseStart": 6,
-              "verseEnd": 11,
-              "keyVocabulary": [
-                "хлеб",
-                "верну́ться",
-                "мать",
-                "дочь",
-                "доро́га"
-              ]
+              "verseStart": 1,
+              "verseEnd": 1,
+              "verseRefs": [
+                {
+                  "bookUsfm": "JHN",
+                  "bookNumber": 43,
+                  "chapter": 1,
+                  "verse": 1
+                },
+                {
+                  "bookUsfm": "MAT",
+                  "bookNumber": 40,
+                  "chapter": 5,
+                  "verse": 14
+                },
+                {
+                  "bookUsfm": "JHN",
+                  "bookNumber": 43,
+                  "chapter": 10,
+                  "verse": 11
+                }
+              ],
+              "keyVocabulary": []
             },
             {
-              "id": "a2_u2_l2",
-              "title": "Where You Go, I Will Go",
-              "bookUsfm": "RUT",
-              "bookNumber": 8,
-              "chapter": 1,
-              "verseStart": 14,
-              "verseEnd": 18,
-              "keyVocabulary": [
-                "наро́д",
-                "оста́вить",
-                "жить",
-                "смерть",
-                "сестра́"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "a2_u3",
-          "title": "The Good Samaritan",
-          "subtitle": "Luke 10 — Helping others & Dative case",
-          "bookUsfm": "LUK",
-          "bookNumber": 42,
-          "chapter": 10,
-          "grammarFocus": "Dative case (кому́? бли́жнему, ему́) and sequential past actions",
-          "lessons": [
-            {
-              "id": "a2_u3_l1",
-              "title": "Who Is My Neighbor?",
-              "bookUsfm": "LUK",
-              "bookNumber": 42,
-              "chapter": 10,
-              "verseStart": 25,
-              "verseEnd": 29,
-              "keyVocabulary": [
-                "учи́тель",
-                "зако́н",
-                "се́рдце",
-                "бли́жний",
-                "отве́тить"
-              ]
+              "id": "u5_l2",
+              "title": "Love in Action",
+              "bookUsfm": "1JN",
+              "bookNumber": 62,
+              "chapter": 4,
+              "verseStart": 8,
+              "verseEnd": 8,
+              "verseRefs": [
+                {
+                  "bookUsfm": "1JN",
+                  "bookNumber": 62,
+                  "chapter": 4,
+                  "verse": 8
+                },
+                {
+                  "bookUsfm": "1JN",
+                  "bookNumber": 62,
+                  "chapter": 3,
+                  "verse": 18
+                },
+                {
+                  "bookUsfm": "LUK",
+                  "bookNumber": 42,
+                  "chapter": 6,
+                  "verse": 31
+                },
+                {
+                  "bookUsfm": "1CO",
+                  "bookNumber": 46,
+                  "chapter": 13,
+                  "verse": 13
+                }
+              ],
+              "keyVocabulary": []
             },
             {
-              "id": "a2_u3_l2",
-              "title": "Compassion on the Road",
-              "bookUsfm": "LUK",
-              "bookNumber": 42,
-              "chapter": 10,
-              "verseStart": 30,
-              "verseEnd": 37,
-              "keyVocabulary": [
-                "помо́чь",
-                "ми́лость",
-                "ра́на",
-                "гости́ница",
-                "де́ньги"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "a2_u4",
-          "title": "Reading on the Road",
-          "subtitle": "Acts 8 — Understanding & explaining",
-          "bookUsfm": "ACT",
-          "bookNumber": 44,
-          "chapter": 8,
-          "grammarFocus": "Modal verbs (мочь, хоте́ть) and speech verbs (спроси́ть, объясни́ть)",
-          "lessons": [
-            {
-              "id": "a2_u4_l1",
-              "title": "Do You Understand What You Read?",
-              "bookUsfm": "ACT",
-              "bookNumber": 44,
-              "chapter": 8,
-              "verseStart": 26,
-              "verseEnd": 31,
-              "keyVocabulary": [
-                "встать",
-                "чита́ть",
-                "понима́ть",
-                "объясни́ть",
-                "сесть"
-              ]
-            },
-            {
-              "id": "a2_u4_l2",
-              "title": "Good News and Joy",
-              "bookUsfm": "ACT",
-              "bookNumber": 44,
-              "chapter": 8,
-              "verseStart": 34,
-              "verseEnd": 39,
-              "keyVocabulary": [
-                "спроси́ть",
-                "Писа́ние",
-                "крести́ть",
-                "ра́дость"
-              ]
+              "id": "u5_l3",
+              "title": "Ask, Seek, Knock",
+              "bookUsfm": "MAT",
+              "bookNumber": 40,
+              "chapter": 7,
+              "verseStart": 7,
+              "verseEnd": 7,
+              "verseRefs": [
+                {
+                  "bookUsfm": "JHN",
+                  "bookNumber": 43,
+                  "chapter": 14,
+                  "verse": 6
+                },
+                {
+                  "bookUsfm": "MAT",
+                  "bookNumber": 40,
+                  "chapter": 7,
+                  "verse": 7
+                },
+                {
+                  "bookUsfm": "GAL",
+                  "bookNumber": 48,
+                  "chapter": 6,
+                  "verse": 2
+                }
+              ],
+              "keyVocabulary": []
             }
           ]
         }
@@ -436,213 +609,110 @@
     {
       "id": "track_b1",
       "cefrLevel": "B1",
-      "title": "Parables & Practical Wisdom",
-      "subtitle": "Imperatives, aspect pairs & moral nuance",
-      "description": "Sharpen your command of verb aspects, imperatives, conditionals, and plural adjectives through the Sermon on the Mount, parables, and Proverbs.",
-      "accentColorHex": "#F59E0B",
-      "estimatedHours": 10,
+      "title": "Trust, Peace & Forgiveness",
+      "subtitle": "12–16 word Epistles & Proverbs",
+      "description": "Master multi-clause Pauline encouragement and Fruit of the Spirit vocabulary.",
+      "accentColorHex": "#F97316",
+      "estimatedHours": 5,
       "units": [
         {
-          "id": "b1_u1",
-          "title": "The Beatitudes & Salt of the Earth",
-          "subtitle": "Matthew 5 — Adjectives & plural forms",
-          "bookUsfm": "MAT",
-          "bookNumber": 40,
-          "chapter": 5,
-          "grammarFocus": "Short-form adjectives (блаже́нны) and plural noun/adjective agreement",
-          "lessons": [
-            {
-              "id": "b1_u1_l1",
-              "title": "Blessed Are the Meek",
-              "bookUsfm": "MAT",
-              "bookNumber": 40,
-              "chapter": 5,
-              "verseStart": 1,
-              "verseEnd": 6,
-              "keyVocabulary": [
-                "блаже́нный",
-                "кро́ткий",
-                "пра́вда",
-                "уте́шить",
-                "насле́довать"
-              ]
-            },
-            {
-              "id": "b1_u1_l2",
-              "title": "Peacemakers & Pure in Heart",
-              "bookUsfm": "MAT",
-              "bookNumber": 40,
-              "chapter": 5,
-              "verseStart": 7,
-              "verseEnd": 12,
-              "keyVocabulary": [
-                "ми́лостивый",
-                "чи́стый",
-                "миротво́рец",
-                "награ́да",
-                "ра́доваться"
-              ]
-            },
-            {
-              "id": "b1_u1_l3",
-              "title": "Salt and Light",
-              "bookUsfm": "MAT",
-              "bookNumber": 40,
-              "chapter": 5,
-              "verseStart": 13,
-              "verseEnd": 16,
-              "keyVocabulary": [
-                "соль",
-                "си́ла",
-                "свети́льник",
-                "де́ло",
-                "прославля́ть"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "b1_u2",
-          "title": "The Prodigal Son",
-          "subtitle": "Luke 15 — Perfective vs. Imperfective storytelling",
-          "bookUsfm": "LUK",
-          "bookNumber": 42,
-          "chapter": 15,
-          "grammarFocus": "Narrative verb aspect pairs (уйти́, потра́тить, верну́ться, обня́ть)",
-          "lessons": [
-            {
-              "id": "b1_u2_l1",
-              "title": "A Distant Country",
-              "bookUsfm": "LUK",
-              "bookNumber": 42,
-              "chapter": 15,
-              "verseStart": 11,
-              "verseEnd": 16,
-              "keyVocabulary": [
-                "мла́дший",
-                "часть",
-                "страна́",
-                "го́лод",
-                "нужда́ться"
-              ]
-            },
-            {
-              "id": "b1_u2_l2",
-              "title": "Coming Home",
-              "bookUsfm": "LUK",
-              "bookNumber": 42,
-              "chapter": 15,
-              "verseStart": 17,
-              "verseEnd": 24,
-              "keyVocabulary": [
-                "согреши́ть",
-                "досто́йный",
-                "обня́ть",
-                "пропа́сть",
-                "найти́сь"
-              ]
-            },
-            {
-              "id": "b1_u2_l3",
-              "title": "The Older Brother",
-              "bookUsfm": "LUK",
-              "bookNumber": 42,
-              "chapter": 15,
-              "verseStart": 25,
-              "verseEnd": 32,
-              "keyVocabulary": [
-                "ста́рший",
-                "по́ле",
-                "гнев",
-                "весели́ться",
-                "живо́й"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "b1_u3",
-          "title": "Trust and Wisdom",
-          "subtitle": "Proverbs 3 — Imperatives & advice forms",
+          "id": "u6",
+          "title": "Trust, Peace & Forgiveness",
+          "subtitle": "Level B1 · 12 to 16 words",
           "bookUsfm": "PRO",
           "bookNumber": 20,
           "chapter": 3,
-          "grammarFocus": "Imperative mood (наде́йся, храни́) and reflexive '-ся' verbs",
+          "grammarFocus": "Participles & compound clause punctuation",
           "lessons": [
             {
-              "id": "b1_u3_l1",
-              "title": "Trust With All Your Heart",
+              "id": "u6_l1",
+              "title": "Trust & Friendship",
               "bookUsfm": "PRO",
               "bookNumber": 20,
               "chapter": 3,
-              "verseStart": 1,
-              "verseEnd": 8,
-              "keyVocabulary": [
-                "му́дрость",
-                "наде́яться",
-                "ра́зум",
-                "здоро́вье",
-                "храни́ть"
-              ]
+              "verseStart": 5,
+              "verseEnd": 6,
+              "verseRefs": [
+                {
+                  "bookUsfm": "PRO",
+                  "bookNumber": 20,
+                  "chapter": 3,
+                  "verse": 5
+                },
+                {
+                  "bookUsfm": "PRO",
+                  "bookNumber": 20,
+                  "chapter": 3,
+                  "verse": 6
+                },
+                {
+                  "bookUsfm": "PRO",
+                  "bookNumber": 20,
+                  "chapter": 17,
+                  "verse": 17
+                }
+              ],
+              "keyVocabulary": []
             },
             {
-              "id": "b1_u3_l2",
-              "title": "The Value of Wisdom",
-              "bookUsfm": "PRO",
-              "bookNumber": 20,
-              "chapter": 3,
-              "verseStart": 13,
-              "verseEnd": 18,
-              "keyVocabulary": [
-                "серебро́",
-                "зо́лото",
-                "доро́же",
-                "де́рево",
-                "мир"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "b1_u4",
-          "title": "Listening and Doing",
-          "subtitle": "James 1 — Conditional clauses & character",
-          "bookUsfm": "JAS",
-          "bookNumber": 59,
-          "chapter": 1,
-          "grammarFocus": "Conditional sentences (е́сли..., то...) and abstract nouns (-ость, -ение)",
-          "lessons": [
-            {
-              "id": "b1_u4_l1",
-              "title": "Asking for Wisdom",
-              "bookUsfm": "JAS",
-              "bookNumber": 59,
-              "chapter": 1,
-              "verseStart": 2,
-              "verseEnd": 8,
-              "keyVocabulary": [
-                "испыта́ние",
-                "терпе́ние",
-                "проси́ть",
-                "сомнева́ться",
-                "волна́"
-              ]
+              "id": "u6_l2",
+              "title": "Rest & Forgiveness",
+              "bookUsfm": "MAT",
+              "bookNumber": 40,
+              "chapter": 11,
+              "verseStart": 28,
+              "verseEnd": 28,
+              "verseRefs": [
+                {
+                  "bookUsfm": "MAT",
+                  "bookNumber": 40,
+                  "chapter": 11,
+                  "verse": 28
+                },
+                {
+                  "bookUsfm": "EPH",
+                  "bookNumber": 49,
+                  "chapter": 4,
+                  "verse": 32
+                },
+                {
+                  "bookUsfm": "JHN",
+                  "bookNumber": 43,
+                  "chapter": 14,
+                  "verse": 27
+                }
+              ],
+              "keyVocabulary": []
             },
             {
-              "id": "b1_u4_l2",
-              "title": "Quick to Listen, Slow to Speak",
-              "bookUsfm": "JAS",
-              "bookNumber": 59,
-              "chapter": 1,
-              "verseStart": 19,
-              "verseEnd": 25,
-              "keyVocabulary": [
-                "ско́рый",
-                "ме́дленный",
-                "гнев",
-                "зе́ркало",
-                "исполни́тель"
-              ]
+              "id": "u6_l3",
+              "title": "Fruit of the Spirit",
+              "bookUsfm": "GAL",
+              "bookNumber": 48,
+              "chapter": 5,
+              "verseStart": 22,
+              "verseEnd": 22,
+              "verseRefs": [
+                {
+                  "bookUsfm": "1CO",
+                  "bookNumber": 46,
+                  "chapter": 13,
+                  "verse": 4
+                },
+                {
+                  "bookUsfm": "GAL",
+                  "bookNumber": 48,
+                  "chapter": 5,
+                  "verse": 22
+                },
+                {
+                  "bookUsfm": "PHP",
+                  "bookNumber": 50,
+                  "chapter": 4,
+                  "verse": 6
+                }
+              ],
+              "keyVocabulary": []
             }
           ]
         }
@@ -651,196 +721,110 @@
     {
       "id": "track_b2",
       "cefrLevel": "B2",
-      "title": "Poetry, Metaphor & Complex Clauses",
-      "subtitle": "Participles, rich case chains & literary Russian",
-      "description": "Engage with elevated literary Russian featuring active/passive participles, rhetorical contrasts, poetic metaphors, and nested clauses.",
-      "accentColorHex": "#A855F7",
-      "estimatedHours": 12,
+      "title": "Deep Wisdom & Unshakable Hope",
+      "subtitle": "15–22 word Mastery Verses",
+      "description": "Read foundational Gospel, Romans, James, and Isaiah passages fluently.",
+      "accentColorHex": "#6366F1",
+      "estimatedHours": 6,
       "units": [
         {
-          "id": "b2_u1",
-          "title": "The Way of Love",
-          "subtitle": "1 Corinthians 13 — Hypotheticals & character virtues",
-          "bookUsfm": "1CO",
-          "bookNumber": 46,
-          "chapter": 13,
-          "grammarFocus": "Subjunctive mood (е́сли бы...) and parallel present-tense negations",
+          "id": "u7",
+          "title": "Deep Wisdom & Unshakable Hope",
+          "subtitle": "Level B2 · 15 to 22 words",
+          "bookUsfm": "JHN",
+          "bookNumber": 43,
+          "chapter": 3,
+          "grammarFocus": "Subordinate purpose clauses (чтобы / дабы) & rhetorical flow",
           "lessons": [
             {
-              "id": "b2_u1_l1",
-              "title": "Nothing Without Love",
-              "bookUsfm": "1CO",
-              "bookNumber": 46,
-              "chapter": 13,
-              "verseStart": 1,
-              "verseEnd": 3,
-              "keyVocabulary": [
-                "язы́к",
-                "та́йна",
-                "по́льза",
-                "любо́вь"
-              ]
+              "id": "u7_l1",
+              "title": "The Heart of the Gospel",
+              "bookUsfm": "JHN",
+              "bookNumber": 43,
+              "chapter": 3,
+              "verseStart": 16,
+              "verseEnd": 16,
+              "verseRefs": [
+                {
+                  "bookUsfm": "JHN",
+                  "bookNumber": 43,
+                  "chapter": 3,
+                  "verse": 16
+                },
+                {
+                  "bookUsfm": "JHN",
+                  "bookNumber": 43,
+                  "chapter": 8,
+                  "verse": 12
+                },
+                {
+                  "bookUsfm": "JHN",
+                  "bookNumber": 43,
+                  "chapter": 13,
+                  "verse": 34
+                }
+              ],
+              "keyVocabulary": []
             },
             {
-              "id": "b2_u1_l2",
-              "title": "Love Is Patient and Kind",
-              "bookUsfm": "1CO",
-              "bookNumber": 46,
-              "chapter": 13,
-              "verseStart": 4,
-              "verseEnd": 8,
-              "keyVocabulary": [
-                "долготерпели́вый",
-                "милосе́рдный",
-                "зави́довать",
-                "горди́ться",
-                "переста́ть"
-              ]
+              "id": "u7_l2",
+              "title": "Listening & Renewal",
+              "bookUsfm": "JAS",
+              "bookNumber": 59,
+              "chapter": 1,
+              "verseStart": 5,
+              "verseEnd": 19,
+              "verseRefs": [
+                {
+                  "bookUsfm": "JAS",
+                  "bookNumber": 59,
+                  "chapter": 1,
+                  "verse": 5
+                },
+                {
+                  "bookUsfm": "JAS",
+                  "bookNumber": 59,
+                  "chapter": 1,
+                  "verse": 19
+                },
+                {
+                  "bookUsfm": "ROM",
+                  "bookNumber": 45,
+                  "chapter": 12,
+                  "verse": 2
+                }
+              ],
+              "keyVocabulary": []
             },
             {
-              "id": "b2_u1_l3",
-              "title": "Faith, Hope, and Love",
-              "bookUsfm": "1CO",
-              "bookNumber": 46,
-              "chapter": 13,
-              "verseStart": 9,
-              "verseEnd": 13,
-              "keyVocabulary": [
-                "части́чно",
-                "соверше́нный",
-                "младе́нец",
-                "наде́жда",
-                "пребыва́ть"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "b2_u2",
-          "title": "More Than Conquerors",
-          "subtitle": "Romans 8 — Complex relative clauses & participles",
-          "bookUsfm": "ROM",
-          "bookNumber": 45,
-          "chapter": 8,
-          "grammarFocus": "Active/passive participles (лю́бящим, призва́нным) and rhetorical questions",
-          "lessons": [
-            {
-              "id": "b2_u2_l1",
-              "title": "All Things Work Together for Good",
-              "bookUsfm": "ROM",
-              "bookNumber": 45,
-              "chapter": 8,
-              "verseStart": 26,
-              "verseEnd": 30,
-              "keyVocabulary": [
-                "не́мощь",
-                "хода́тайствовать",
-                "соде́йствовать",
-                "бла́го",
-                "призва́ть"
-              ]
-            },
-            {
-              "id": "b2_u2_l2",
-              "title": "Nothing Can Separate Us",
-              "bookUsfm": "ROM",
-              "bookNumber": 45,
-              "chapter": 8,
-              "verseStart": 31,
-              "verseEnd": 39,
-              "keyVocabulary": [
-                "отлучи́ть",
-                "скорбь",
-                "преодолева́ть",
-                "уве́рен",
-                "высота́"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "b2_u3",
-          "title": "Renewed Strength",
-          "subtitle": "Isaiah 40 — Poetic imagery & comparisons",
-          "bookUsfm": "ISA",
-          "bookNumber": 23,
-          "chapter": 40,
-          "grammarFocus": "Poetic word order, comparatives, and metaphorical contrasts",
-          "lessons": [
-            {
-              "id": "b2_u3_l1",
-              "title": "The Grass Withers, the Word Stands",
-              "bookUsfm": "ISA",
-              "bookNumber": 23,
-              "chapter": 40,
-              "verseStart": 6,
-              "verseEnd": 11,
-              "keyVocabulary": [
-                "увяда́ть",
-                "цвето́к",
-                "пребыва́ть",
-                "ста́до",
-                "бере́жно"
-              ]
-            },
-            {
-              "id": "b2_u3_l2",
+              "id": "u7_l3",
               "title": "Wings Like Eagles",
               "bookUsfm": "ISA",
               "bookNumber": 23,
               "chapter": 40,
-              "verseStart": 28,
+              "verseStart": 31,
               "verseEnd": 31,
-              "keyVocabulary": [
-                "устава́ть",
-                "изнемога́ть",
-                "обнови́ть",
-                "кры́лья",
-                "орёл"
-              ]
-            }
-          ]
-        },
-        {
-          "id": "b2_u4",
-          "title": "Wonderfully Made",
-          "subtitle": "Psalm 139 — Deep poetic vocabulary & spatial prepositions",
-          "bookUsfm": "PSA",
-          "bookNumber": 19,
-          "chapter": 139,
-          "grammarFocus": "Spatial prepositions and literary verbs of perception",
-          "lessons": [
-            {
-              "id": "b2_u4_l1",
-              "title": "You Search Me and Know Me",
-              "bookUsfm": "PSA",
-              "bookNumber": 19,
-              "chapter": 139,
-              "verseStart": 1,
-              "verseEnd": 6,
-              "keyVocabulary": [
-                "испыта́ть",
-                "помышле́ние",
-                "окружа́ть",
-                "ди́вный",
-                "пости́гнуть"
-              ]
-            },
-            {
-              "id": "b2_u4_l2",
-              "title": "Where Can I Go From Your Spirit?",
-              "bookUsfm": "PSA",
-              "bookNumber": 19,
-              "chapter": 139,
-              "verseStart": 7,
-              "verseEnd": 14,
-              "keyVocabulary": [
-                "скры́ться",
-                "заря́",
-                "мо́ре",
-                "устро́ить",
-                "сла́вить"
-              ]
+              "verseRefs": [
+                {
+                  "bookUsfm": "ROM",
+                  "bookNumber": 45,
+                  "chapter": 8,
+                  "verse": 28
+                },
+                {
+                  "bookUsfm": "ROM",
+                  "bookNumber": 45,
+                  "chapter": 15,
+                  "verse": 13
+                },
+                {
+                  "bookUsfm": "ISA",
+                  "bookNumber": 23,
+                  "chapter": 40,
+                  "verse": 31
+                }
+              ],
+              "keyVocabulary": []
             }
           ]
         }

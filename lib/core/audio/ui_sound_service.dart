@@ -88,7 +88,7 @@ class UiSoundService {
                 usageType: AndroidUsageType.game,
               ),
               iOS: AudioContextIOS(
-                category: AVAudioSessionCategory.ambient,
+                category: AVAudioSessionCategory.playback,
                 options: const {AVAudioSessionOptions.mixWithOthers},
               ),
             ),
@@ -140,6 +140,11 @@ class UiSoundService {
     if (comboCount >= 2) return play(UiSoundEffect.combo1);
     return play(UiSoundEffect.correct);
   }
+
+  Future<void> playWrong() => play(UiSoundEffect.wrong);
+  Future<void> playChipPick() => play(UiSoundEffect.chipPick);
+  Future<void> playChipReturn() => play(UiSoundEffect.chipReturn);
+  Future<void> playLessonComplete() => play(UiSoundEffect.lessonComplete);
 
   void _triggerHaptic(UiSoundEffect effect) {
     if (kIsWeb) return;

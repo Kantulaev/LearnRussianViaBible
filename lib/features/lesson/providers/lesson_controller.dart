@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/audio/ui_sound_service.dart';
 import '../../../core/audio/wav_synth_generator.dart';
+import '../../../core/storage/local_bible_index.dart';
 import '../../auth/providers/auth_provider.dart';
 import '../../bible_api/data/models/bible_models.dart';
 import '../../bible_api/providers/bible_providers.dart';
@@ -120,6 +121,7 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
   final ExerciseGenerator _generator = ExerciseGenerator();
   LessonLaunchArgs? _currentArgs;
   final Set<String> _missedInSession = {};
+  final List<LessonExercise> _quickReviewQueue = [];
 
   @override
   LessonSessionState build() {
@@ -133,11 +135,13 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
   Future<void> start(LessonLaunchArgs args) async {
     _currentArgs = args;
     _missedInSession.clear();
+    _quickReviewQueue.clear();
     final settings = ref.read(appSettingsProvider);
+    final showTranslit = settings.showTransliteration || args.unitNumber <= 2;
 
     state = LessonSessionState(
       isLoading: true,
-      showTransliteration: settings.showTransliteration,
+      showTransliteration: showTranslit,
       showStressMarks: settings.showStressMarks,
       isMistakeReview: args.isMistakeReview,
     );
@@ -160,8 +164,7 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
           mistakes: mistakes,
           targetLanguageCode: targetLang,
         );
-        ref.read(uiSoundServiceProvider).play(UiSoundEffect.lessonComplete);
-    state = state.copyWith(
+        state = state.copyWith(
           isLoading: false,
           exercises: reviewExercises,
           chapterPool: mistakes
@@ -179,6 +182,33 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
           targetLanguageCode: targetLang,
         );
         return;
+      }
+
+      // Instant < 1 ms 100% offline lookup when exact course verseRefs are supplied
+      // and default Russian/English pair is active (or preloadedChapter is not set).
+      final localIndex = ref.read(localBibleIndexProvider);
+      if (args.preloadedChapter == null &&
+          args.verseRefs.isNotEmpty &&
+          settings.bridgeTranslationId == 'BSB' &&
+          (settings.targetTranslationId == 'BTI' ||
+              settings.targetTranslationId.startsWith('rus'))) {
+        final offlinePairs = localIndex.getParallelVerses(args.verseRefs);
+        if (offlinePairs.isNotEmpty) {
+          final generated = _generator.generateLesson(
+            focusVerses: offlinePairs,
+            chapterPool: offlinePairs,
+            targetLanguageCode: targetLang,
+            unitNumber: args.unitNumber,
+            maxSteps: 6,
+          );
+          state = state.copyWith(
+            isLoading: false,
+            exercises: generated,
+            chapterPool: offlinePairs,
+            targetLanguageCode: targetLang,
+          );
+          return;
+        }
       }
 
       final parallelChapter = args.preloadedChapter ??
@@ -208,11 +238,11 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
         focusVerses: focus,
         chapterPool: allVerses,
         targetLanguageCode: targetLang,
-        maxSteps: 7,
+        unitNumber: args.unitNumber,
+        maxSteps: 6,
       );
 
-      ref.read(uiSoundServiceProvider).play(UiSoundEffect.lessonComplete);
-    state = state.copyWith(
+      state = state.copyWith(
         isLoading: false,
         exercises: generated,
         chapterPool: allVerses,
@@ -275,13 +305,18 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
             targetTranslationId: settings.targetTranslationId,
           );
 
-      // Append a retry exercise at the end of the lesson so the user masters it!
-      final retry = _generator.createRetryExercise(
-        current,
-        chapterPool: state.chapterPool,
-        targetLanguageCode: state.targetLanguageCode,
-      );
-      nextExercises = [...state.exercises, retry];
+      // Queue compact Quick Review step ONLY at the very end after all unique
+      // steps finish (never injecting duplicates into the main sequence).
+      if (!current.id.startsWith('review_') &&
+          !_quickReviewQueue.any((q) => q.versePair.verseId == current.versePair.verseId)) {
+        _quickReviewQueue.add(
+          _generator.createRetryExercise(
+            current,
+            chapterPool: state.chapterPool,
+            targetLanguageCode: state.targetLanguageCode,
+          ),
+        );
+      }
     } else if (state.isMistakeReview) {
       await ref
           .read(progressionProvider.notifier)
@@ -314,8 +349,19 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
   Future<void> _advanceOrFinish() async {
     final nextIdx = state.currentIndex + 1;
     if (nextIdx < state.exercises.length) {
-      ref.read(uiSoundServiceProvider).play(UiSoundEffect.lessonComplete);
-    state = state.copyWith(
+      state = state.copyWith(
+        currentIndex: nextIdx,
+        isFeedbackVisible: false,
+        showHint: false,
+      );
+      return;
+    }
+
+    if (_quickReviewQueue.isNotEmpty) {
+      final flush = List<LessonExercise>.from(_quickReviewQueue);
+      _quickReviewQueue.clear();
+      state = state.copyWith(
+        exercises: [...state.exercises, ...flush],
         currentIndex: nextIdx,
         isFeedbackVisible: false,
         showHint: false,

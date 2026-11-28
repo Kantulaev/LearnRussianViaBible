@@ -3,7 +3,19 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:bible_game/core/audio/edge_tts_client.dart';
+import 'package:bible_game/core/audio/google_tts_client.dart';
 import 'package:bible_game/core/audio/neural_tts_service.dart';
+
+class _FailingGoogleClient extends GoogleTtsClient {
+  @override
+  Future<Uint8List> synthesize({
+    required String text,
+    required double speed,
+    String languageCode = 'ru',
+  }) {
+    throw StateError('Simulated offline Google TTS');
+  }
+}
 
 class _FailingEdgeClient extends EdgeTtsClient {
   @override
@@ -21,18 +33,15 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   group('NeuralTtsService', () {
-    test('selectBestRussianVoice ranks neural/natural ru-RU voices highest', () {
-      final voices = [
-        {'name': 'en-US-Default', 'locale': 'en-US'},
-        {'name': 'ru-RU-Standard-A', 'locale': 'ru-RU'},
-        {'name': 'Microsoft Svetlana Online (Natural) - Russian', 'locale': 'ru-RU'},
-        {'name': 'Google русский', 'locale': 'ru-RU'},
-      ];
-
-      final best = NeuralTtsService.selectBestRussianVoice(voices);
-      expect(best, isNotNull);
-      expect(best!['name'], contains('Svetlana'));
-      expect(best['locale'], 'ru-RU');
+    test('GoogleTtsClient.splitIntoChunks splits long verses on word boundaries', () {
+      const longVerse =
+          'В начале сотворил Бог небо и землю. Земля же была безвидна и пуста, и тьма над бездною, и Дух Божий носился над водою. И сказал Бог: да будет свет. И стал свет.';
+      final chunks = GoogleTtsClient.splitIntoChunks(longVerse, maxLen: 80);
+      expect(chunks.length, greaterThan(1));
+      for (final chunk in chunks) {
+        expect(chunk.length, lessThanOrEqualTo(80));
+      }
+      expect(chunks.join(' '), equals(longVerse));
     });
 
     test('buildCacheKey normalizes stress marks and separates slow vs normal', () {
@@ -56,9 +65,10 @@ void main() {
       expect(k1, isNot(equals(kSlow)));
     });
 
-    test('falls back cleanly when Edge TTS fails without throwing', () async {
+    test('falls back cleanly when cloud TTS clients fail without throwing', () async {
       bool? lastPlaying;
       final service = NeuralTtsService(
+        googleClient: _FailingGoogleClient(),
         edgeClient: _FailingEdgeClient(),
         onStateChanged: ({
           required bool isPlaying,

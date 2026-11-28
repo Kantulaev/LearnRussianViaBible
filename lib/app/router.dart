@@ -6,6 +6,8 @@ import '../features/audio_loop/presentation/commute_mode_screen.dart';
 import '../features/auth/presentation/google_sign_in_screen.dart';
 import '../features/auth/providers/auth_provider.dart';
 import '../features/bible_reader/presentation/bible_reader_screen.dart';
+import '../features/brain_games/presentation/game_runner_screen.dart';
+import '../features/brain_games/presentation/games_hub_screen.dart';
 import '../features/daily_widget/presentation/daily_drill_screen.dart';
 import '../features/learning_path/presentation/learning_path_screen.dart';
 import '../features/lesson/data/lesson_models.dart';
@@ -84,6 +86,16 @@ final routerProvider = Provider<GoRouter>((ref) {
           verseId: state.pathParameters['verseId'] ?? 'GEN_01_01',
         ),
       ),
+      GoRoute(
+        path: '/games/daily-mix',
+        builder: (context, state) => const DailyMixRunnerScreen(),
+      ),
+      GoRoute(
+        path: '/games/:gameId',
+        builder: (context, state) => MiniGameRunnerScreen(
+          gameId: state.pathParameters['gameId'] ?? 'word_rain',
+        ),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) {
           return AppShell(navigationShell: navigationShell);
@@ -94,6 +106,14 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/learn',
                 builder: (context, state) => const LearningPathScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: '/games',
+                builder: (context, state) => const GamesHubScreen(),
               ),
             ],
           ),

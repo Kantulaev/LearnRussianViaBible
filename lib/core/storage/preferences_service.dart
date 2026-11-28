@@ -5,7 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 @immutable
 class AppSettingsState {
   const AppSettingsState({
-    this.themeMode = ThemeMode.system,
+    this.themeMode = ThemeMode.light,
     this.uiLocaleCode = 'en',
     this.bridgeTranslationId = 'BSB',
     this.targetTranslationId = 'BTI',

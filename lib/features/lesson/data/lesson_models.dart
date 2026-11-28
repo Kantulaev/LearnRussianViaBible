@@ -1,14 +1,17 @@
 import 'package:flutter/foundation.dart';
 
+import '../../../core/storage/local_bible_index.dart';
 import '../../bible_api/data/models/bible_models.dart';
 
 /// Supported interactive exercise kinds in the Lesson Engine.
 enum ExerciseType {
   verseDiscovery,
-  wordBank,
-  cloze,
   matchingPairs,
   listening,
+  cloze,
+  wordBank,
+  scrollScramble,
+  verseDetective,
 }
 
 /// Base sealed class for dynamically generated parallel-verse exercises.
@@ -36,7 +39,7 @@ final class VerseDiscoveryExercise extends LessonExercise {
   }) : super(type: ExerciseType.verseDiscovery);
 }
 
-/// 2. Word Bank Builder: build target-language phrase from scrambled chips + distractors.
+/// 2. Word Bank Builder: build target-language phrase from punctuated chips + distractors.
 final class WordBankExercise extends LessonExercise {
   const WordBankExercise({
     required super.id,
@@ -54,7 +57,7 @@ final class WordBankExercise extends LessonExercise {
   final List<String> bankChips;
 }
 
-/// 3. Fill in the Blank (Cloze): select the masked key word from 4 chapter choices.
+/// 3. Fill in the Blank (Cloze): select the masked key word from chapter choices.
 final class ClozeExercise extends LessonExercise {
   const ClozeExercise({
     required super.id,
@@ -120,6 +123,42 @@ final class ListeningExercise extends LessonExercise {
   final bool useChipAssembly;
 }
 
+/// 6a. Scroll Scramble Finale (Units 1–2): spell a short 3–6 letter word.
+final class ScrollScrambleExercise extends LessonExercise {
+  const ScrollScrambleExercise({
+    required super.id,
+    required super.versePair,
+    required this.targetWord,
+    required this.englishHint,
+    required this.scrambledLetters,
+    super.hintText,
+  }) : super(type: ExerciseType.scrollScramble);
+
+  final String targetWord;
+  final String englishHint;
+  final List<String> scrambledLetters;
+}
+
+/// 6b. Verse Detective Finale (Units 3–7): find & fix 1 imposter word in a verse.
+final class VerseDetectiveExercise extends LessonExercise {
+  const VerseDetectiveExercise({
+    required super.id,
+    required super.versePair,
+    required this.englishVerse,
+    required this.tokens,
+    required this.imposterIndex,
+    required this.correctWord,
+    required this.repairOptions,
+    super.hintText,
+  }) : super(type: ExerciseType.verseDetective);
+
+  final String englishVerse;
+  final List<String> tokens;
+  final int imposterIndex;
+  final String correctWord;
+  final List<String> repairOptions;
+}
+
 /// Arguments accepted by the `/lesson` route.
 @immutable
 class LessonLaunchArgs {
@@ -130,6 +169,8 @@ class LessonLaunchArgs {
     required this.chapterNumber,
     this.startVerse,
     this.endVerse,
+    this.unitNumber = 1,
+    this.verseRefs = const [],
     this.baseXp = 25,
     this.isMistakeReview = false,
     this.preloadedChapter,
@@ -141,6 +182,8 @@ class LessonLaunchArgs {
   final int chapterNumber;
   final int? startVerse;
   final int? endVerse;
+  final int unitNumber;
+  final List<CourseVerseRef> verseRefs;
   final int baseXp;
   final bool isMistakeReview;
   final ParallelChapterData? preloadedChapter;

@@ -4,13 +4,15 @@ import 'dart:convert';
 import 'package:audioplayers/audioplayers.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
-import 'package:flutter_tts/flutter_tts.dart';
 
 import '../language/russian_stress_service.dart';
 import 'audio_service.dart';
 import 'edge_tts_client.dart';
+import 'google_tts_client.dart';
 import 'neural_tts_cache_stub.dart'
     if (dart.library.io) 'neural_tts_cache_io.dart';
+import 'web_tts_stub.dart'
+    if (dart.library.js_interop) 'web_tts_web.dart';
 
 /// Callback notifying UI state when speaking starts/loads/finishes.
 typedef TtsStateCallback = void Function({
@@ -19,23 +21,24 @@ typedef TtsStateCallback = void Function({
   String? speakingId,
 });
 
-/// Two-tier zero-cost Russian Neural TTS service:
-/// - **Tier 1 (Mobile/Desktop):** Microsoft Edge Neural TTS (`SvetlanaNeural` /
-///   `DmitryNeural`) with 100-clip LRU + persistent disk MP3 cache and `audioplayers`.
-/// - **Tier 2 (Web or Offline Fallback):** Intelligent `flutter_tts` voice
-///   ranking (`selectBestRussianVoice`) picking natural/neural system voices.
+/// 100% Neural-only Russian TTS service (no robotic OS `flutter_tts` fallback):
+/// - **Native (Android/iOS/macOS/Windows):** Google HD Neural MP3 + Edge Neural
+///   MP3 (`SvetlanaNeural`) with 100-clip LRU + persistent disk cache.
+/// - **Web:** Edge Neural WebSocket MP3 (`BytesSource`) with LRU cache, plus
+///   Google HD MP3 (`UrlSource`) fallback.
 class NeuralTtsService implements AudioService {
   NeuralTtsService({
+    GoogleTtsClient? googleClient,
     EdgeTtsClient? edgeClient,
-    FlutterTts? fallbackTts,
     AudioPlayer? player,
     this.onStateChanged,
-  })  : _edgeClient = edgeClient ?? EdgeTtsClient(),
-        _fallbackTts = fallbackTts ?? FlutterTts(),
+  })  : _googleClient = googleClient ?? GoogleTtsClient(),
+        _edgeClient = edgeClient ?? EdgeTtsClient(),
+        // ignore: prefer_initializing_formals
         _player = player;
 
+  final GoogleTtsClient _googleClient;
   final EdgeTtsClient _edgeClient;
-  final FlutterTts _fallbackTts;
   AudioPlayer? _player;
   final TtsStateCallback? onStateChanged;
 
@@ -44,59 +47,14 @@ class NeuralTtsService implements AudioService {
   static const int _maxLruEntries = 100;
   final LinkedHashMap<String, Uint8List> _lruCache = LinkedHashMap();
 
-  RussianNeuralVoice selectedVoice = RussianNeuralVoice.svetlana;
+  RussianNeuralVoice selectedVoice = RussianNeuralVoice.googleHd;
   bool autoPlayEnabled = true;
   double slowSpeedRate = 0.68;
 
-  bool _ttsInitialized = false;
-  bool _russianVoiceSelected = false;
-  String? _lastLocale;
   int _playGeneration = 0;
 
-  /// Ranks available `flutter_tts` voices and returns the highest-quality
-  /// Russian (`ru-RU` / `ru_RU`) voice map, or `null` if none found.
-  @visibleForTesting
-  static Map<String, String>? selectBestRussianVoice(List<dynamic> rawVoices) {
-    const qualityKeywords = [
-      'neural',
-      'online',
-      'natural',
-      'svetlana',
-      'dmitry',
-      'google',
-      'milena',
-      'yuri',
-      'enhanced',
-      'network',
-    ];
-
-    Map<String, String>? bestVoice;
-    var bestScore = -1;
-
-    for (final item in rawVoices) {
-      if (item is! Map) continue;
-      final locale = (item['locale'] ?? '').toString().toLowerCase();
-      if (!locale.startsWith('ru')) continue;
-
-      final name = (item['name'] ?? '').toString();
-      final lowerName = name.toLowerCase();
-      var score = 0;
-      if (locale == 'ru-ru' || locale == 'ru_ru') score += 5;
-      for (var i = 0; i < qualityKeywords.length; i++) {
-        if (lowerName.contains(qualityKeywords[i])) {
-          score += (qualityKeywords.length - i) * 3;
-        }
-      }
-
-      if (score > bestScore) {
-        bestScore = score;
-        bestVoice = {
-          'name': name,
-          'locale': (item['locale'] ?? 'ru-RU').toString(),
-        };
-      }
-    }
-    return bestVoice;
+  void setSelectedVoice(RussianNeuralVoice voice) {
+    selectedVoice = voice;
   }
 
   @visibleForTesting
@@ -152,31 +110,52 @@ class NeuralTtsService implements AudioService {
 
     final gen = ++_playGeneration;
     final id = speakingId ?? clean;
-    final isRussian = languageCode.trim().toLowerCase().startsWith('ru');
+    final lang = LanguageLocaleMapper.toTtsLocale(languageCode);
+    final shortLang = lang.split('-').first.toLowerCase();
 
     onStateChanged?.call(isPlaying: false, isLoading: true, speakingId: id);
 
-    // Tier 1: Edge Neural TTS on Android/iOS/macOS/Windows for Russian.
-    if (isRussian && !kIsWeb) {
-      try {
-        final key = buildCacheKey(
-          voiceId: selectedVoice.voiceId,
-          speed: speed,
+    try {
+      // On Web/iOS Safari, trigger speakOnWeb SYNCHRONOUSLY before any await
+      // so WebKit/Safari preserves the user-gesture activation token.
+      if (kIsWeb) {
+        final url = _googleClient.buildUrl(
           text: clean,
+          speed: speed,
+          languageCode: shortLang,
         );
-        var mp3 = await getCachedClip(key);
-        if (mp3 == null) {
-          mp3 = await _edgeClient.synthesize(
-            text: clean,
-            voice: selectedVoice,
-            speed: speed,
-          );
-          _putInLru(key, mp3);
-          // Fire-and-forget persistent cache write.
-          writeCachedAudioBytes(key, mp3);
-        }
+        onStateChanged?.call(
+          isPlaying: true,
+          isLoading: false,
+          speakingId: id,
+        );
+        speakOnWeb(
+          text: clean,
+          googleMp3Url: url,
+          locale: lang,
+          speed: speed,
+          onFinished: () {
+            if (gen == _playGeneration) {
+              onStateChanged?.call(
+                isPlaying: false,
+                isLoading: false,
+                speakingId: null,
+              );
+            }
+          },
+        );
+        return;
+      }
 
-        if (gen != _playGeneration) return;
+      final mp3 = await _synthesizeNeuralMp3(
+        clean: clean,
+        speed: speed,
+        shortLang: shortLang,
+      );
+
+      if (gen != _playGeneration) return;
+
+      if (mp3 != null) {
         await _audioPlayer.stop();
         onStateChanged?.call(
           isPlaying: true,
@@ -184,92 +163,14 @@ class NeuralTtsService implements AudioService {
           speakingId: id,
         );
         await _audioPlayer.play(BytesSource(mp3));
-        _audioPlayer.onPlayerComplete.first.then((_) {
-          if (gen == _playGeneration) {
-            onStateChanged?.call(
-              isPlaying: false,
-              isLoading: false,
-              speakingId: null,
-            );
-          }
-        }).catchError((_) {});
+        _listenForCompletion(gen);
         return;
-      } catch (_) {
-        // Fall through seamlessly to Tier 2 intelligent flutter_tts fallback.
       }
+    } catch (_) {
+      // Never fall back to robotic OS TTS.
     }
 
-    if (gen != _playGeneration) return;
-    await _speakWithFlutterTts(
-      clean,
-      languageCode: languageCode,
-      speed: speed,
-      gen: gen,
-      speakingId: id,
-    );
-  }
-
-  Future<void> _speakWithFlutterTts(
-    String clean, {
-    required String languageCode,
-    required double speed,
-    required int gen,
-    required String speakingId,
-  }) async {
-    try {
-      if (!_ttsInitialized) {
-        _ttsInitialized = true;
-        try {
-          await _fallbackTts.awaitSpeakCompletion(false);
-        } catch (_) {}
-      }
-
-      final locale = LanguageLocaleMapper.toTtsLocale(languageCode);
-      if (_lastLocale != locale) {
-        await _fallbackTts.setLanguage(locale);
-        _lastLocale = locale;
-      }
-
-      if (locale == 'ru-RU' && !_russianVoiceSelected) {
-        _russianVoiceSelected = true;
-        try {
-          final voices = await _fallbackTts.getVoices as List<dynamic>?;
-          if (voices != null) {
-            final best = selectBestRussianVoice(voices);
-            if (best != null) {
-              await _fallbackTts.setVoice(best);
-            }
-          }
-        } catch (_) {}
-      }
-
-      await _fallbackTts.setSpeechRate(
-        FlutterTtsAudioService.mapSpeechRate(speed, isWeb: kIsWeb),
-      );
-      await _fallbackTts.setPitch(1.0);
-      await _fallbackTts.stop();
-
-      if (gen != _playGeneration) return;
-      onStateChanged?.call(
-        isPlaying: true,
-        isLoading: false,
-        speakingId: speakingId,
-      );
-      await _fallbackTts.speak(clean);
-
-      // Estimate completion to reset visual wave indicator cleanly.
-      final words = clean.split(RegExp(r'\s+')).length;
-      final estMs = (words * 420 / speed).round().clamp(700, 9000);
-      Future<void>.delayed(Duration(milliseconds: estMs), () {
-        if (gen == _playGeneration) {
-          onStateChanged?.call(
-            isPlaying: false,
-            isLoading: false,
-            speakingId: null,
-          );
-        }
-      });
-    } catch (_) {
+    if (gen == _playGeneration) {
       onStateChanged?.call(
         isPlaying: false,
         isLoading: false,
@@ -278,15 +179,75 @@ class NeuralTtsService implements AudioService {
     }
   }
 
+  void _listenForCompletion(int gen) {
+    _audioPlayer.onPlayerComplete.first.then((_) {
+      if (gen == _playGeneration) {
+        onStateChanged?.call(
+          isPlaying: false,
+          isLoading: false,
+          speakingId: null,
+        );
+      }
+    }).catchError((_) {});
+  }
+
+  Future<Uint8List?> _synthesizeNeuralMp3({
+    required String clean,
+    required double speed,
+    required String shortLang,
+  }) async {
+    final key = buildCacheKey(
+      voiceId: '${selectedVoice.voiceId}_$shortLang',
+      speed: speed,
+      text: clean,
+    );
+    final cached = await getCachedClip(key);
+    if (cached != null) return cached;
+
+    if (!kIsWeb) {
+      // Native: try Google HD MP3 first, then Edge Neural MP3.
+      try {
+        final mp3 = await _googleClient.synthesize(
+          text: clean,
+          speed: speed,
+          languageCode: shortLang,
+        );
+        _putInLru(key, mp3);
+        writeCachedAudioBytes(key, mp3);
+        return mp3;
+      } catch (_) {}
+    }
+
+    if (shortLang == 'ru') {
+      try {
+        final edgeVoice = selectedVoice == RussianNeuralVoice.dmitry
+            ? RussianNeuralVoice.dmitry
+            : RussianNeuralVoice.svetlana;
+        final mp3 = await _edgeClient.synthesize(
+          text: clean,
+          voice: edgeVoice,
+          speed: speed,
+        );
+        _putInLru(key, mp3);
+        if (!kIsWeb) {
+          writeCachedAudioBytes(key, mp3);
+        }
+        return mp3;
+      } catch (_) {}
+    }
+
+    return null;
+  }
+
   @override
   Future<void> stop() async {
     _playGeneration++;
     onStateChanged?.call(isPlaying: false, isLoading: false, speakingId: null);
+    if (kIsWeb) {
+      stopWebTts();
+    }
     try {
       await _player?.stop();
-    } catch (_) {}
-    try {
-      await _fallbackTts.stop();
     } catch (_) {}
   }
 

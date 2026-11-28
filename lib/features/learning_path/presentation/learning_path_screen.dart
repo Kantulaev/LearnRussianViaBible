@@ -6,6 +6,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/config/app_brand.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/theme/liquid_glass.dart';
 import '../../../core/widgets/biblical_mascot_rig.dart';
@@ -66,7 +67,18 @@ class LearningPathScreen extends ConsumerWidget {
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 4),
           sliver: SliverToBoxAdapter(
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Text(
+                    AppBrand.greetingForHour(DateTime.now().hour),
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: glass.textSecondary,
+                          fontWeight: FontWeight.w700,
+                        ),
+                  ),
+                ),
                 if (tracks.isNotEmpty) ...[
                   StudyTrackSwitcher(
                     tracks: tracks,
@@ -135,7 +147,9 @@ class LearningPathScreen extends ConsumerWidget {
             ),
           ),
         ],
-        const SliverPadding(padding: EdgeInsets.only(bottom: 112)),
+        SliverPadding(
+          padding: EdgeInsets.only(bottom: mobileNavScrollBottomPadding(context)),
+        ),
       ],
     );
   }
@@ -144,38 +158,20 @@ class LearningPathScreen extends ConsumerWidget {
     List<StudyTrack> tracks,
     String activeTrackId,
   ) {
-    if (tracks.isEmpty) return LearningCurriculum.units;
-    StudyTrack? found;
-    for (final t in tracks) {
-      if (t.id == activeTrackId) {
-        found = t;
-        break;
-      }
+    // Use canonical 7-unit ultra-gradual path mapped cleanly by track slice
+    // so every lesson preserves exact offline verseRefs, mascots, and colors.
+    switch (activeTrackId) {
+      case 'track_a1':
+        return LearningCurriculum.units.sublist(0, 3);
+      case 'track_a2':
+        return LearningCurriculum.units.sublist(3, 5);
+      case 'track_b1':
+        return LearningCurriculum.units.sublist(5, 6);
+      case 'track_b2':
+        return LearningCurriculum.units.sublist(6, 7);
+      default:
+        return LearningCurriculum.units;
     }
-    found ??= tracks.first;
-
-    return [
-      for (var ui = 0; ui < found.units.length; ui++)
-        CurriculumUnit(
-          unitNumber: ui + 1,
-          bookId: found.units[ui].bookUsfm,
-          chapterNumber: found.units[ui].chapter,
-          lessons: [
-            for (var li = 0; li < found.units[ui].lessons.length; li++)
-              CurriculumLesson(
-                id: found.units[ui].lessons[li].id,
-                unitNumber: ui + 1,
-                lessonNumber: li + 1,
-                bookId: found.units[ui].lessons[li].bookUsfm,
-                chapterNumber: found.units[ui].lessons[li].chapter,
-                startVerse: found.units[ui].lessons[li].verseStart,
-                endVerse: found.units[ui].lessons[li].verseEnd,
-                xpReward: 30,
-                isUnitCapstone: li == found.units[ui].lessons.length - 1,
-              ),
-          ],
-        ),
-    ];
   }
 
   String _shortNameFor(List<dynamic> translations, String id) {
@@ -268,7 +264,9 @@ class LearningPathScreen extends ConsumerWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            unit.localizedTitle(l10n),
+                            lesson.title.isNotEmpty
+                                ? lesson.title
+                                : unit.localizedTitle(l10n),
                             style: Theme.of(ctx)
                                 .textTheme
                                 .titleMedium
@@ -277,8 +275,9 @@ class LearningPathScreen extends ConsumerWidget {
                           const SizedBox(height: 2),
                           Text(
                             '${l10n.lessonNum(lesson.lessonNumber)} · '
-                            '${lesson.bookId} ${lesson.chapterNumber}:'
-                            '${lesson.startVerse}–${lesson.endVerse}',
+                            '${lesson.verseRefs.isNotEmpty ? lesson.verseRefs.map((v) => '${v.bookUsfm} ${v.chapter}:${v.verse}').join(', ') : '${lesson.bookId} ${lesson.chapterNumber}:${lesson.startVerse}–${lesson.endVerse}'}',
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
                             style: Theme.of(ctx).textTheme.bodySmall?.copyWith(
                                   color: glass.textSecondary,
                                 ),
@@ -317,11 +316,15 @@ class LearningPathScreen extends ConsumerWidget {
                       '/lesson',
                       extra: LessonLaunchArgs(
                         lessonId: lesson.id,
-                        title: unit.localizedTitle(l10n),
+                        title: lesson.title.isNotEmpty
+                            ? lesson.title
+                            : unit.localizedTitle(l10n),
                         bookId: lesson.bookId,
                         chapterNumber: lesson.chapterNumber,
                         startVerse: lesson.startVerse,
                         endVerse: lesson.endVerse,
+                        unitNumber: lesson.unitNumber,
+                        verseRefs: lesson.verseRefs,
                         baseXp: lesson.xpReward,
                       ),
                     );
@@ -507,7 +510,9 @@ class _UnitHeaderCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  '${unit.bookId} · ${l10n.chapterNumber(unit.chapterNumber)}',
+                  unit.cefrLabel.isNotEmpty
+                      ? '${unit.cefrLabel} · ${unit.lessons.length} Lessons'
+                      : '${unit.bookId} · ${l10n.chapterNumber(unit.chapterNumber)}',
                   style: Theme.of(context).textTheme.bodySmall?.copyWith(
                         color: glass.textSecondary,
                         fontWeight: FontWeight.w600,
@@ -517,10 +522,7 @@ class _UnitHeaderCard extends StatelessWidget {
             ),
           ),
           BiblicalMascotWidget(
-            character: BiblicalCharacterId.forUnit(
-              bookUsfm: unit.bookId,
-              unitNumber: unit.unitNumber,
-            ),
+            character: unit.mascot,
             emotion: MascotEmotion.idle,
             size: 54,
             syncWithTts: false,

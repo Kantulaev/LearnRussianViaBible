@@ -101,7 +101,12 @@ class _GlassButtonState extends State<GlassButton> {
       cursor: _enabled ? SystemMouseCursors.click : SystemMouseCursors.basic,
       onEnter: (_) => setState(() => _isHovered = true),
       onExit: (_) => setState(() => _isHovered = false),
-      child: GestureDetector(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(
+          minWidth: GlassTokens.minTouchTarget,
+          minHeight: GlassTokens.minTouchTarget,
+        ),
+        child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTapDown: _enabled ? (_) => setState(() => _isPressed = true) : null,
         onTapUp: _enabled ? (_) => setState(() => _isPressed = false) : null,
@@ -113,6 +118,7 @@ class _GlassButtonState extends State<GlassButton> {
               }
             : null,
         child: content,
+        ),
       ),
     );
   }

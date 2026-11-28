@@ -5,8 +5,13 @@ import 'dart:typed_data';
 
 import 'package:web_socket_channel/web_socket_channel.dart';
 
-/// Available free Microsoft Edge Neural Russian voices.
+/// Available free Russian neural voices (Google HD default + Edge Neural).
 enum RussianNeuralVoice {
+  googleHd(
+    voiceId: 'google-ru-hd',
+    displayName: 'Google HD (Neural)',
+    subtitle: 'Free Google natural Russian voice',
+  ),
   svetlana(
     voiceId: 'ru-RU-SvetlanaNeural',
     displayName: 'Svetlana (Neural)',

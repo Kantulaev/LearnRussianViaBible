@@ -17,6 +17,7 @@ import '../data/lesson_models.dart';
 import '../providers/lesson_controller.dart';
 import 'widgets/cloze_exercise_widget.dart';
 import 'widgets/lesson_feedback_sheet.dart';
+import 'widgets/lesson_finale_widgets.dart';
 import 'widgets/lesson_reward_screen.dart';
 import 'widgets/listening_exercise_widget.dart';
 import 'widgets/matching_pairs_exercise_widget.dart';
@@ -532,6 +533,20 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                     audioService: audio,
                     showTransliteration: session.showTransliteration,
                     showStressMarks: showStress,
+                    isLocked: session.isFeedbackVisible,
+                    onCheck: _handleGradedSubmit,
+                  ),
+                ScrollScrambleExercise() => ScrollScrambleLessonWidget(
+                    exercise: exercise,
+                    targetLanguageCode: session.targetLanguageCode,
+                    audioService: audio,
+                    isLocked: session.isFeedbackVisible,
+                    onCheck: _handleGradedSubmit,
+                  ),
+                VerseDetectiveExercise() => VerseDetectiveLessonWidget(
+                    exercise: exercise,
+                    targetLanguageCode: session.targetLanguageCode,
+                    audioService: audio,
                     isLocked: session.isFeedbackVisible,
                     onCheck: _handleGradedSubmit,
                   ),

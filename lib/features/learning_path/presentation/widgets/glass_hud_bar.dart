@@ -51,7 +51,7 @@ class GlassHudBar extends StatelessWidget {
                 label: l10n.streakDays(progression.currentStreak),
                 tint: glass.accentAmber,
               ),
-              const SizedBox(width: 8),
+              const SizedBox(width: 6),
               // Hearts pill
               _HudPill(
                 icon: LucideIcons.heart,
@@ -62,14 +62,25 @@ class GlassHudBar extends StatelessWidget {
                 tint: glass.accentCoral,
                 onTap: onTapHearts,
               ),
-              const Spacer(),
+              const SizedBox(width: 6),
               // Language pair pill
-              _HudPill(
-                icon: LucideIcons.languages,
-                iconColor: glass.accentSapphire,
-                label: l10n.learningPairBadge(bridgeShortName, targetShortName),
-                tint: glass.accentSapphire,
-                onTap: onTapLanguagePair,
+              Expanded(
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: _HudPill(
+                      icon: LucideIcons.languages,
+                      iconColor: glass.accentSapphire,
+                      label: l10n.learningPairBadge(
+                        bridgeShortName,
+                        targetShortName,
+                      ),
+                      tint: glass.accentSapphire,
+                      onTap: onTapLanguagePair,
+                    ),
+                  ),
+                ),
               ),
             ],
           ),

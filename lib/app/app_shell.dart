@@ -40,6 +40,10 @@ class AppShell extends ConsumerWidget {
         icon: LucideIcons.compass,
         label: l10n.tabLearn,
       ),
+      const GlassNavDestination(
+        icon: LucideIcons.gamepad2,
+        label: 'Games',
+      ),
       GlassNavDestination(
         icon: LucideIcons.bookOpen,
         label: l10n.tabReader,
@@ -61,7 +65,8 @@ class AppShell extends ConsumerWidget {
 
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: AmbientBackground(
+      body: SelectionArea(
+        child: AmbientBackground(
         child: LayoutBuilder(
           builder: (context, constraints) {
             final isWide = constraints.maxWidth >= GlassTokens.wideBreakpoint;
@@ -117,6 +122,7 @@ class AppShell extends ConsumerWidget {
             );
           },
         ),
+      ),
       ),
     );
   }

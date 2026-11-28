@@ -156,6 +156,8 @@ class _VerseIntroCardState extends State<VerseIntroCard> {
                             word: token.cleanWord,
                             languageCode: widget.targetLanguageCode,
                             audioService: widget.audioService,
+                            parallelVerseText: pair.bridgeText,
+                            targetVerseText: pair.targetText,
                           );
                         },
                       child: AnimatedContainer(
