@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../bible_api/data/models/bible_models.dart';
 import '../../bible_api/providers/bible_providers.dart';
 import '../../grammar_xray/data/grammar_models.dart';
+import '../../learning_path/providers/progression_provider.dart';
 
 @immutable
 class BibleReaderSelection {
@@ -61,10 +62,12 @@ class BibleReaderSelectionNotifier extends Notifier<BibleReaderSelection> {
 
   void selectBook(String bookId) {
     state = state.copyWith(bookId: bookId.toUpperCase(), chapterNumber: 1);
+    _trackChapter();
   }
 
   void selectChapter(int chapter) {
     state = state.copyWith(chapterNumber: chapter < 1 ? 1 : chapter);
+    _trackChapter();
   }
 
   void jumpTo(String bookId, int chapter) {
@@ -72,6 +75,17 @@ class BibleReaderSelectionNotifier extends Notifier<BibleReaderSelection> {
       bookId: bookId.toUpperCase(),
       chapterNumber: chapter < 1 ? 1 : chapter,
     );
+    _trackChapter();
+  }
+
+  void _trackChapter() {
+    Future.microtask(() {
+      try {
+        ref
+            .read(progressionProvider.notifier)
+            .recordChapterRead(state.bookId, state.chapterNumber);
+      } catch (_) {}
+    });
   }
 
   void toggleLayoutMode() {

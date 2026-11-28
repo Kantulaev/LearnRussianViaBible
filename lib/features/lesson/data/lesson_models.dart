@@ -12,6 +12,8 @@ enum ExerciseType {
   wordBank,
   scrollScramble,
   verseDetective,
+  trueFalseBlitz,
+  vanishingEcho,
 }
 
 /// Base sealed class for dynamically generated parallel-verse exercises.
@@ -112,11 +114,13 @@ final class ListeningExercise extends LessonExercise {
     required this.wordBankChips,
     required this.bridgeOptions,
     required this.useChipAssembly,
+    this.hideEnglishUntilAnswered = false,
     super.hintText,
   }) : super(type: ExerciseType.listening);
 
   final String audioText;
   final String expectedBridgeText;
+  final bool hideEnglishUntilAnswered;
   final List<String> expectedTargetWords;
   final List<String> wordBankChips;
   final List<String> bridgeOptions;
@@ -159,6 +163,36 @@ final class VerseDetectiveExercise extends LessonExercise {
   final List<String> repairOptions;
 }
 
+/// 8. True / False Blitz: quickly verify whether the English matches the Russian verse.
+final class TrueFalseBlitzExercise extends LessonExercise {
+  const TrueFalseBlitzExercise({
+    required super.id,
+    required super.versePair,
+    required this.shownEnglishText,
+    required this.isTrueMatch,
+    super.hintText,
+  }) : super(type: ExerciseType.trueFalseBlitz);
+
+  final String shownEnglishText;
+  final bool isTrueMatch;
+}
+
+/// 9. Vanishing Echo: study the Russian verse briefly before it fades, then rebuild it.
+final class VanishingEchoExercise extends LessonExercise {
+  const VanishingEchoExercise({
+    required super.id,
+    required super.versePair,
+    required this.expectedTargetWords,
+    required this.expectedTargetText,
+    required this.bankChips,
+    super.hintText,
+  }) : super(type: ExerciseType.vanishingEcho);
+
+  final List<String> expectedTargetWords;
+  final String expectedTargetText;
+  final List<String> bankChips;
+}
+
 /// Arguments accepted by the `/lesson` route.
 @immutable
 class LessonLaunchArgs {
@@ -170,6 +204,8 @@ class LessonLaunchArgs {
     this.startVerse,
     this.endVerse,
     this.unitNumber = 1,
+    this.roundNumber = 1,
+    this.totalRounds = 1,
     this.verseRefs = const [],
     this.baseXp = 25,
     this.isMistakeReview = false,
@@ -183,6 +219,8 @@ class LessonLaunchArgs {
   final int? startVerse;
   final int? endVerse;
   final int unitNumber;
+  final int roundNumber;
+  final int totalRounds;
   final List<CourseVerseRef> verseRefs;
   final int baseXp;
   final bool isMistakeReview;

@@ -81,7 +81,7 @@ class _DailyDrillScreenState extends ConsumerState<DailyDrillScreen> {
       chapterNumber: matched.chapter,
       startVerse: matched.verse,
       endVerse: matched.verse,
-      baseXp: 20,
+      baseXp: 10,
       preloadedChapter: preloaded,
     );
   }

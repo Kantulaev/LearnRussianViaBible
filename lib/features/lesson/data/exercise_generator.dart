@@ -11,12 +11,32 @@ class ExerciseGenerator {
 
   final LessonGenerator _inner;
 
+  List<LessonExercise> generateLessonForRound({
+    required List<ParallelVersePair> focusVerses,
+    required List<ParallelVersePair> chapterPool,
+    required String targetLanguageCode,
+    required int unitNumber,
+    required int roundNumber,
+    int totalRounds = 3,
+  }) {
+    return _inner.generateLessonForRound(
+      focusVerses: focusVerses,
+      chapterPool: chapterPool,
+      targetLanguageCode: targetLanguageCode,
+      unitNumber: unitNumber,
+      roundNumber: roundNumber,
+      totalRounds: totalRounds,
+    );
+  }
+
   List<LessonExercise> generateLesson({
     required List<ParallelVersePair> focusVerses,
     required List<ParallelVersePair> chapterPool,
     required String targetLanguageCode,
     int unitNumber = 1,
     int maxSteps = 6,
+    int? roundNumber,
+    int totalRounds = 3,
   }) {
     return _inner.generateLesson(
       focusVerses: focusVerses,
@@ -24,6 +44,8 @@ class ExerciseGenerator {
       targetLanguageCode: targetLanguageCode,
       unitNumber: unitNumber,
       maxSteps: maxSteps,
+      roundNumber: roundNumber,
+      totalRounds: totalRounds,
     );
   }
 

@@ -2,12 +2,14 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/liquid_glass.dart';
-import '../../../../core/widgets/biblical_mascot_rig.dart';
+import '../../../../core/widgets/biblical_avatar_rig.dart';
 import '../../data/brain_game_models.dart';
 
-/// Shared Liquid Glass arcade arena wrapper with HUD (hearts/timer/combo/score),
-/// live Biblical mascot reaction, and celebratory game-over / victory summary.
+/// Shared warm arcade arena wrapper with HUD (**Focus Sparks** in single runs,
+/// timer/combo/score with [AnimatedCountText], `Hero` icon transition), live
+/// customized Biblical Hero reaction, and instant zero-cooldown Play Again.
 class MiniGameScaffold extends StatelessWidget {
   const MiniGameScaffold({
     super.key,
@@ -17,8 +19,8 @@ class MiniGameScaffold extends StatelessWidget {
     required this.mascotEmotion,
     required this.child,
     this.mascotCharacter = BiblicalCharacterId.lamb,
-    this.hearts,
-    this.maxHearts = 3,
+    this.focusSparks,
+    this.maxFocusSparks = 3,
     this.timeRemainingSeconds,
     this.progressFraction,
     this.isFinished = false,
@@ -40,8 +42,9 @@ class MiniGameScaffold extends StatelessWidget {
   final BiblicalCharacterId mascotCharacter;
   final Widget child;
 
-  final int? hearts;
-  final int maxHearts;
+  /// Run-scoped Focus Sparks (never locks users out of playing again).
+  final int? focusSparks;
+  final int maxFocusSparks;
   final int? timeRemainingSeconds;
   final double? progressFraction;
 
@@ -101,13 +104,32 @@ class MiniGameScaffold extends StatelessWidget {
                               onPressed: onClose ??
                                   () => Navigator.of(context).maybePop(),
                             ),
-                            const SizedBox(width: 10),
-                            BiblicalMascotWidget(
-                              character: mascotCharacter,
+                            const SizedBox(width: 8),
+                            Hero(
+                              tag: 'game_badge_${gameType.id}',
+                              child: Container(
+                                width: 32,
+                                height: 32,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(10),
+                                  gradient: LinearGradient(
+                                    colors: [gameType.colorA, gameType.colorB],
+                                  ),
+                                ),
+                                child: Icon(
+                                  gameType.icon,
+                                  color: Colors.white,
+                                  size: 16,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            UserBiblicalAvatar(
                               emotion: isFever
                                   ? MascotEmotion.celebrating
                                   : mascotEmotion,
-                              size: 42,
+                              size: 40,
+                              showFrame: false,
                               syncWithTts: true,
                             ),
                             const SizedBox(width: 10),
@@ -176,10 +198,10 @@ class MiniGameScaffold extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(width: 8),
-                            if (hearts != null) ...[
-                              _HeartsPill(
-                                hearts: hearts!,
-                                maxHearts: maxHearts,
+                            if (focusSparks != null) ...[
+                              _FocusSparksPill(
+                                sparks: focusSparks!,
+                                maxSparks: maxFocusSparks,
                               ),
                               const SizedBox(width: 8),
                             ],
@@ -226,30 +248,33 @@ class MiniGameScaffold extends StatelessWidget {
   }
 }
 
-class _HeartsPill extends StatelessWidget {
-  const _HeartsPill({required this.hearts, required this.maxHearts});
+class _FocusSparksPill extends StatelessWidget {
+  const _FocusSparksPill({required this.sparks, required this.maxSparks});
 
-  final int hearts;
-  final int maxHearts;
+  final int sparks;
+  final int maxSparks;
 
   @override
   Widget build(BuildContext context) {
     final glass = context.glass;
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: List.generate(maxHearts, (i) {
-        final alive = i < hearts;
-        return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 1.5),
-          child: Icon(
-            LucideIcons.heart,
-            size: 16,
-            color: alive
-                ? glass.accentCoral
-                : glass.textSecondary.withValues(alpha: 0.35),
-          ),
-        );
-      }),
+    return Tooltip(
+      message: 'Focus Sparks (for this single run — replay anytime!)',
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: List.generate(maxSparks, (i) {
+          final lit = i < sparks;
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 1.5),
+            child: Icon(
+              LucideIcons.sparkles,
+              size: 16,
+              color: lit
+                  ? const Color(0xFFF59E0B)
+                  : glass.textSecondary.withValues(alpha: 0.32),
+            ),
+          );
+        }),
+      ),
     );
   }
 }
@@ -342,8 +367,9 @@ class _ScorePill extends StatelessWidget {
         color: accent.withValues(alpha: 0.24),
         border: Border.all(color: accent.withValues(alpha: 0.5)),
       ),
-      child: Text(
-        '$score',
+      child: AnimatedCountText(
+        value: score,
+        duration: AppMotion.fast,
         style: const TextStyle(fontWeight: FontWeight.w900),
       ),
     );

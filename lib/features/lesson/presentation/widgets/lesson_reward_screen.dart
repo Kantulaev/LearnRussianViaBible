@@ -6,13 +6,14 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/audio/audio_service.dart';
 import '../../../../core/l10n/generated/app_localizations.dart';
 import '../../../../core/theme/liquid_glass.dart';
-import '../../../../core/widgets/biblical_mascot_rig.dart';
+import '../../../../core/widgets/biblical_avatar_rig.dart';
+import '../../../progression/grace_flame_controller.dart';
 import '../../../root_explorer/data/root_explorer_service.dart';
 import '../../../root_explorer/data/root_models.dart';
 import '../../../root_explorer/presentation/post_lesson_root_card.dart';
 
-/// Celebratory lesson completion screen with Confetti, XP gain, accuracy,
-/// streak summary, and Level-Up badge.
+/// Celebratory lesson completion screen with Confetti, customized Hero Avatar,
+/// XP gain, Radiant/Persistence Flame bonus, accuracy, streak & Level-Up badge.
 class LessonRewardScreen extends StatefulWidget {
   const LessonRewardScreen({
     super.key,
@@ -24,6 +25,7 @@ class LessonRewardScreen extends StatefulWidget {
     required this.onDone,
     this.lessonTexts = const [],
     this.audioService,
+    this.graceFlame,
   });
 
   final int xpEarned;
@@ -34,6 +36,7 @@ class LessonRewardScreen extends StatefulWidget {
   final VoidCallback onDone;
   final List<String> lessonTexts;
   final AudioService? audioService;
+  final GraceFlameSnapshot? graceFlame;
 
   @override
   State<LessonRewardScreen> createState() => _LessonRewardScreenState();
@@ -89,13 +92,12 @@ class _LessonRewardScreenState extends State<LessonRewardScreen> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const BiblicalMascotWidget(
-                        character: BiblicalCharacterId.lamb,
+                      const UserBiblicalAvatar(
                         emotion: MascotEmotion.celebrating,
-                        size: 84,
-                        syncWithTts: false,
+                        size: 92,
+                        showFrame: true,
                       ),
-                      const SizedBox(width: 8),
+                      const SizedBox(width: 12),
                       Container(
                         width: 96,
                         height: 96,
@@ -151,6 +153,49 @@ class _LessonRewardScreenState extends State<LessonRewardScreen> {
                         .bodyMedium
                         ?.copyWith(color: glass.textSecondary),
                   ),
+                  if (widget.graceFlame != null &&
+                      (widget.graceFlame!.isRadiantFinish ||
+                          widget.graceFlame!.persistenceBonusXpEarned > 0)) ...[
+                    const SizedBox(height: 12),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 7,
+                      ),
+                      decoration: BoxDecoration(
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(GlassTokens.radiusPill),
+                        ),
+                        color: glass.accentAmber.withValues(alpha: 0.18),
+                        border: Border.all(
+                          color: glass.accentAmber.withValues(alpha: 0.45),
+                        ),
+                      ),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(
+                            LucideIcons.flame,
+                            size: 16,
+                            color: glass.accentAmber,
+                          ),
+                          const SizedBox(width: 6),
+                          Text(
+                            widget.graceFlame!.isRadiantFinish
+                                ? 'Radiant Finish · +10 Bonus XP'
+                                : 'Gentle Review Rekindled · +${widget.graceFlame!.persistenceBonusXpEarned} Persistence XP',
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelMedium
+                                ?.copyWith(
+                                  fontWeight: FontWeight.w800,
+                                  color: glass.textPrimary,
+                                ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                   if (leveledUp) ...[
                     const SizedBox(height: 18),
                     GlassContainer(

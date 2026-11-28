@@ -106,11 +106,23 @@ class _ListeningExerciseWidgetState extends State<ListeningExerciseWidget> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          ex.useChipAssembly
-              ? l10n.exerciseListenTitle
-              : l10n.exerciseListenSelectTitle,
+          ex.hideEnglishUntilAnswered
+              ? 'Round 5 Audio-Only Mastery Check'
+              : (ex.useChipAssembly
+                  ? l10n.exerciseListenTitle
+                  : l10n.exerciseListenSelectTitle),
           style: AppTypography.uiHeading(color: glass.textPrimary),
         ),
+        if (ex.hideEnglishUntilAnswered && !widget.isLocked) ...[
+          const SizedBox(height: 6),
+          Text(
+            'Listen to the Russian verse and assemble what you hear — English reveals after checking.',
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: glass.textSecondary,
+                  fontWeight: FontWeight.w600,
+                ),
+          ),
+        ],
         const SizedBox(height: 16),
 
         // Audio controls card
@@ -162,6 +174,36 @@ class _ListeningExerciseWidgetState extends State<ListeningExerciseWidget> {
           ),
         ),
         const SizedBox(height: 18),
+        if (ex.hideEnglishUntilAnswered && widget.isLocked) ...[
+          GlassContainer(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            tintColor: glass.accentEmerald,
+            tintOpacity: 0.16,
+            borderRadius: const BorderRadius.all(
+              Radius.circular(GlassTokens.radiusMd),
+            ),
+            child: Row(
+              children: [
+                Icon(
+                  LucideIcons.sparkles,
+                  size: 16,
+                  color: glass.accentEmerald,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    ex.expectedBridgeText,
+                    style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                          color: glass.textPrimary,
+                          fontWeight: FontWeight.w700,
+                        ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 14),
+        ],
 
         if (ex.useChipAssembly) ...[
           GlassContainer(

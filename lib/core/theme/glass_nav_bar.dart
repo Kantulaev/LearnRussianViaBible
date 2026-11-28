@@ -1,9 +1,10 @@
 import 'package:flutter/foundation.dart';
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../widgets/app_logo.dart';
+import 'app_motion.dart';
 import 'glass_container.dart';
 import 'glass_tokens.dart';
 
@@ -21,7 +22,8 @@ class GlassNavDestination {
   final int badgeCount;
 }
 
-/// Floating translucent Apple Liquid Glass bottom navigation capsule for mobile viewports.
+/// Floating Warm bottom navigation capsule for mobile viewports with an organic
+/// sliding pill indicator that glides across tabs.
 class GlassBottomNavBar extends StatelessWidget {
   const GlassBottomNavBar({
     super.key,
@@ -38,9 +40,15 @@ class GlassBottomNavBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final glass = context.glass;
     final bottomPadding = MediaQuery.paddingOf(context).bottom;
+    final animDur = AppMotion.effectiveDuration(context, AppMotion.normal);
 
     return Padding(
-      padding: EdgeInsets.fromLTRB(16, 0, 16, bottomPadding > 0 ? bottomPadding : 14),
+      padding: EdgeInsets.fromLTRB(
+        16,
+        0,
+        16,
+        bottomPadding > 0 ? bottomPadding : 14,
+      ),
       child: Center(
         heightFactor: 1.0,
         child: ConstrainedBox(
@@ -52,21 +60,60 @@ class GlassBottomNavBar extends StatelessWidget {
             borderRadius: const BorderRadius.all(
               Radius.circular(GlassTokens.radiusPill),
             ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: List.generate(destinations.length, (index) {
-                final dest = destinations[index];
-                final selected = index == selectedIndex;
-                return Expanded(
-                  child: _NavPillItem(
-                    destination: dest,
-                    selected: selected,
-                    onTap: () => _handleTap(index),
-                    compact: false,
-                    accentColor: glass.accentSapphire,
-                  ),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                final count = destinations.isEmpty ? 1 : destinations.length;
+                final slotWidth = constraints.maxWidth / count;
+                final safeIdx = selectedIndex.clamp(0, count - 1);
+
+                return Stack(
+                  children: [
+                    AnimatedPositioned(
+                      duration: animDur,
+                      curve: AppMotion.springCurve,
+                      left: safeIdx * slotWidth,
+                      top: 0,
+                      bottom: 0,
+                      width: slotWidth,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          borderRadius:
+                              BorderRadius.circular(GlassTokens.radiusPill),
+                          gradient: LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [
+                              glass.accentSapphire.withValues(
+                                alpha: glass.isDark ? 0.36 : 0.22,
+                              ),
+                              glass.accentAmber.withValues(
+                                alpha: glass.isDark ? 0.24 : 0.16,
+                              ),
+                            ],
+                          ),
+                          border: Border.all(
+                            color: glass.borderHighlight.withValues(alpha: 0.55),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      children: List.generate(destinations.length, (index) {
+                        final dest = destinations[index];
+                        final selected = index == selectedIndex;
+                        return Expanded(
+                          child: _NavPillItem(
+                            destination: dest,
+                            selected: selected,
+                            onTap: () => _handleTap(index),
+                          ),
+                        );
+                      }),
+                    ),
+                  ],
                 );
-              }),
+              },
             ),
           ),
         ),
@@ -84,7 +131,8 @@ class GlassBottomNavBar extends StatelessWidget {
   }
 }
 
-/// Translucent Apple Liquid Glass vertical navigation rail for Tablet, Web, and Desktop.
+/// Vertical navigation rail for Tablet, Web, and Desktop featuring an organic
+/// sliding warm pill indicator.
 class GlassNavigationRail extends StatelessWidget {
   const GlassNavigationRail({
     super.key,
@@ -103,8 +151,18 @@ class GlassNavigationRail extends StatelessWidget {
   final VoidCallback? onToggleTheme;
   final bool isDark;
 
+  static const double _itemHeight = 46.0;
+  static const double _itemGap = 8.0;
+
   @override
   Widget build(BuildContext context) {
+    final glass = context.glass;
+    final animDur = AppMotion.effectiveDuration(context, AppMotion.normal);
+    final safeIdx = selectedIndex.clamp(
+      0,
+      destinations.isEmpty ? 0 : destinations.length - 1,
+    );
+
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 16, 0, 16),
       child: GlassContainer(
@@ -139,18 +197,61 @@ class GlassNavigationRail extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             Expanded(
-              child: ListView.separated(
-                itemCount: destinations.length,
-                separatorBuilder: (_, _) => const SizedBox(height: 8),
-                itemBuilder: (context, index) {
-                  final dest = destinations[index];
-                  final selected = index == selectedIndex;
-                  return _RailPillItem(
-                    destination: dest,
-                    selected: selected,
-                    onTap: () => onDestinationSelected(index),
-                  );
-                },
+              child: SingleChildScrollView(
+                child: SizedBox(
+                  height: destinations.length * (_itemHeight + _itemGap),
+                  child: Stack(
+                    children: [
+                      AnimatedPositioned(
+                        duration: animDur,
+                        curve: AppMotion.springCurve,
+                        top: safeIdx * (_itemHeight + _itemGap),
+                        left: 0,
+                        right: 0,
+                        height: _itemHeight,
+                        child: Container(
+                          decoration: BoxDecoration(
+                            borderRadius:
+                                BorderRadius.circular(GlassTokens.radiusMd),
+                            gradient: LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [
+                                glass.accentSapphire.withValues(
+                                  alpha: glass.isDark ? 0.36 : 0.22,
+                                ),
+                                glass.accentAmber.withValues(
+                                  alpha: glass.isDark ? 0.24 : 0.16,
+                                ),
+                              ],
+                            ),
+                            border: Border.all(
+                              color:
+                                  glass.borderHighlight.withValues(alpha: 0.55),
+                            ),
+                          ),
+                        ),
+                      ),
+                      Column(
+                        children: List.generate(destinations.length, (index) {
+                          final dest = destinations[index];
+                          final selected = index == selectedIndex;
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: _itemGap),
+                            child: SizedBox(
+                              height: _itemHeight,
+                              child: _RailPillItem(
+                                destination: dest,
+                                selected: selected,
+                                onTap: () => onDestinationSelected(index),
+                              ),
+                            ),
+                          );
+                        }),
+                      ),
+                    ],
+                  ),
+                ),
               ),
             ),
             if (onToggleTheme != null) ...[
@@ -172,15 +273,11 @@ class _NavPillItem extends StatefulWidget {
     required this.destination,
     required this.selected,
     required this.onTap,
-    required this.compact,
-    required this.accentColor,
   });
 
   final GlassNavDestination destination;
   final bool selected;
   final VoidCallback onTap;
-  final bool compact;
-  final Color accentColor;
 
   @override
   State<_NavPillItem> createState() => _NavPillItemState();
@@ -203,35 +300,13 @@ class _NavPillItemState extends State<_NavPillItem> {
       child: GestureDetector(
         onTap: widget.onTap,
         behavior: HitTestBehavior.opaque,
-        child: AnimatedContainer(
-          duration: GlassTokens.springDuration,
-          curve: Curves.easeOutCubic,
+        child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 7),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(GlassTokens.radiusPill),
-            gradient: widget.selected
-                ? LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      glass.accentSapphire.withValues(alpha: glass.isDark ? 0.36 : 0.22),
-                      glass.accentViolet.withValues(alpha: glass.isDark ? 0.28 : 0.16),
-                    ],
-                  )
-                : (_hovered
-                    ? LinearGradient(
-                        colors: [
-                          glass.innerSpecular.withValues(alpha: 0.18),
-                          glass.innerSpecular.withValues(alpha: 0.08),
-                        ],
-                      )
-                    : null),
-            border: widget.selected
-                ? Border.all(
-                    color: glass.borderHighlight.withValues(alpha: 0.55),
-                    width: 1.0,
-                  )
-                : null,
+            color: !widget.selected && _hovered
+                ? glass.innerSpecular.withValues(alpha: 0.14)
+                : Colors.transparent,
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -239,7 +314,12 @@ class _NavPillItemState extends State<_NavPillItem> {
               Stack(
                 clipBehavior: Clip.none,
                 children: [
-                  Icon(widget.destination.icon, size: 20, color: fg),
+                  AnimatedScale(
+                    scale: widget.selected ? 1.10 : 1.0,
+                    duration: AppMotion.effectiveDuration(context, AppMotion.fast),
+                    curve: AppMotion.springCurve,
+                    child: Icon(widget.destination.icon, size: 20, color: fg),
+                  ),
                   if (widget.destination.badgeCount > 0)
                     Positioned(
                       right: -6,
@@ -307,35 +387,13 @@ class _RailPillItemState extends State<_RailPillItem> {
       child: GestureDetector(
         onTap: widget.onTap,
         behavior: HitTestBehavior.opaque,
-        child: AnimatedContainer(
-          duration: GlassTokens.springDuration,
-          curve: Curves.easeOutCubic,
-          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(GlassTokens.radiusMd),
-            gradient: widget.selected
-                ? LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [
-                      glass.accentSapphire.withValues(alpha: glass.isDark ? 0.36 : 0.22),
-                      glass.accentViolet.withValues(alpha: glass.isDark ? 0.28 : 0.16),
-                    ],
-                  )
-                : (_hovered
-                    ? LinearGradient(
-                        colors: [
-                          glass.innerSpecular.withValues(alpha: 0.16),
-                          glass.innerSpecular.withValues(alpha: 0.06),
-                        ],
-                      )
-                    : null),
-            border: widget.selected
-                ? Border.all(
-                    color: glass.borderHighlight.withValues(alpha: 0.55),
-                    width: 1.0,
-                  )
-                : null,
+            color: !widget.selected && _hovered
+                ? glass.innerSpecular.withValues(alpha: 0.14)
+                : Colors.transparent,
           ),
           child: Row(
             children: [
@@ -422,7 +480,7 @@ class _RailThemeToggleState extends State<_RailThemeToggle> {
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                  widget.isDark ? 'Light Glass' : 'Dark Glass',
+                  widget.isDark ? 'Light Parchment' : 'Warm Night',
                   style: Theme.of(context).textTheme.labelLarge?.copyWith(
                         color: glass.textSecondary,
                         fontWeight: FontWeight.w600,

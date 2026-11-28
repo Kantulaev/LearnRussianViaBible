@@ -30,7 +30,7 @@ void main() {
         currentStreak: 3,
         longestStreak: 4,
         lastActiveDateIso: '2026-11-27',
-        hearts: 4,
+        graceShields: 2,
         versesPracticed: {'GEN_01_01', 'GEN_01_02'},
         dailyXpByDate: {'2026-11-27': 60},
         completedLessons: {
@@ -49,7 +49,7 @@ void main() {
         currentStreak: 2,
         longestStreak: 6,
         lastActiveDateIso: '2026-11-26',
-        hearts: 5,
+        graceShields: 3,
         versesPracticed: {'GEN_01_01', 'JHN_01_01'},
         dailyXpByDate: {'2026-11-26': 90, '2026-11-27': 30},
         completedLessons: {

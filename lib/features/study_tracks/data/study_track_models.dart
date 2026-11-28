@@ -12,6 +12,7 @@ class StudyTrackLesson {
     required this.verseStart,
     required this.verseEnd,
     required this.keyVocabulary,
+    this.totalRounds = 3,
   });
 
   final String id;
@@ -22,6 +23,7 @@ class StudyTrackLesson {
   final int verseStart;
   final int verseEnd;
   final List<String> keyVocabulary;
+  final int totalRounds;
 
   factory StudyTrackLesson.fromJson(Map<String, dynamic> json) {
     return StudyTrackLesson(
@@ -35,6 +37,7 @@ class StudyTrackLesson {
       keyVocabulary: (json['keyVocabulary'] as List<dynamic>? ?? const [])
           .map((e) => e.toString())
           .toList(growable: false),
+      totalRounds: (json['totalRounds'] as num?)?.toInt() ?? 3,
     );
   }
 }

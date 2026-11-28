@@ -4,8 +4,9 @@ import 'package:go_router/go_router.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/liquid_glass.dart';
-import '../../../core/widgets/biblical_mascot_rig.dart';
+import '../../../core/widgets/biblical_avatar_rig.dart';
 import '../data/brain_game_models.dart';
 import '../data/brain_stats_repository.dart';
 
@@ -88,8 +89,9 @@ class GamesHubScreen extends ConsumerWidget {
                         color: glass.accentAmber.withValues(alpha: 0.45),
                       ),
                     ),
-                    child: Text(
-                      '${stats.totalArcadeXp} Arcade XP',
+                    child: AnimatedCountText(
+                      value: stats.totalArcadeXp,
+                      suffix: ' Arcade XP',
                       style: Theme.of(context).textTheme.labelSmall?.copyWith(
                             fontWeight: FontWeight.w900,
                             color: glass.accentAmber,
@@ -175,10 +177,10 @@ class _DailyBrainMixHero extends StatelessWidget {
       padding: const EdgeInsets.all(18),
       child: Row(
         children: [
-          const BiblicalMascotWidget(
-            character: BiblicalCharacterId.lamb,
+          const UserBiblicalAvatar(
             emotion: MascotEmotion.happy,
             size: 86,
+            showFrame: true,
           ),
           const SizedBox(width: 14),
           Expanded(
@@ -403,18 +405,21 @@ class _MiniGameCardState extends State<_MiniGameCard> {
             children: [
               Row(
                 children: [
-                  Container(
-                    width: 40,
-                    height: 40,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(12),
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [game.colorA, game.colorB],
+                  Hero(
+                    tag: 'game_badge_${game.id}',
+                    child: Container(
+                      width: 40,
+                      height: 40,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(12),
+                        gradient: LinearGradient(
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                          colors: [game.colorA, game.colorB],
+                        ),
                       ),
+                      child: Icon(game.icon, color: Colors.white, size: 20),
                     ),
-                    child: Icon(game.icon, color: Colors.white, size: 20),
                   ),
                   const Spacer(),
                   if (widget.bestScore > 0)

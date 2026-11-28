@@ -17,9 +17,12 @@ import 'core/storage/local_bible_index.dart';
 import 'core/theme/app_theme.dart';
 import 'features/auth/data/auth_service.dart';
 import 'features/auth/providers/auth_provider.dart';
+import 'features/avatar/data/avatar_models.dart';
+import 'features/avatar/providers/avatar_provider.dart';
 import 'features/bible_api/providers/bible_providers.dart';
 import 'features/learning_path/data/progression_models.dart';
 import 'features/learning_path/providers/progression_provider.dart';
+import 'features/progression/presentation/level_up_ceremony_overlay.dart';
 import 'features/social/data/cloud_sync_service.dart';
 import 'features/social/providers/social_providers.dart';
 import 'firebase_options.dart';
@@ -60,6 +63,11 @@ Future<void> main() async {
   final initialProgression = rawProgression != null
       ? UserProgressionState.fromJson(rawProgression)
       : const UserProgressionState();
+  final rawAvatar =
+      await database.getProgressJson(AvatarConfigNotifier.storageKey);
+  final initialAvatar = rawAvatar != null
+      ? UserAvatarConfig.fromJson(rawAvatar)
+      : const UserAvatarConfig();
 
   final authService = FirebaseGoogleAuthService();
   final currentUser = authService.currentUser;
@@ -77,6 +85,7 @@ Future<void> main() async {
         appDatabaseProvider.overrideWithValue(database),
         initialLocalBibleIndexProvider.overrideWithValue(localBibleIndex),
         initialProgressionProvider.overrideWithValue(initialProgression),
+        initialAvatarConfigProvider.overrideWithValue(initialAvatar),
         authServiceProvider.overrideWithValue(authService),
         cloudSyncServiceProvider.overrideWithValue(FirestoreCloudSyncService()),
         firebaseTelemetryProvider.overrideWithValue(telemetry),
@@ -104,6 +113,9 @@ class ScriptureLingoApp extends ConsumerWidget {
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       routerConfig: router,
+      builder: (context, child) => GlobalCeremonyListener(
+        child: child ?? const SizedBox.shrink(),
+      ),
     );
   }
 }

@@ -144,29 +144,27 @@ class BrainStatsNotifier extends Notifier<BrainStatsState> {
     int bonusXp = 0,
     bool isDailyMix = false,
   }) async {
-    final baseXp = (15 + (accuracy * 20).round() + bonusXp).clamp(10, 80);
     final prevBest = state.bestScoreFor(game);
+    final isNewRecord = score > prevBest && score > 0;
+    final earnedXp = (isNewRecord ? 15 : 10) + bonusXp;
     final updated = BrainStatsRepository.applyGameResult(
       state,
       game: game,
       score: score,
       accuracy: accuracy,
-      xpEarned: baseXp,
+      xpEarned: earnedXp,
       isDailyMix: isDailyMix,
     );
     state = updated;
     await _repo.save(updated);
 
     try {
-      await ref.read(progressionProvider.notifier).completeLesson(
-            lessonId: null,
-            baseXp: baseXp,
-            accuracy: accuracy,
-            practicedVerseIds: const {},
+      await ref.read(progressionProvider.notifier).recordMiniGameXp(
+            xpAwarded: earnedXp,
           );
     } catch (_) {}
 
-    return (xpAwarded: baseXp, isNewRecord: score > prevBest && score > 0);
+    return (xpAwarded: earnedXp, isNewRecord: isNewRecord);
   }
 }
 

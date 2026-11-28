@@ -8,6 +8,7 @@ import '../../../core/audio/audio_providers.dart';
 import '../../../core/theme/liquid_glass.dart';
 import '../../../core/widgets/biblical_mascot_rig.dart';
 import '../../../core/widgets/stressed_russian_text.dart';
+import '../../learning_path/providers/progression_provider.dart';
 import '../../lesson/domain/flexible_answer_validator.dart';
 import '../data/memorized_verse.dart';
 import '../data/vanishing_text_engine.dart';
@@ -46,6 +47,7 @@ class _MemorizerScreenState extends ConsumerState<MemorizerScreen> {
                 rating: rating,
                 accuracy: accuracy,
               );
+          await ref.read(progressionProvider.notifier).recordMemorizerPracticed();
           if (mounted) {
             setState(() => _activeCard = null);
           }

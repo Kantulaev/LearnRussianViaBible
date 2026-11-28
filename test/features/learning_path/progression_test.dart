@@ -15,15 +15,15 @@ void main() {
       expect(UserProgressionState.levelForXp(0), 1);
       expect(UserProgressionState.levelForXp(79), 1);
       expect(UserProgressionState.levelForXp(80), 2);
-      expect(UserProgressionState.levelForXp(199), 2);
-      expect(UserProgressionState.levelForXp(200), 3);
-      expect(UserProgressionState.levelForXp(360), 4);
+      expect(UserProgressionState.levelForXp(209), 2);
+      expect(UserProgressionState.levelForXp(210), 3);
+      expect(UserProgressionState.levelForXp(390), 4);
 
       const s = UserProgressionState(totalXp: 140);
       expect(s.level, 2);
       expect(s.xpIntoCurrentLevel, 60);
-      expect(s.currentLevelXpSpan, 120);
-      expect(s.levelProgress, closeTo(0.5, 0.001));
+      expect(s.currentLevelXpSpan, 130);
+      expect(s.levelProgress, closeTo(60 / 130, 0.001));
     });
   });
 
@@ -87,14 +87,12 @@ void main() {
       expect(state.versesPracticed.length, 3);
     });
 
-    test('hearts decrement, regenerate over time, and restore on mistake review',
+    test('Mistake Bank records and resolves missed verses without punitive hearts lockout',
         () async {
       final notifier = container.read(progressionProvider.notifier);
       final t0 = DateTime.utc(2026, 11, 27, 10, 0);
 
-      await notifier.loseHeart(now: t0);
-      await notifier.loseHeart(now: t0.add(const Duration(minutes: 2)));
-      expect(container.read(progressionProvider).hearts, 3);
+      expect(container.read(progressionProvider).graceShields, 2);
 
       // Record and resolve mistake
       const pair = ParallelVersePair(
@@ -122,13 +120,7 @@ void main() {
         now: t0.add(const Duration(minutes: 5)),
       );
       expect(container.read(progressionProvider).mistakeBank, isEmpty);
-      expect(container.read(progressionProvider).hearts, 4);
-
-      // Time-based heart regeneration (+1 heart after 20 minutes)
-      await notifier.syncHeartRegeneration(
-        now: t0.add(const Duration(minutes: 25)),
-      );
-      expect(container.read(progressionProvider).hearts, 5);
+      expect(container.read(progressionProvider).mistakesClearedCount, 1);
     });
   });
 }

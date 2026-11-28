@@ -134,16 +134,30 @@ class FirestoreCloudSyncService implements CloudSyncService {
       longestStreak: math.max(local.longestStreak, cloud.longestStreak),
       lastActiveDateIso:
           useLocalLastActive ? local.lastActiveDateIso : cloud.lastActiveDateIso,
-      hearts: local.totalXp >= cloud.totalXp ? local.hearts : cloud.hearts,
-      lastHeartLostAtIso: local.totalXp >= cloud.totalXp
-          ? local.lastHeartLostAtIso
-          : cloud.lastHeartLostAtIso,
+      graceShields:
+          local.totalXp >= cloud.totalXp ? local.graceShields : cloud.graceShields,
       versesPracticed: {...cloud.versesPracticed, ...local.versesPracticed},
       dailyXpByDate: mergedDaily,
       completedLessons: mergedLessons,
       mistakeBank: mergedMistakes,
       mistakesClearedCount:
           math.max(local.mistakesClearedCount, cloud.mistakesClearedCount),
+      openedChests: {...cloud.openedChests, ...local.openedChests},
+      ttsListenCount: math.max(local.ttsListenCount, cloud.ttsListenCount),
+      chaptersRead: {...cloud.chaptersRead, ...local.chaptersRead},
+      rootsExplored: {...cloud.rootsExplored, ...local.rootsExplored},
+      memorizedPracticedCount: math.max(
+        local.memorizedPracticedCount,
+        cloud.memorizedPracticedCount,
+      ),
+      unlockedAchievementIds: {
+        ...cloud.unlockedAchievementIds,
+        ...local.unlockedAchievementIds,
+      },
+      unlockedCosmetics: {
+        ...cloud.unlockedCosmetics,
+        ...local.unlockedCosmetics,
+      },
     );
   }
 
@@ -153,11 +167,13 @@ class FirestoreCloudSyncService implements CloudSyncService {
       'name': user.displayName,
       'xp': state.totalXp,
       'streak': state.currentStreak,
-      'hearts': state.hearts,
+      'shields': state.graceShields,
       'lessons': state.completedLessons.length,
       'verses': state.versesPracticed.length,
       'mistakes': state.mistakeBank.length,
       'cleared': state.mistakesClearedCount,
+      'achievements': state.unlockedAchievementIds.length,
+      'cosmetics': state.unlockedCosmetics.length,
     });
   }
 
@@ -177,13 +193,19 @@ class FirestoreCloudSyncService implements CloudSyncService {
       'currentStreak': json['currentStreak'],
       'longestStreak': json['longestStreak'],
       'lastActiveDateIso': json['lastActiveDateIso'],
-      'hearts': json['hearts'],
-      'lastHeartLostAtIso': json['lastHeartLostAtIso'],
+      'graceShields': json['graceShields'],
       'versesPracticed': (json['versesPracticed'] as List).take(5000).toList(),
       'dailyXpByDate': json['dailyXpByDate'],
       'completedLessons': json['completedLessons'],
       'mistakeBank': json['mistakeBank'],
       'mistakesClearedCount': json['mistakesClearedCount'],
+      'openedChests': json['openedChests'],
+      'ttsListenCount': json['ttsListenCount'],
+      'chaptersRead': json['chaptersRead'],
+      'rootsExplored': json['rootsExplored'],
+      'memorizedPracticedCount': json['memorizedPracticedCount'],
+      'unlockedAchievementIds': json['unlockedAchievementIds'],
+      'unlockedCosmetics': json['unlockedCosmetics'],
       'updatedAt': DateTime.now().toUtc().toIso8601String(),
     };
   }

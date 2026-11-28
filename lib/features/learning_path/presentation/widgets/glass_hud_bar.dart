@@ -1,12 +1,15 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/generated/app_localizations.dart';
+import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/liquid_glass.dart';
+import '../../../../core/widgets/biblical_avatar_rig.dart';
 import '../../data/progression_models.dart';
 
-/// Top Liquid Glass HUD Bar showing Daily Streak, Level + XP progress bar,
-/// Hearts, Daily XP Goal indicator, and active language pair badge.
+/// Warm top HUD bar showing the user's animated Biblical Avatar (`Hero`),
+/// Biblical Rank, Daily Streak, Sabbath Grace Shields (never punitive hearts),
+/// active language pair, and shimmering XP bar.
 class GlassHudBar extends StatelessWidget {
   const GlassHudBar({
     super.key,
@@ -15,7 +18,8 @@ class GlassHudBar extends StatelessWidget {
     required this.bridgeShortName,
     required this.targetShortName,
     this.onTapLanguagePair,
-    this.onTapHearts,
+    this.onTapShields,
+    this.onTapAvatar,
   });
 
   final UserProgressionState progression;
@@ -23,7 +27,8 @@ class GlassHudBar extends StatelessWidget {
   final String bridgeShortName;
   final String targetShortName;
   final VoidCallback? onTapLanguagePair;
-  final VoidCallback? onTapHearts;
+  final VoidCallback? onTapShields;
+  final VoidCallback? onTapAvatar;
 
   @override
   Widget build(BuildContext context) {
@@ -31,6 +36,7 @@ class GlassHudBar extends StatelessWidget {
     final glass = context.glass;
     final dailyRatio =
         dailyGoal > 0 ? (progression.todayXp / dailyGoal).clamp(0.0, 1.0) : 0.0;
+    final rank = progression.rank;
 
     return GlassContainer(
       elevated: true,
@@ -44,23 +50,40 @@ class GlassHudBar extends StatelessWidget {
         children: [
           Row(
             children: [
+              MouseRegion(
+                cursor: SystemMouseCursors.click,
+                child: GestureDetector(
+                  onTap: onTapAvatar,
+                  child: const UserBiblicalAvatar(
+                    size: 40,
+                    showFrame: true,
+                    heroTag: 'user_biblical_avatar',
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
               // Streak pill
               _HudPill(
                 icon: LucideIcons.flame,
                 iconColor: glass.accentAmber,
-                label: l10n.streakDays(progression.currentStreak),
+                labelWidget: AnimatedCountText(
+                  value: progression.currentStreak,
+                  suffix: 'd',
+                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: glass.textPrimary,
+                      ),
+                ),
                 tint: glass.accentAmber,
               ),
               const SizedBox(width: 6),
-              // Hearts pill
+              // Sabbath Grace Shields pill (replaces old punitive Hearts)
               _HudPill(
-                icon: LucideIcons.heart,
-                iconColor: progression.hearts > 0
-                    ? glass.accentCoral
-                    : glass.textTertiary,
-                label: '${progression.hearts}/${UserProgressionState.maxHearts}',
-                tint: glass.accentCoral,
-                onTap: onTapHearts,
+                icon: LucideIcons.shieldCheck,
+                iconColor: const Color(0xFF2F8F6B),
+                label: '${progression.graceShields}',
+                tint: glass.accentEmerald,
+                onTap: onTapShields,
               ),
               const SizedBox(width: 6),
               // Language pair pill
@@ -92,22 +115,30 @@ class GlassHudBar extends StatelessWidget {
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(GlassTokens.radiusPill),
-                  gradient: LinearGradient(
-                    colors: [
-                      glass.accentSapphire.withValues(alpha: 0.3),
-                      glass.accentViolet.withValues(alpha: 0.25),
-                    ],
-                  ),
+                  color: rank.accentColor.withValues(alpha: 0.14),
                   border: Border.all(
-                    color: glass.borderHighlight.withValues(alpha: 0.4),
+                    color: rank.accentColor.withValues(alpha: 0.35),
                   ),
                 ),
-                child: Text(
-                  l10n.levelLabel(progression.level),
-                  style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                        color: glass.textPrimary,
-                      ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      'Lv ${progression.level}',
+                      style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                            fontWeight: FontWeight.w900,
+                            color: rank.accentColor,
+                          ),
+                    ),
+                    const SizedBox(width: 5),
+                    Text(
+                      rank.title,
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: glass.textPrimary,
+                          ),
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(width: 10),
@@ -115,47 +146,25 @@ class GlassHudBar extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    ClipRRect(
-                      borderRadius:
-                          BorderRadius.circular(GlassTokens.radiusPill),
-                      child: Stack(
-                        children: [
-                          Container(
-                            height: 8,
-                            color: glass.innerSpecular.withValues(alpha: 0.14),
-                          ),
-                          FractionallySizedBox(
-                            widthFactor: progression.levelProgress,
-                            child: Container(
-                              height: 8,
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  colors: [
-                                    glass.accentSapphire,
-                                    glass.accentViolet,
-                                    glass.accentAmber,
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
+                    ShimmeringXpBar(
+                      progress: progression.levelProgress,
+                      height: 8,
                     ),
                     const SizedBox(height: 4),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Flexible(
-                          child: Text(
-                            '${progression.xpIntoCurrentLevel}/${progression.currentLevelXpSpan} XP',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style:
-                                Theme.of(context).textTheme.labelSmall?.copyWith(
-                                      color: glass.textSecondary,
-                                      fontWeight: FontWeight.w600,
-                                    ),
+                          child: AnimatedCountText(
+                            value: progression.xpIntoCurrentLevel,
+                            suffix: '/${progression.currentLevelXpSpan} XP',
+                            style: Theme.of(context)
+                                .textTheme
+                                .labelSmall
+                                ?.copyWith(
+                                  color: glass.textSecondary,
+                                  fontWeight: FontWeight.w600,
+                                ),
                           ),
                         ),
                         const SizedBox(width: 8),
@@ -210,14 +219,16 @@ class _HudPill extends StatelessWidget {
   const _HudPill({
     required this.icon,
     required this.iconColor,
-    required this.label,
+    this.label,
+    this.labelWidget,
     required this.tint,
     this.onTap,
   });
 
   final IconData icon;
   final Color iconColor;
-  final String label;
+  final String? label;
+  final Widget? labelWidget;
   final Color tint;
   final VoidCallback? onTap;
 
@@ -238,13 +249,14 @@ class _HudPill extends StatelessWidget {
         children: [
           Icon(icon, size: 15, color: iconColor),
           const SizedBox(width: 5),
-          Text(
-            label,
-            style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                  fontWeight: FontWeight.w700,
-                  color: glass.textPrimary,
-                ),
-          ),
+          labelWidget ??
+              Text(
+                label ?? '',
+                style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: glass.textPrimary,
+                    ),
+              ),
         ],
       ),
     );

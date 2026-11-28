@@ -3,26 +3,31 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/l10n/generated/app_localizations.dart';
+import '../../../../core/theme/app_motion.dart';
 import '../../../../core/theme/liquid_glass.dart';
 
-/// Sliding Liquid Glass bottom feedback sheet shown after checking an exercise.
+/// Sliding bottom feedback sheet shown after checking an exercise.
+/// Encourages learners gently on mistakes ("No rush—we'll revisit this
+/// together at the end!") and celebrates Gentle Review recovery bonuses.
 class LessonFeedbackSheet extends StatelessWidget {
   const LessonFeedbackSheet({
     super.key,
     required this.isCorrect,
     required this.correctAnswer,
     required this.onContinue,
+    this.persistenceBonusXp = 0,
   });
 
   final bool isCorrect;
   final String correctAnswer;
   final VoidCallback onContinue;
+  final int persistenceBonusXp;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final glass = context.glass;
-    final tint = isCorrect ? glass.accentEmerald : glass.accentCoral;
+    final tint = isCorrect ? glass.accentEmerald : glass.accentAmber;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
@@ -42,26 +47,37 @@ class LessonFeedbackSheet extends StatelessWidget {
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: tint.withValues(alpha: 0.28),
+                    color: tint.withValues(alpha: 0.26),
                   ),
                   child: Icon(
-                    isCorrect ? LucideIcons.circleCheck : LucideIcons.circleAlert,
+                    isCorrect ? LucideIcons.circleCheck : LucideIcons.flame,
                     color: tint,
                     size: 22,
                   ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
-                  child: Text(
-                    isCorrect
-                        ? l10n.feedbackCorrectTitle
-                        : 'So close — let’s try it together!',
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w800,
-                          color: glass.textPrimary,
-                        ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        isCorrect
+                            ? (persistenceBonusXp > 0
+                                ? 'Lamp Rekindled!'
+                                : l10n.feedbackCorrectTitle)
+                            : 'No rush—we\'ll revisit this together at the end!',
+                        style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                              fontWeight: FontWeight.w800,
+                              color: glass.textPrimary,
+                            ),
+                      ),
+                    ],
                   ),
                 ),
+                if (isCorrect && persistenceBonusXp > 0) ...[
+                  const SizedBox(width: 8),
+                  FloatingXpPill(xp: persistenceBonusXp, label: 'Persist'),
+                ],
               ],
             ),
             if (isCorrect &&
@@ -88,7 +104,7 @@ class LessonFeedbackSheet extends StatelessWidget {
                     ),
               ),
               const SizedBox(height: 4),
-              Text(
+              SelectableText(
                 correctAnswer,
                 style: AppTypography.scriptureStyle(
                   fontSize: 17,
@@ -111,11 +127,14 @@ class LessonFeedbackSheet extends StatelessWidget {
           ],
         ),
       ),
-    ).animate().slideY(
+    )
+        .animate()
+        .slideY(
           begin: 0.35,
           end: 0,
           duration: 240.ms,
-          curve: Curves.easeOutCubic,
-        ).fadeIn(duration: 180.ms);
+          curve: AppMotion.easeOut,
+        )
+        .fadeIn(duration: 180.ms);
   }
 }

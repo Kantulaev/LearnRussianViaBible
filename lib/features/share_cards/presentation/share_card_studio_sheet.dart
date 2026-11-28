@@ -6,6 +6,8 @@ import '../../../core/language/russian_stress_service.dart';
 import '../../../core/language/script_helper.dart';
 import '../../../core/theme/liquid_glass.dart';
 import '../../../core/widgets/adaptive_verse_text.dart';
+import '../../../core/widgets/biblical_avatar_rig.dart';
+import '../../avatar/providers/avatar_provider.dart';
 import '../../learning_path/providers/progression_provider.dart';
 import '../data/share_card_exporter.dart';
 
@@ -93,6 +95,7 @@ class _ShareCardStudioSheetState
   bool _showTranslit = true;
   bool _showStats = true;
   bool _showWatermark = true;
+  bool _showAvatarBadge = true;
   bool _busy = false;
 
   Future<void> _export({required bool share}) async {
@@ -129,6 +132,7 @@ class _ShareCardStudioSheetState
   Widget build(BuildContext context) {
     final glass = context.glass;
     final progression = ref.watch(progressionProvider);
+    final avatarConfig = ref.watch(avatarConfigProvider);
     final stressService = ref.watch(russianStressServiceProvider);
     final helper = ScriptHelperRegistry.forLanguage('rus');
     final displayRu = _showStress
@@ -202,6 +206,7 @@ class _ShareCardStudioSheetState
                           level: progression.level,
                           showStats: _showStats,
                           showWatermark: _showWatermark,
+                          avatarConfig: _showAvatarBadge ? avatarConfig : null,
                         ),
                       ),
                     ),
@@ -261,6 +266,12 @@ class _ShareCardStudioSheetState
                       selected: _showWatermark,
                       onTap: () =>
                           setState(() => _showWatermark = !_showWatermark),
+                    ),
+                    _StudioChip(
+                      label: 'Hero Badge',
+                      selected: _showAvatarBadge,
+                      onTap: () =>
+                          setState(() => _showAvatarBadge = !_showAvatarBadge),
                     ),
                   ],
                 ),
@@ -323,6 +334,7 @@ class ShareableVerseArtwork extends StatelessWidget {
     this.level = 1,
     this.showStats = true,
     this.showWatermark = true,
+    this.avatarConfig,
   });
 
   final String reference;
@@ -334,6 +346,7 @@ class ShareableVerseArtwork extends StatelessWidget {
   final int level;
   final bool showStats;
   final bool showWatermark;
+  final UserAvatarConfig? avatarConfig;
 
   @override
   Widget build(BuildContext context) {
@@ -418,16 +431,30 @@ class ShareableVerseArtwork extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
-              if (showWatermark)
-                Text(
-                  'LearnRussianViaBible',
-                  style: TextStyle(
-                    fontSize: 10,
-                    fontWeight: FontWeight.w700,
-                    letterSpacing: 0.6,
-                    color: preset.textColor.withValues(alpha: 0.55),
-                  ),
-                ),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  if (showWatermark)
+                    Text(
+                      'LearnRussianViaBible',
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.6,
+                        color: preset.textColor.withValues(alpha: 0.55),
+                      ),
+                    )
+                  else
+                    const SizedBox.shrink(),
+                  if (avatarConfig != null)
+                    BiblicalAvatarRig(
+                      config: avatarConfig!,
+                      size: 32,
+                      showFrame: true,
+                      syncWithTts: false,
+                    ),
+                ],
+              ),
             ],
           );
         },

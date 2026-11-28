@@ -51,7 +51,7 @@ class _WordRainGameViewState extends ConsumerState<WordRainGameView> {
   int _waveIndex = 0;
   int _score = 0;
   int _combo = 0;
-  int _hearts = 3;
+  int _focusSparks = 3;
   int _hits = 0;
   int _attempts = 0;
   bool _finished = false;
@@ -136,14 +136,14 @@ class _WordRainGameViewState extends ConsumerState<WordRainGameView> {
 
   void _onMistake(Vector2 pos) {
     _combo = 0;
-    _hearts = math.max(0, _hearts - 1);
+    _focusSparks = math.max(0, _focusSparks - 1);
     _arena.setFeverMode(false);
     _arena.triggerShake(intensity: 10);
     _arena.spawnBurst(pos, color: const Color(0xFFF43F5E), count: 14);
     ref.read(uiSoundServiceProvider).playWrong();
     setState(() => _emotion = MascotEmotion.encouraging);
 
-    if (_hearts <= 0) {
+    if (_focusSparks <= 0) {
       _finishGame();
     } else {
       _advanceWave();
@@ -180,7 +180,7 @@ class _WordRainGameViewState extends ConsumerState<WordRainGameView> {
       _waveIndex = 0;
       _score = 0;
       _combo = 0;
-      _hearts = 3;
+      _focusSparks = 3;
       _hits = 0;
       _attempts = 0;
       _finished = false;
@@ -199,7 +199,7 @@ class _WordRainGameViewState extends ConsumerState<WordRainGameView> {
       gameType: MiniGameType.wordRain,
       score: _score,
       combo: _combo,
-      hearts: _hearts,
+      focusSparks: _focusSparks,
       progressFraction: (_waveIndex + (_finished ? 1 : 0)) / _totalWaves,
       mascotEmotion: _emotion,
       isFinished: _finished,

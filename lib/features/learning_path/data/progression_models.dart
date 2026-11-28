@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import '../../progression/data/biblical_ranks.dart';
+
 /// Lesson completion status for a node along the Learning Path.
 enum LessonNodeState {
   locked,
@@ -8,7 +10,7 @@ enum LessonNodeState {
   legendary,
 }
 
-/// Persisted mistake entry for the Mistake Bank.
+/// Persisted mistake entry for Gentle Review & the Mistake Bank.
 @immutable
 class SavedMistake {
   const SavedMistake({
@@ -84,7 +86,7 @@ class SavedMistake {
       };
 }
 
-/// Completion record for a specific lesson ID.
+/// Completion & multi-round mastery record for a specific node ID.
 @immutable
 class LessonProgressRecord {
   const LessonProgressRecord({
@@ -93,6 +95,8 @@ class LessonProgressRecord {
     required this.isLegendary,
     required this.bestAccuracy,
     required this.completedCount,
+    this.completedRounds = 0,
+    this.totalRounds = 3,
   });
 
   final String lessonId;
@@ -100,14 +104,24 @@ class LessonProgressRecord {
   final bool isLegendary;
   final double bestAccuracy;
   final int completedCount;
+  final int completedRounds;
+  final int totalRounds;
+
+  bool get isMastered => completedRounds >= totalRounds;
 
   factory LessonProgressRecord.fromJson(Map<String, dynamic> json) {
+    final completedCnt = (json['completedCount'] as num?)?.toInt() ?? 1;
+    final total = (json['totalRounds'] as num?)?.toInt() ?? 3;
+    final rounds = (json['completedRounds'] as num?)?.toInt() ??
+        (completedCnt > 0 ? total : 0);
     return LessonProgressRecord(
       lessonId: (json['lessonId'] ?? '').toString(),
       stars: (json['stars'] as num?)?.toInt() ?? 1,
       isLegendary: json['isLegendary'] == true,
       bestAccuracy: (json['bestAccuracy'] as num?)?.toDouble() ?? 1.0,
-      completedCount: (json['completedCount'] as num?)?.toInt() ?? 1,
+      completedCount: completedCnt,
+      completedRounds: rounds,
+      totalRounds: total,
     );
   }
 
@@ -117,10 +131,13 @@ class LessonProgressRecord {
         'isLegendary': isLegendary,
         'bestAccuracy': bestAccuracy,
         'completedCount': completedCount,
+        'completedRounds': completedRounds,
+        'totalRounds': totalRounds,
       };
 }
 
-/// Snapshot of the player's entire progression state.
+/// Snapshot of the player's entire progression state (20+ levels, 10 Biblical
+/// ranks, Sabbath Grace Shields, zero lockout hearts, and telemetry relics).
 @immutable
 class UserProgressionState {
   const UserProgressionState({
@@ -128,55 +145,74 @@ class UserProgressionState {
     this.currentStreak = 0,
     this.longestStreak = 0,
     this.lastActiveDateIso,
-    this.hearts = maxHearts,
-    this.lastHeartLostAtIso,
+    this.graceShields = defaultGraceShields,
     this.versesPracticed = const <String>{},
     this.dailyXpByDate = const <String, int>{},
     this.completedLessons = const <String, LessonProgressRecord>{},
     this.mistakeBank = const <String, SavedMistake>{},
     this.mistakesClearedCount = 0,
+    this.openedChests = const <String>{},
+    this.ttsListenCount = 0,
+    this.chaptersRead = const <String>{},
+    this.rootsExplored = const <String>{},
+    this.memorizedPracticedCount = 0,
+    this.unlockedAchievementIds = const <String>{},
+    this.unlockedCosmetics = const <String>{},
   });
 
-  static const int maxHearts = 5;
-  static const Duration heartRegenInterval = Duration(minutes: 20);
+  static const int defaultGraceShields = 2;
+  static const int maxGraceShields = 5;
 
   final int totalXp;
   final int currentStreak;
   final int longestStreak;
   final String? lastActiveDateIso;
-  final int hearts;
-  final String? lastHeartLostAtIso;
+  final int graceShields;
   final Set<String> versesPracticed;
   final Map<String, int> dailyXpByDate;
   final Map<String, LessonProgressRecord> completedLessons;
   final Map<String, SavedMistake> mistakeBank;
   final int mistakesClearedCount;
+  final Set<String> openedChests;
+  final int ttsListenCount;
+  final Set<String> chaptersRead;
+  final Set<String> rootsExplored;
+  final int memorizedPracticedCount;
+  final Set<String> unlockedAchievementIds;
+  final Set<String> unlockedCosmetics;
 
-  /// XP required to advance *from* [level] to [level + 1].
-  static int xpSpanForLevel(int level) => 80 + (level - 1) * 40;
-
-  /// Cumulative XP threshold at which [level] begins (Level 1 = 0 XP).
-  static int totalXpForLevelStart(int level) {
-    if (level <= 1) return 0;
-    var sum = 0;
-    for (var l = 1; l < level; l++) {
-      sum += xpSpanForLevel(l);
-    }
-    return sum;
+  /// Cumulative XP threshold required to complete [level] and reach `level + 1`:
+  /// `xpRequiredForLevel(level) = 80 * level + 25 * level * (level - 1)`.
+  static int xpRequiredForLevel(int level) {
+    if (level <= 0) return 0;
+    return 80 * level + 25 * level * (level - 1);
   }
 
-  /// Current player level computed from [totalXp].
+  /// Cumulative XP at which [level] begins (Level 1 starts at 0 XP).
+  static int totalXpForLevelStart(int level) {
+    if (level <= 1) return 0;
+    return xpRequiredForLevel(level - 1);
+  }
+
+  /// XP required inside [level] to advance to [level + 1].
+  static int xpSpanForLevel(int level) {
+    final safe = level < 1 ? 1 : level;
+    return xpRequiredForLevel(safe) - totalXpForLevelStart(safe);
+  }
+
+  /// Current player level computed smoothly from [totalXp] (`1..20+`).
   static int levelForXp(int totalXp) {
+    final xp = totalXp < 0 ? 0 : totalXp;
     var level = 1;
-    var remaining = totalXp < 0 ? 0 : totalXp;
-    while (remaining >= xpSpanForLevel(level)) {
-      remaining -= xpSpanForLevel(level);
+    while (xp >= xpRequiredForLevel(level)) {
       level++;
     }
     return level;
   }
 
   int get level => levelForXp(totalXp);
+
+  BiblicalRankTier get rank => BiblicalRanks.forLevel(level);
 
   int get currentLevelXpStart => totalXpForLevelStart(level);
 
@@ -186,6 +222,9 @@ class UserProgressionState {
 
   double get levelProgress =>
       (xpIntoCurrentLevel / currentLevelXpSpan).clamp(0.0, 1.0);
+
+  int get masteredNodesCount =>
+      completedLessons.values.where((r) => r.isMastered).length;
 
   int xpForDate(DateTime date) => dailyXpByDate[formatDateKey(date)] ?? 0;
 
@@ -220,14 +259,19 @@ class UserProgressionState {
     int? longestStreak,
     String? lastActiveDateIso,
     bool clearLastActiveDate = false,
-    int? hearts,
-    String? lastHeartLostAtIso,
-    bool clearLastHeartLostAt = false,
+    int? graceShields,
     Set<String>? versesPracticed,
     Map<String, int>? dailyXpByDate,
     Map<String, LessonProgressRecord>? completedLessons,
     Map<String, SavedMistake>? mistakeBank,
     int? mistakesClearedCount,
+    Set<String>? openedChests,
+    int? ttsListenCount,
+    Set<String>? chaptersRead,
+    Set<String>? rootsExplored,
+    int? memorizedPracticedCount,
+    Set<String>? unlockedAchievementIds,
+    Set<String>? unlockedCosmetics,
   }) {
     return UserProgressionState(
       totalXp: totalXp ?? this.totalXp,
@@ -236,15 +280,21 @@ class UserProgressionState {
       lastActiveDateIso: clearLastActiveDate
           ? null
           : (lastActiveDateIso ?? this.lastActiveDateIso),
-      hearts: hearts ?? this.hearts,
-      lastHeartLostAtIso: clearLastHeartLostAt
-          ? null
-          : (lastHeartLostAtIso ?? this.lastHeartLostAtIso),
+      graceShields: graceShields ?? this.graceShields,
       versesPracticed: versesPracticed ?? this.versesPracticed,
       dailyXpByDate: dailyXpByDate ?? this.dailyXpByDate,
       completedLessons: completedLessons ?? this.completedLessons,
       mistakeBank: mistakeBank ?? this.mistakeBank,
       mistakesClearedCount: mistakesClearedCount ?? this.mistakesClearedCount,
+      openedChests: openedChests ?? this.openedChests,
+      ttsListenCount: ttsListenCount ?? this.ttsListenCount,
+      chaptersRead: chaptersRead ?? this.chaptersRead,
+      rootsExplored: rootsExplored ?? this.rootsExplored,
+      memorizedPracticedCount:
+          memorizedPracticedCount ?? this.memorizedPracticedCount,
+      unlockedAchievementIds:
+          unlockedAchievementIds ?? this.unlockedAchievementIds,
+      unlockedCosmetics: unlockedCosmetics ?? this.unlockedCosmetics,
     );
   }
 
@@ -285,14 +335,35 @@ class UserProgressionState {
       currentStreak: (json['currentStreak'] as num?)?.toInt() ?? 0,
       longestStreak: (json['longestStreak'] as num?)?.toInt() ?? 0,
       lastActiveDateIso: json['lastActiveDateIso'] as String?,
-      hearts: ((json['hearts'] as num?)?.toInt() ?? maxHearts).clamp(0, maxHearts),
-      lastHeartLostAtIso: json['lastHeartLostAtIso'] as String?,
+      graceShields: ((json['graceShields'] as num?)?.toInt() ??
+              defaultGraceShields)
+          .clamp(0, maxGraceShields),
       versesPracticed: rawVerses,
       dailyXpByDate: rawDaily,
       completedLessons: rawCompleted,
       mistakeBank: rawMistakes,
       mistakesClearedCount:
           (json['mistakesClearedCount'] as num?)?.toInt() ?? 0,
+      openedChests: (json['openedChests'] as List<dynamic>? ?? const [])
+          .map((e) => e.toString())
+          .toSet(),
+      ttsListenCount: (json['ttsListenCount'] as num?)?.toInt() ?? 0,
+      chaptersRead: (json['chaptersRead'] as List<dynamic>? ?? const [])
+          .map((e) => e.toString())
+          .toSet(),
+      rootsExplored: (json['rootsExplored'] as List<dynamic>? ?? const [])
+          .map((e) => e.toString())
+          .toSet(),
+      memorizedPracticedCount:
+          (json['memorizedPracticedCount'] as num?)?.toInt() ?? 0,
+      unlockedAchievementIds:
+          (json['unlockedAchievementIds'] as List<dynamic>? ?? const [])
+              .map((e) => e.toString())
+              .toSet(),
+      unlockedCosmetics:
+          (json['unlockedCosmetics'] as List<dynamic>? ?? const [])
+              .map((e) => e.toString())
+              .toSet(),
     );
   }
 
@@ -301,8 +372,7 @@ class UserProgressionState {
         'currentStreak': currentStreak,
         'longestStreak': longestStreak,
         'lastActiveDateIso': lastActiveDateIso,
-        'hearts': hearts,
-        'lastHeartLostAtIso': lastHeartLostAtIso,
+        'graceShields': graceShields,
         'versesPracticed': versesPracticed.toList(),
         'dailyXpByDate': dailyXpByDate,
         'completedLessons': {
@@ -312,5 +382,12 @@ class UserProgressionState {
           for (final e in mistakeBank.entries) e.key: e.value.toJson(),
         },
         'mistakesClearedCount': mistakesClearedCount,
+        'openedChests': openedChests.toList(),
+        'ttsListenCount': ttsListenCount,
+        'chaptersRead': chaptersRead.toList(),
+        'rootsExplored': rootsExplored.toList(),
+        'memorizedPracticedCount': memorizedPracticedCount,
+        'unlockedAchievementIds': unlockedAchievementIds.toList(),
+        'unlockedCosmetics': unlockedCosmetics.toList(),
       };
 }

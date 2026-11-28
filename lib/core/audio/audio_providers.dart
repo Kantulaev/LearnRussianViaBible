@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../features/learning_path/providers/progression_provider.dart';
 import 'audio_service.dart';
 import 'edge_tts_client.dart';
 import 'neural_tts_service.dart';
@@ -57,12 +58,20 @@ class TtsPlaybackNotifier extends Notifier<TtsPlaybackState> {
     required bool isLoading,
     String? speakingId,
   }) {
+    final becamePlaying = !state.isPlaying && isPlaying;
     state = state.copyWith(
       isPlaying: isPlaying,
       isLoading: isLoading,
       currentlySpeakingId: speakingId,
       clearSpeakingId: speakingId == null,
     );
+    if (becamePlaying) {
+      Future.microtask(() {
+        try {
+          ref.read(progressionProvider.notifier).recordTtsListened();
+        } catch (_) {}
+      });
+    }
   }
 
   void setVoice(RussianNeuralVoice voice) {

@@ -1,8 +1,10 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/audio/audio_service.dart';
 import '../../../core/theme/liquid_glass.dart';
+import '../../learning_path/providers/progression_provider.dart';
 import '../data/root_models.dart';
 
 /// Interactive Liquid Glass Hub-and-Spoke / Grid Root Family Explorer sheet.
@@ -22,7 +24,7 @@ Future<void> showRootExplorerSheet(
   );
 }
 
-class _RootExplorerSheet extends StatefulWidget {
+class _RootExplorerSheet extends ConsumerStatefulWidget {
   const _RootExplorerSheet({
     required this.root,
     required this.audioService,
@@ -32,11 +34,21 @@ class _RootExplorerSheet extends StatefulWidget {
   final AudioService audioService;
 
   @override
-  State<_RootExplorerSheet> createState() => _RootExplorerSheetState();
+  ConsumerState<_RootExplorerSheet> createState() => _RootExplorerSheetState();
 }
 
-class _RootExplorerSheetState extends State<_RootExplorerSheet> {
+class _RootExplorerSheetState extends ConsumerState<_RootExplorerSheet> {
   final Set<String> _savedWords = {};
+
+  @override
+  void initState() {
+    super.initState();
+    Future.microtask(() {
+      try {
+        ref.read(progressionProvider.notifier).recordRootExplored(widget.root.rootId);
+      } catch (_) {}
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

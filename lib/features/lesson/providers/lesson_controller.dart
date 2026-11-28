@@ -8,6 +8,7 @@ import '../../auth/providers/auth_provider.dart';
 import '../../bible_api/data/models/bible_models.dart';
 import '../../bible_api/providers/bible_providers.dart';
 import '../../learning_path/providers/progression_provider.dart';
+import '../../progression/grace_flame_controller.dart';
 import '../data/exercise_generator.dart';
 import '../data/lesson_models.dart';
 
@@ -26,6 +27,7 @@ class LessonSessionState {
     this.isFeedbackVisible = false,
     this.isLastAnswerCorrect = false,
     this.lastCorrectAnswer = '',
+    this.lastPersistenceBonusXp = 0,
     this.isCompleted = false,
     this.xpEarned = 0,
     this.previousLevel = 1,
@@ -34,7 +36,9 @@ class LessonSessionState {
     this.showStressMarks = true,
     this.showHint = false,
     this.isMistakeReview = false,
+    this.isInGentleReview = false,
     this.comboCount = 0,
+    this.graceFlame = const GraceFlameSnapshot(),
   });
 
   final bool isLoading;
@@ -48,6 +52,7 @@ class LessonSessionState {
   final bool isFeedbackVisible;
   final bool isLastAnswerCorrect;
   final String lastCorrectAnswer;
+  final int lastPersistenceBonusXp;
   final bool isCompleted;
   final int xpEarned;
   final int previousLevel;
@@ -56,7 +61,9 @@ class LessonSessionState {
   final bool showStressMarks;
   final bool showHint;
   final bool isMistakeReview;
+  final bool isInGentleReview;
   final int comboCount;
+  final GraceFlameSnapshot graceFlame;
 
   LessonExercise? get currentExercise =>
       currentIndex >= 0 && currentIndex < exercises.length
@@ -82,6 +89,7 @@ class LessonSessionState {
     bool? isFeedbackVisible,
     bool? isLastAnswerCorrect,
     String? lastCorrectAnswer,
+    int? lastPersistenceBonusXp,
     bool? isCompleted,
     int? xpEarned,
     int? previousLevel,
@@ -90,7 +98,9 @@ class LessonSessionState {
     bool? showStressMarks,
     bool? showHint,
     bool? isMistakeReview,
+    bool? isInGentleReview,
     int? comboCount,
+    GraceFlameSnapshot? graceFlame,
   }) {
     return LessonSessionState(
       isLoading: isLoading ?? this.isLoading,
@@ -104,6 +114,8 @@ class LessonSessionState {
       isFeedbackVisible: isFeedbackVisible ?? this.isFeedbackVisible,
       isLastAnswerCorrect: isLastAnswerCorrect ?? this.isLastAnswerCorrect,
       lastCorrectAnswer: lastCorrectAnswer ?? this.lastCorrectAnswer,
+      lastPersistenceBonusXp:
+          lastPersistenceBonusXp ?? this.lastPersistenceBonusXp,
       isCompleted: isCompleted ?? this.isCompleted,
       xpEarned: xpEarned ?? this.xpEarned,
       previousLevel: previousLevel ?? this.previousLevel,
@@ -112,13 +124,16 @@ class LessonSessionState {
       showStressMarks: showStressMarks ?? this.showStressMarks,
       showHint: showHint ?? this.showHint,
       isMistakeReview: isMistakeReview ?? this.isMistakeReview,
+      isInGentleReview: isInGentleReview ?? this.isInGentleReview,
       comboCount: comboCount ?? this.comboCount,
+      graceFlame: graceFlame ?? this.graceFlame,
     );
   }
 }
 
 class LessonSessionNotifier extends Notifier<LessonSessionState> {
   final ExerciseGenerator _generator = ExerciseGenerator();
+  final GraceFlameController _graceFlameCtrl = GraceFlameController();
   LessonLaunchArgs? _currentArgs;
   final Set<String> _missedInSession = {};
   final List<LessonExercise> _quickReviewQueue = [];
@@ -136,8 +151,13 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
     _currentArgs = args;
     _missedInSession.clear();
     _quickReviewQueue.clear();
+    _graceFlameCtrl.reset();
     final settings = ref.read(appSettingsProvider);
-    final showTranslit = settings.showTransliteration || args.unitNumber <= 2;
+    final showTranslit = args.roundNumber >= 4
+        ? false
+        : (args.roundNumber <= 2
+            ? (settings.showTransliteration || args.unitNumber <= 4)
+            : settings.showTransliteration);
 
     state = LessonSessionState(
       isLoading: true,
@@ -194,12 +214,13 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
               settings.targetTranslationId.startsWith('rus'))) {
         final offlinePairs = localIndex.getParallelVerses(args.verseRefs);
         if (offlinePairs.isNotEmpty) {
-          final generated = _generator.generateLesson(
+          final generated = _generator.generateLessonForRound(
             focusVerses: offlinePairs,
             chapterPool: offlinePairs,
             targetLanguageCode: targetLang,
             unitNumber: args.unitNumber,
-            maxSteps: 6,
+            roundNumber: args.roundNumber,
+            totalRounds: args.totalRounds,
           );
           state = state.copyWith(
             isLoading: false,
@@ -234,13 +255,22 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
         focus = allVerses.take(6).toList();
       }
 
-      final generated = _generator.generateLesson(
-        focusVerses: focus,
-        chapterPool: allVerses,
-        targetLanguageCode: targetLang,
-        unitNumber: args.unitNumber,
-        maxSteps: 6,
-      );
+      final generated = args.totalRounds > 1
+          ? _generator.generateLessonForRound(
+              focusVerses: focus,
+              chapterPool: allVerses,
+              targetLanguageCode: targetLang,
+              unitNumber: args.unitNumber,
+              roundNumber: args.roundNumber,
+              totalRounds: args.totalRounds,
+            )
+          : _generator.generateLesson(
+              focusVerses: focus,
+              chapterPool: allVerses,
+              targetLanguageCode: targetLang,
+              unitNumber: args.unitNumber,
+              maxSteps: 6,
+            );
 
       state = state.copyWith(
         isLoading: false,
@@ -287,17 +317,14 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
 
     final nextTotal = state.totalAttempts + 1;
     final nextCorrect = isCorrect ? state.correctAttempts + 1 : state.correctAttempts;
-    var nextExercises = state.exercises;
+    final nextExercises = state.exercises;
+    var persistenceBonusEarnedHere = 0;
 
     if (!isCorrect) {
       _missedInSession.add(current.versePair.verseId);
+      _graceFlameCtrl.recordMistake();
 
-      // Deduct 1 heart (unless reviewing mistakes to earn hearts back)
-      if (!state.isMistakeReview) {
-        await ref.read(progressionProvider.notifier).loseHeart();
-      }
-
-      // Queue into Mistake Bank
+      // Queue into Mistake Bank quietly (zero hearts or lockout penalty!)
       final settings = ref.read(appSettingsProvider);
       await ref.read(progressionProvider.notifier).recordMistake(
             current.versePair,
@@ -305,8 +332,7 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
             targetTranslationId: settings.targetTranslationId,
           );
 
-      // Queue compact Quick Review step ONLY at the very end after all unique
-      // steps finish (never injecting duplicates into the main sequence).
+      // Queue compact Gentle Review step at the end after all main steps finish
       if (!current.id.startsWith('review_') &&
           !_quickReviewQueue.any((q) => q.versePair.verseId == current.versePair.verseId)) {
         _quickReviewQueue.add(
@@ -317,10 +343,22 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
           ),
         );
       }
-    } else if (state.isMistakeReview) {
-      await ref
-          .read(progressionProvider.notifier)
-          .resolveMistake(current.versePair.verseId);
+    } else {
+      if (current.id.startsWith('review_') || state.isInGentleReview) {
+        persistenceBonusEarnedHere = _graceFlameCtrl.recordGentleRecovery();
+        await ref.read(progressionProvider.notifier).recordGentleRecovery(
+              persistenceXp: 0, // Awarded in final session XP summary cleanly
+            );
+      }
+      if (state.isMistakeReview) {
+        await ref.read(progressionProvider.notifier).resolveMistake(
+              current.versePair.verseId,
+              persistenceXp: 5,
+            );
+      }
+      if (current is VanishingEchoExercise) {
+        await ref.read(progressionProvider.notifier).recordMemorizerPracticed();
+      }
     }
 
     final nextCombo = isCorrect ? state.comboCount + 1 : 0;
@@ -330,7 +368,6 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
       ref.read(uiSoundServiceProvider).play(UiSoundEffect.wrong);
     }
 
-    ref.read(uiSoundServiceProvider).play(UiSoundEffect.lessonComplete);
     state = state.copyWith(
       exercises: nextExercises,
       totalAttempts: nextTotal,
@@ -338,7 +375,9 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
       isFeedbackVisible: true,
       isLastAnswerCorrect: isCorrect,
       lastCorrectAnswer: correctAnswerText,
+      lastPersistenceBonusXp: persistenceBonusEarnedHere,
       comboCount: nextCombo,
+      graceFlame: _graceFlameCtrl.state,
     );
   }
 
@@ -365,6 +404,7 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
         currentIndex: nextIdx,
         isFeedbackVisible: false,
         showHint: false,
+        isInGentleReview: true,
       );
       return;
     }
@@ -373,10 +413,14 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
     final practiced = state.exercises.map((e) => e.versePair.verseId).toSet();
     final result = await ref.read(progressionProvider.notifier).completeLesson(
           lessonId: _currentArgs?.lessonId,
-          baseXp: _currentArgs?.baseXp ?? 25,
+          baseXp: _currentArgs?.baseXp ?? 15,
           accuracy: state.accuracy,
           practicedVerseIds: practiced,
+          totalRounds: _currentArgs?.totalRounds ?? 1,
           isMistakeReview: state.isMistakeReview,
+          radiantFinishOverride:
+              !state.isMistakeReview && _graceFlameCtrl.isRadiantFinish,
+          persistenceXpEarned: _graceFlameCtrl.persistenceBonusXpEarned,
         );
 
     await ref.read(firebaseTelemetryProvider).logLessonCompleted(

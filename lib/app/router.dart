@@ -1,10 +1,13 @@
+import 'package:animations/animations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/theme/app_motion.dart';
 import '../features/audio_loop/presentation/commute_mode_screen.dart';
 import '../features/auth/presentation/google_sign_in_screen.dart';
 import '../features/auth/providers/auth_provider.dart';
+import '../features/avatar/presentation/avatar_studio_screen.dart';
 import '../features/bible_reader/presentation/bible_reader_screen.dart';
 import '../features/brain_games/presentation/game_runner_screen.dart';
 import '../features/brain_games/presentation/games_hub_screen.dart';
@@ -20,6 +23,54 @@ import 'app_shell.dart';
 
 class _RouterAuthRefreshNotifier extends ChangeNotifier {
   void trigger() => notifyListeners();
+}
+
+CustomTransitionPage<void> _sharedAxisPage({
+  required BuildContext context,
+  required GoRouterState state,
+  required Widget child,
+  SharedAxisTransitionType type = SharedAxisTransitionType.horizontal,
+}) {
+  final duration = AppMotion.effectiveDuration(context, AppMotion.normal);
+  return CustomTransitionPage<void>(
+    key: state.pageKey,
+    transitionDuration: duration,
+    reverseTransitionDuration: duration,
+    child: child,
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      if (duration == Duration.zero) return child;
+      return SharedAxisTransition(
+        animation: animation,
+        secondaryAnimation: secondaryAnimation,
+        transitionType: type,
+        fillColor: Colors.transparent,
+        child: child,
+      );
+    },
+  );
+}
+
+CustomTransitionPage<void> _fadeThroughPage({
+  required BuildContext context,
+  required GoRouterState state,
+  required Widget child,
+}) {
+  final duration = AppMotion.effectiveDuration(context, AppMotion.normal);
+  return CustomTransitionPage<void>(
+    key: state.pageKey,
+    transitionDuration: duration,
+    reverseTransitionDuration: duration,
+    child: child,
+    transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      if (duration == Duration.zero) return child;
+      return FadeThroughTransition(
+        animation: animation,
+        secondaryAnimation: secondaryAnimation,
+        fillColor: Colors.transparent,
+        child: child,
+      );
+    },
+  );
 }
 
 final routerProvider = Provider<GoRouter>((ref) {
@@ -60,7 +111,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/lesson',
-        builder: (context, state) {
+        pageBuilder: (context, state) {
           final args = state.extra as LessonLaunchArgs? ??
               const LessonLaunchArgs(
                 title: 'Lesson',
@@ -69,31 +120,67 @@ final routerProvider = Provider<GoRouter>((ref) {
                 startVerse: 1,
                 endVerse: 5,
               );
-          return LessonScreen(args: args);
+          return _sharedAxisPage(
+            context: context,
+            state: state,
+            type: SharedAxisTransitionType.vertical,
+            child: LessonScreen(args: args),
+          );
         },
       ),
       GoRoute(
         path: '/memorizer',
-        builder: (context, state) => const MemorizerScreen(),
+        pageBuilder: (context, state) => _sharedAxisPage(
+          context: context,
+          state: state,
+          child: const MemorizerScreen(),
+        ),
       ),
       GoRoute(
         path: '/commute',
-        builder: (context, state) => const CommuteModeScreen(),
+        pageBuilder: (context, state) => _sharedAxisPage(
+          context: context,
+          state: state,
+          child: const CommuteModeScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/profile/avatar-studio',
+        pageBuilder: (context, state) => _sharedAxisPage(
+          context: context,
+          state: state,
+          child: const AvatarStudioScreen(),
+        ),
       ),
       GoRoute(
         path: '/daily-drill/:verseId',
-        builder: (context, state) => DailyDrillScreen(
-          verseId: state.pathParameters['verseId'] ?? 'GEN_01_01',
+        pageBuilder: (context, state) => _sharedAxisPage(
+          context: context,
+          state: state,
+          type: SharedAxisTransitionType.vertical,
+          child: DailyDrillScreen(
+            verseId: state.pathParameters['verseId'] ?? 'GEN_01_01',
+          ),
         ),
       ),
       GoRoute(
         path: '/games/daily-mix',
-        builder: (context, state) => const DailyMixRunnerScreen(),
+        pageBuilder: (context, state) => _sharedAxisPage(
+          context: context,
+          state: state,
+          type: SharedAxisTransitionType.vertical,
+          child: const DailyMixRunnerScreen(),
+        ),
       ),
       GoRoute(
         path: '/games/:gameId',
-        builder: (context, state) => MiniGameRunnerScreen(
-          gameId: state.pathParameters['gameId'] ?? 'word_rain',
+        pageBuilder: (context, state) => _sharedAxisPage(
+          context: context,
+          state: state,
+          type: SharedAxisTransitionType.scaled,
+          child: MiniGameRunnerScreen(
+            gameId: state.pathParameters['gameId'] ?? 'word_rain',
+          ),
         ),
       ),
       StatefulShellRoute.indexedStack(
@@ -105,7 +192,11 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/learn',
-                builder: (context, state) => const LearningPathScreen(),
+                pageBuilder: (context, state) => _fadeThroughPage(
+                  context: context,
+                  state: state,
+                  child: const LearningPathScreen(),
+                ),
               ),
             ],
           ),
@@ -113,7 +204,11 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/games',
-                builder: (context, state) => const GamesHubScreen(),
+                pageBuilder: (context, state) => _fadeThroughPage(
+                  context: context,
+                  state: state,
+                  child: const GamesHubScreen(),
+                ),
               ),
             ],
           ),
@@ -121,7 +216,11 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/reader',
-                builder: (context, state) => const BibleReaderScreen(),
+                pageBuilder: (context, state) => _fadeThroughPage(
+                  context: context,
+                  state: state,
+                  child: const BibleReaderScreen(),
+                ),
               ),
             ],
           ),
@@ -129,7 +228,11 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/friends',
-                builder: (context, state) => const FriendsScreen(),
+                pageBuilder: (context, state) => _fadeThroughPage(
+                  context: context,
+                  state: state,
+                  child: const FriendsScreen(),
+                ),
               ),
             ],
           ),
@@ -137,7 +240,11 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/profile',
-                builder: (context, state) => const ProfileScreen(),
+                pageBuilder: (context, state) => _fadeThroughPage(
+                  context: context,
+                  state: state,
+                  child: const ProfileScreen(),
+                ),
               ),
             ],
           ),
@@ -145,7 +252,11 @@ final routerProvider = Provider<GoRouter>((ref) {
             routes: [
               GoRoute(
                 path: '/settings',
-                builder: (context, state) => const SettingsScreen(),
+                pageBuilder: (context, state) => _fadeThroughPage(
+                  context: context,
+                  state: state,
+                  child: const SettingsScreen(),
+                ),
               ),
             ],
           ),

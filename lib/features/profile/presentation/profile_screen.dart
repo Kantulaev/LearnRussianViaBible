@@ -8,12 +8,18 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
+import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/liquid_glass.dart';
+import '../../../core/widgets/biblical_avatar_rig.dart';
 import '../../auth/providers/auth_provider.dart';
+import '../../avatar/providers/avatar_provider.dart';
 import '../../bible_api/providers/bible_providers.dart';
+import '../../brain_games/data/brain_game_models.dart';
+import '../../brain_games/data/brain_stats_repository.dart';
 import '../../learning_path/data/progression_models.dart';
 import '../../learning_path/providers/progression_provider.dart';
 import '../../lesson/data/lesson_models.dart';
+import '../../progression/data/achievements_repository.dart';
 import '../../social/data/social_models.dart';
 
 /// Profile & Achievements screen displaying level, XP, streaks, 7-day activity
@@ -26,11 +32,14 @@ class ProfileScreen extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final glass = context.glass;
     final progression = ref.watch(progressionProvider);
+    final avatarConfig = ref.watch(avatarConfigProvider);
+    final brainStats = ref.watch(brainStatsProvider);
     final settings = ref.watch(appSettingsProvider);
     final authUser = ref.watch(authStateProvider).asData?.value;
     final activity = progression.last7DaysActivity();
+    final rank = avatarConfig.effectiveRank(progression.level);
 
-    final achievements = _buildAchievements(progression, l10n);
+    final relics = AchievementsRepository.all;
 
     return ListView(
       padding: EdgeInsets.fromLTRB(
@@ -204,42 +213,23 @@ class ProfileScreen extends ConsumerWidget {
           const SizedBox(height: 14),
         ],
 
-        // Hero Level & XP card
+        // Hero Level, Rank, Personalized Biblical Avatar & Studio Card
         GlassCard(
           elevated: true,
-          tintColor: glass.accentSapphire,
+          tintColor: rank.accentColor,
           tintOpacity: 0.16,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Row(
                 children: [
-                  Container(
-                    width: 56,
-                    height: 56,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          glass.accentSapphire,
-                          glass.accentViolet,
-                        ],
-                      ),
-                      border: Border.all(
-                        color: glass.borderHighlight.withValues(alpha: 0.7),
-                        width: 1.5,
-                      ),
-                    ),
-                    child: Center(
-                      child: Text(
-                        '${progression.level}',
-                        style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w800,
-                            ),
-                      ),
+                  GestureDetector(
+                    onTap: () => context.push('/profile/avatar-studio'),
+                    child: const UserBiblicalAvatar(
+                      size: 74,
+                      showFrame: true,
+                      emotion: MascotEmotion.happy,
+                      heroTag: 'user_biblical_avatar',
                     ),
                   ),
                   const SizedBox(width: 14),
@@ -247,19 +237,55 @@ class ProfileScreen extends ConsumerWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          l10n.profileTitle,
-                          style:
-                              AppTypography.uiHeading(color: glass.textPrimary),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                avatarConfig.hero.displayName,
+                                style: AppTypography.uiHeading(
+                                  fontSize: 19,
+                                  color: glass.textPrimary,
+                                ),
+                              ),
+                            ),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 9,
+                                vertical: 4,
+                              ),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(
+                                  GlassTokens.radiusPill,
+                                ),
+                                color: rank.accentColor.withValues(alpha: 0.18),
+                              ),
+                              child: Text(
+                                'Lv ${progression.level}',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w900,
+                                  fontSize: 12,
+                                  color: rank.accentColor,
+                                ),
+                              ),
+                            ),
+                          ],
                         ),
                         const SizedBox(height: 3),
                         Text(
-                          '${l10n.levelLabel(progression.level)} · ${l10n.xpLabel(progression.totalXp)}',
-                          style:
-                              Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                    color: glass.textSecondary,
-                                    fontWeight: FontWeight.w600,
-                                  ),
+                          '${rank.title} · ${avatarConfig.prop.label}',
+                          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                                color: rank.accentColor,
+                                fontWeight: FontWeight.w700,
+                              ),
+                        ),
+                        const SizedBox(height: 2),
+                        AnimatedCountText(
+                          value: progression.totalXp,
+                          suffix: ' Total XP · ${progression.graceShields} Shields',
+                          style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                                color: glass.textSecondary,
+                                fontWeight: FontWeight.w600,
+                              ),
                         ),
                       ],
                     ),
@@ -267,39 +293,36 @@ class ProfileScreen extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: 16),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(GlassTokens.radiusPill),
-                child: Stack(
-                  children: [
-                    Container(
-                      height: 10,
-                      color: glass.innerSpecular.withValues(alpha: 0.14),
-                    ),
-                    FractionallySizedBox(
-                      widthFactor: progression.levelProgress,
-                      child: Container(
-                        height: 10,
-                        decoration: BoxDecoration(
-                          gradient: LinearGradient(
-                            colors: [
-                              glass.accentSapphire,
-                              glass.accentViolet,
-                              glass.accentAmber,
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
+              ShimmeringXpBar(
+                progress: progression.levelProgress,
+                height: 10,
+                gradientColors: [
+                  rank.accentColor,
+                  glass.accentEmerald,
+                  glass.accentAmber,
+                ],
               ),
               const SizedBox(height: 6),
-              Text(
-                '${progression.xpIntoCurrentLevel} / ${progression.currentLevelXpSpan} XP',
-                style: Theme.of(context)
-                    .textTheme
-                    .labelSmall
-                    ?.copyWith(color: glass.textSecondary),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  AnimatedCountText(
+                    value: progression.xpIntoCurrentLevel,
+                    suffix: ' / ${progression.currentLevelXpSpan} XP',
+                    style: Theme.of(context)
+                        .textTheme
+                        .labelSmall
+                        ?.copyWith(color: glass.textSecondary),
+                  ),
+                  TextButton.icon(
+                    onPressed: () => context.push('/profile/avatar-studio'),
+                    icon: const Icon(LucideIcons.wandSparkles, size: 15),
+                    label: const Text(
+                      'Customize Character',
+                      style: TextStyle(fontWeight: FontWeight.w800),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
@@ -322,28 +345,53 @@ class ProfileScreen extends ConsumerWidget {
                   width: cardWidth,
                   icon: LucideIcons.flame,
                   color: glass.accentAmber,
-                  value: l10n.streakDays(progression.currentStreak),
+                  valueWidget: AnimatedCountText(
+                    value: progression.currentStreak,
+                    suffix: 'd',
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: glass.textPrimary,
+                        ),
+                  ),
                   label: l10n.currentStreakLabel,
                 ),
                 _StatGlassTile(
                   width: cardWidth,
-                  icon: LucideIcons.trophy,
-                  color: glass.accentGold,
-                  value: l10n.streakDays(progression.longestStreak),
-                  label: l10n.longestStreakLabel,
+                  icon: LucideIcons.shieldCheck,
+                  color: glass.accentEmerald,
+                  valueWidget: AnimatedCountText(
+                    value: progression.graceShields,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: glass.textPrimary,
+                        ),
+                  ),
+                  label: 'Grace Shields',
                 ),
                 _StatGlassTile(
                   width: cardWidth,
                   icon: LucideIcons.bookOpen,
                   color: glass.accentSapphire,
-                  value: '${progression.versesPracticed.length}',
+                  valueWidget: AnimatedCountText(
+                    value: progression.versesPracticed.length,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: glass.textPrimary,
+                        ),
+                  ),
                   label: l10n.versesPracticedLabel,
                 ),
                 _StatGlassTile(
                   width: cardWidth,
                   icon: LucideIcons.zap,
                   color: glass.accentViolet,
-                  value: '${progression.totalXp}',
+                  valueWidget: AnimatedCountText(
+                    value: progression.totalXp,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: glass.textPrimary,
+                        ),
+                  ),
                   label: l10n.totalXpLabel,
                 ),
               ],
@@ -459,7 +507,7 @@ class ProfileScreen extends ConsumerWidget {
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(LucideIcons.heart, size: 17),
+                      const Icon(LucideIcons.flame, size: 17),
                       const SizedBox(width: 8),
                       Text(l10n.reviewMistakesButton),
                     ],
@@ -471,7 +519,7 @@ class ProfileScreen extends ConsumerWidget {
         ),
         const SizedBox(height: 16),
 
-        // Achievements Grid
+        // Hall of Grace — 12 Illustrated Biblical Achievements / Relics
         GlassCard(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -480,10 +528,19 @@ class ProfileScreen extends ConsumerWidget {
                 children: [
                   Icon(LucideIcons.award, size: 20, color: glass.accentGold),
                   const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      'Hall of Grace · Biblical Relics',
+                      style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                            fontWeight: FontWeight.w800,
+                          ),
+                    ),
+                  ),
                   Text(
-                    l10n.achievementsTitle,
-                    style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w700,
+                    '${relics.where((r) => r.isUnlocked(progression, brainStats)).length}/${relics.length}',
+                    style: Theme.of(context).textTheme.labelMedium?.copyWith(
+                          color: glass.accentGold,
+                          fontWeight: FontWeight.w900,
                         ),
                   ),
                 ],
@@ -497,12 +554,15 @@ class ProfileScreen extends ConsumerWidget {
                   return Wrap(
                     spacing: 10,
                     runSpacing: 10,
-                    children: achievements
-                        .map((badge) => _AchievementTile(
-                              width: tileWidth,
-                              badge: badge,
-                            ))
-                        .toList(),
+                    children: [
+                      for (final relic in relics)
+                        _RelicAchievementTile(
+                          width: tileWidth,
+                          relic: relic,
+                          prog: progression,
+                          brain: brainStats,
+                        ),
+                    ],
                   );
                 },
               ),
@@ -512,54 +572,6 @@ class ProfileScreen extends ConsumerWidget {
       ],
     );
   }
-
-  List<_AchievementBadgeData> _buildAchievements(
-    UserProgressionState p,
-    AppLocalizations l10n,
-  ) {
-    final isRu = l10n.localeName.startsWith('ru');
-    final hasPerfect =
-        p.completedLessons.values.any((r) => r.bestAccuracy >= 0.99);
-
-    return [
-      _AchievementBadgeData(
-        title: isRu ? 'Первый шаг' : 'First Steps',
-        subtitle: isRu ? 'Пройдите 1 урок' : 'Complete 1 lesson',
-        icon: LucideIcons.sparkles,
-        unlocked: p.completedLessons.isNotEmpty,
-      ),
-      _AchievementBadgeData(
-        title: isRu ? 'Исследователь Слова' : 'Word Scholar',
-        subtitle: isRu ? 'Изучите 20+ стихов' : 'Practice 20+ verses',
-        icon: LucideIcons.bookOpen,
-        unlocked: p.versesPracticed.length >= 20,
-      ),
-      _AchievementBadgeData(
-        title: isRu ? 'Хранитель огня' : 'Flame Keeper',
-        subtitle: isRu ? 'Серия 3+ дня' : 'Reach a 3-day streak',
-        icon: LucideIcons.flame,
-        unlocked: p.longestStreak >= 3,
-      ),
-      _AchievementBadgeData(
-        title: isRu ? 'Мастер точности' : 'Perfectionist',
-        subtitle: isRu ? 'Урок на 100%' : 'Finish a lesson at 100%',
-        icon: LucideIcons.crown,
-        unlocked: hasPerfect,
-      ),
-      _AchievementBadgeData(
-        title: isRu ? 'Полиглот' : 'Polyglot',
-        subtitle: isRu ? 'Наберите 250+ XP' : 'Earn 250+ total XP',
-        icon: LucideIcons.graduationCap,
-        unlocked: p.totalXp >= 250,
-      ),
-      _AchievementBadgeData(
-        title: isRu ? 'Работа над собой' : 'Redemption',
-        subtitle: isRu ? 'Исправьте ошибки' : 'Clear saved mistakes',
-        icon: LucideIcons.shieldCheck,
-        unlocked: p.mistakesClearedCount >= 1,
-      ),
-    ];
-  }
 }
 
 class _StatGlassTile extends StatelessWidget {
@@ -567,14 +579,14 @@ class _StatGlassTile extends StatelessWidget {
     required this.width,
     required this.icon,
     required this.color,
-    required this.value,
+    required this.valueWidget,
     required this.label,
   });
 
   final double width;
   final IconData icon;
   final Color color;
-  final String value;
+  final Widget valueWidget;
   final String label;
 
   @override
@@ -595,13 +607,7 @@ class _StatGlassTile extends StatelessWidget {
           children: [
             Icon(icon, color: color, size: 20),
             const SizedBox(height: 8),
-            Text(
-              value,
-              style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w800,
-                    color: glass.textPrimary,
-                  ),
-            ),
+            valueWidget,
             const SizedBox(height: 2),
             Text(
               label,
@@ -713,82 +719,120 @@ class _WeeklyXpChart extends StatelessWidget {
   }
 }
 
-class _AchievementBadgeData {
-  const _AchievementBadgeData({
-    required this.title,
-    required this.subtitle,
-    required this.icon,
-    required this.unlocked,
-  });
-
-  final String title;
-  final String subtitle;
-  final IconData icon;
-  final bool unlocked;
-}
-
-class _AchievementTile extends StatelessWidget {
-  const _AchievementTile({
+class _RelicAchievementTile extends StatelessWidget {
+  const _RelicAchievementTile({
     required this.width,
-    required this.badge,
+    required this.relic,
+    required this.prog,
+    required this.brain,
   });
 
   final double width;
-  final _AchievementBadgeData badge;
+  final AchievementRelicDefinition relic;
+  final UserProgressionState prog;
+  final BrainStatsState brain;
 
   @override
   Widget build(BuildContext context) {
     final glass = context.glass;
-    final tint = badge.unlocked ? glass.accentGold : null;
+    final unlocked = relic.isUnlocked(prog, brain);
+    final current = relic.currentValue(prog, brain).clamp(0, relic.targetValue);
+    final frac = relic.progressFraction(prog, brain);
 
     return SizedBox(
       width: width,
       child: Opacity(
-        opacity: badge.unlocked ? 1.0 : 0.56,
+        opacity: unlocked ? 1.0 : 0.72,
         child: GlassContainer(
           useBackdropFilter: false,
-          tintColor: tint,
-          tintOpacity: badge.unlocked ? 0.16 : 0.0,
+          tintColor: unlocked ? relic.accentColor : null,
+          tintOpacity: unlocked ? 0.18 : 0.04,
           padding: const EdgeInsets.all(12),
           borderRadius: const BorderRadius.all(
             Radius.circular(GlassTokens.radiusMd),
           ),
-          showShadow: badge.unlocked,
+          showShadow: unlocked,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: (badge.unlocked ? glass.accentGold : glass.textTertiary)
-                      .withValues(alpha: 0.2),
-                ),
-                child: Icon(
-                  badge.icon,
-                  size: 18,
-                  color:
-                      badge.unlocked ? glass.accentGold : glass.textTertiary,
-                ),
+              Row(
+                children: [
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: (unlocked ? relic.accentColor : glass.textTertiary)
+                          .withValues(alpha: 0.2),
+                    ),
+                    child: Icon(
+                      relic.icon,
+                      size: 18,
+                      color: unlocked ? relic.accentColor : glass.textTertiary,
+                    ),
+                  ),
+                  const Spacer(),
+                  Container(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(999),
+                      color: glass.accentAmber.withValues(alpha: 0.16),
+                    ),
+                    child: Text(
+                      '+${relic.xpReward} XP',
+                      style: TextStyle(
+                        fontSize: 10,
+                        fontWeight: FontWeight.w900,
+                        color: unlocked ? const Color(0xFFB47812) : glass.textSecondary,
+                      ),
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 8),
               Text(
-                badge.title,
+                relic.title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.labelLarge?.copyWith(
-                      fontWeight: FontWeight.w700,
+                      fontWeight: FontWeight.w800,
                       color: glass.textPrimary,
                     ),
               ),
               const SizedBox(height: 2),
               Text(
-                badge.subtitle,
+                relic.subtitle,
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.labelSmall?.copyWith(
                       color: glass.textSecondary,
+                      height: 1.25,
                     ),
+              ),
+              const SizedBox(height: 8),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(999),
+                child: LinearProgressIndicator(
+                  value: frac,
+                  minHeight: 5,
+                  backgroundColor: glass.borderFade.withValues(alpha: 0.35),
+                  valueColor: AlwaysStoppedAnimation(
+                    unlocked ? relic.accentColor : glass.textTertiary,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                unlocked
+                    ? '✓ ${relic.rewardLabel}'
+                    : '$current/${relic.targetValue} · ${relic.rewardLabel}',
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(
+                  fontSize: 10,
+                  fontWeight: FontWeight.w700,
+                  color: unlocked ? relic.accentColor : glass.textTertiary,
+                ),
               ),
             ],
           ),

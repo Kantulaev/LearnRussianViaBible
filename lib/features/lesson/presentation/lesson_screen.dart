@@ -9,10 +9,12 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/audio/audio_providers.dart';
 import '../../../core/language/russian_stress_service.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
+import '../../../core/theme/app_motion.dart';
 import '../../../core/theme/liquid_glass.dart';
 import '../../../core/widgets/biblical_mascot_rig.dart';
 import '../../../core/widgets/stressed_russian_text.dart';
 import '../../learning_path/providers/progression_provider.dart';
+import '../../progression/presentation/widgets/grace_flame_widget.dart';
 import '../data/lesson_models.dart';
 import '../providers/lesson_controller.dart';
 import 'widgets/cloze_exercise_widget.dart';
@@ -122,6 +124,7 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                           .map((v) => v.targetText)
                           .toList(growable: false),
                       audioService: audio,
+                      graceFlame: session.graceFlame,
                       onDone: () {
                         audio.stop();
                         context.pop();
@@ -220,37 +223,21 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                                     ),
                               ],
                               const SizedBox(width: 12),
-                              GlassContainer(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 10,
-                                  vertical: 6,
-                                ),
-                                borderRadius: const BorderRadius.all(
-                                  Radius.circular(GlassTokens.radiusPill),
-                                ),
-                                tintColor: glass.accentCoral,
-                                tintOpacity: 0.16,
-                                showShadow: false,
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(
-                                      LucideIcons.heart,
-                                      size: 16,
-                                      color: glass.accentCoral,
-                                    ),
-                                    const SizedBox(width: 5),
-                                    Text(
-                                      '${progression.hearts}',
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .labelMedium
-                                          ?.copyWith(
-                                            fontWeight: FontWeight.w800,
-                                          ),
-                                    ),
-                                  ],
-                                ),
+                              GraceFlameWidget(
+                                snapshot: session.graceFlame,
+                                compact: true,
+                                onTap: () {
+                                  ScaffoldMessenger.of(context)
+                                    ..hideCurrentSnackBar()
+                                    ..showSnackBar(
+                                      SnackBar(
+                                        behavior: SnackBarBehavior.floating,
+                                        content: Text(
+                                          'Lamp of Focus (${session.graceFlame.flameState.label}): Mistakes never lock you out — fix them at the end to rekindle +5 XP!',
+                                        ),
+                                      ),
+                                    );
+                                },
                               ),
                             ],
                           ),
@@ -266,6 +253,42 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                             scrollDirection: Axis.horizontal,
                             child: Row(
                               children: [
+                                if (session.isInGentleReview)
+                                  Padding(
+                                    padding: const EdgeInsets.only(right: 8),
+                                    child: GlassContainer(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 10,
+                                        vertical: 6,
+                                      ),
+                                      borderRadius: const BorderRadius.all(
+                                        Radius.circular(GlassTokens.radiusPill),
+                                      ),
+                                      tintColor: glass.accentAmber,
+                                      tintOpacity: 0.24,
+                                      showShadow: false,
+                                      child: Row(
+                                        mainAxisSize: MainAxisSize.min,
+                                        children: [
+                                          Icon(
+                                            LucideIcons.flame,
+                                            size: 13,
+                                            color: glass.accentAmber,
+                                          ),
+                                          const SizedBox(width: 4),
+                                          Text(
+                                            'Gentle Review · +5 XP',
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .labelSmall
+                                                ?.copyWith(
+                                                  fontWeight: FontWeight.w800,
+                                                ),
+                                          ),
+                                        ],
+                                      ),
+                                    ),
+                                  ),
                                 if (widget.args.isMistakeReview)
                                   Padding(
                                     padding: const EdgeInsets.only(right: 8),
@@ -331,6 +354,8 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                                   child: LessonFeedbackSheet(
                                     isCorrect: session.isLastAnswerCorrect,
                                     correctAnswer: session.lastCorrectAnswer,
+                                    persistenceBonusXp:
+                                        session.lastPersistenceBonusXp,
                                     onContinue: notifier.continueAfterFeedback,
                                   ),
                                 ),
@@ -485,10 +510,55 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                 ),
               ),
             ),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 11, vertical: 5),
+                decoration: BoxDecoration(
+                  color: context.glass.accentAmber.withValues(alpha: 0.14),
+                  borderRadius: const BorderRadius.all(Radius.circular(999)),
+                  border: Border.all(
+                    color: context.glass.accentAmber.withValues(alpha: 0.35),
+                  ),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(
+                      LucideIcons.bookOpen,
+                      size: 13,
+                      color: context.glass.accentAmber,
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      '${exercise.versePair.bookId} ${exercise.versePair.chapterNumber}:${exercise.versePair.verseNumber}',
+                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                            color: context.glass.textPrimary,
+                            fontWeight: FontWeight.w800,
+                          ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
           AnimatedSwitcher(
-            duration: const Duration(milliseconds: 260),
-            switchInCurve: Curves.easeOutCubic,
+            duration: AppMotion.effectiveDuration(context, AppMotion.normal),
+            switchInCurve: AppMotion.easeOut,
             switchOutCurve: Curves.easeInCubic,
+            transitionBuilder: (child, animation) {
+              final slide = Tween<Offset>(
+                begin: const Offset(0.08, 0),
+                end: Offset.zero,
+              ).animate(animation);
+              return FadeTransition(
+                opacity: animation,
+                child: SlideTransition(position: slide, child: child),
+              );
+            },
             child: KeyedSubtree(
               key: ValueKey('${exercise.id}_${session.currentIndex}'),
               child: switch (exercise) {
@@ -547,6 +617,24 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                     exercise: exercise,
                     targetLanguageCode: session.targetLanguageCode,
                     audioService: audio,
+                    isLocked: session.isFeedbackVisible,
+                    onCheck: _handleGradedSubmit,
+                  ),
+                TrueFalseBlitzExercise() => TrueFalseBlitzLessonWidget(
+                    exercise: exercise,
+                    targetLanguageCode: session.targetLanguageCode,
+                    audioService: audio,
+                    showTransliteration: session.showTransliteration,
+                    showStressMarks: showStress,
+                    isLocked: session.isFeedbackVisible,
+                    onCheck: _handleGradedSubmit,
+                  ),
+                VanishingEchoExercise() => VanishingEchoLessonWidget(
+                    exercise: exercise,
+                    targetLanguageCode: session.targetLanguageCode,
+                    audioService: audio,
+                    showTransliteration: session.showTransliteration,
+                    showStressMarks: showStress,
                     isLocked: session.isFeedbackVisible,
                     onCheck: _handleGradedSubmit,
                   ),
