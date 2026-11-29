@@ -69,7 +69,7 @@ class AppSettingsNotifier extends Notifier<AppSettingsState> {
       _update(state.copyWith(targetTranslationId: translationId));
 
   Future<void> setShowTransliteration(bool value) =>
-      _update(state.copyWith(showTransliteration: false));
+      _update(state.copyWith(showTransliteration: value));
 
   Future<void> setShowStressMarks(bool value) =>
       _update(state.copyWith(showStressMarks: value));

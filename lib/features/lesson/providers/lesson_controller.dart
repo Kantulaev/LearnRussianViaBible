@@ -142,7 +142,7 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
   LessonSessionState build() {
     final settings = ref.read(appSettingsProvider);
     return LessonSessionState(
-      showTransliteration: false,
+      showTransliteration: settings.showTransliteration,
       showStressMarks: settings.showStressMarks,
     );
   }
@@ -156,7 +156,7 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
 
     state = LessonSessionState(
       isLoading: true,
-      showTransliteration: false,
+      showTransliteration: settings.showTransliteration,
       showStressMarks: settings.showStressMarks,
       isMistakeReview: args.isMistakeReview,
     );
@@ -284,12 +284,17 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
 
   void toggleTransliteration() {
     ref.read(uiSoundServiceProvider).play(UiSoundEffect.lessonComplete);
-    state = state.copyWith(showTransliteration: !state.showTransliteration);
+    final enabled = !state.showTransliteration;
+    state = state.copyWith(showTransliteration: enabled);
+    // Persist the choice so it survives app restarts and applies globally.
+    ref.read(appSettingsProvider.notifier).setShowTransliteration(enabled);
   }
 
   void toggleStressMarks() {
     ref.read(uiSoundServiceProvider).play(UiSoundEffect.lessonComplete);
-    state = state.copyWith(showStressMarks: !state.showStressMarks);
+    final enabled = !state.showStressMarks;
+    state = state.copyWith(showStressMarks: enabled);
+    ref.read(appSettingsProvider.notifier).setShowStressMarks(enabled);
   }
 
   void toggleHint() {

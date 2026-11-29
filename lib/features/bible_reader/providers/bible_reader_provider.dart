@@ -93,11 +93,16 @@ class BibleReaderSelectionNotifier extends Notifier<BibleReaderSelection> {
   }
 
   void toggleTransliteration() {
-    state = state.copyWith(showTransliteration: !state.showTransliteration);
+    final enabled = !state.showTransliteration;
+    state = state.copyWith(showTransliteration: enabled);
+    // Persist the choice so it survives app restarts and applies globally.
+    ref.read(appSettingsProvider.notifier).setShowTransliteration(enabled);
   }
 
   void toggleStressMarks() {
-    state = state.copyWith(showStressMarks: !state.showStressMarks);
+    final enabled = !state.showStressMarks;
+    state = state.copyWith(showStressMarks: enabled);
+    ref.read(appSettingsProvider.notifier).setShowStressMarks(enabled);
   }
 
   void toggleXRay() {
