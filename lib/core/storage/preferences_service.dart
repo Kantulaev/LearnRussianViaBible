@@ -171,6 +171,7 @@ class PreferencesService {
   static const _kUiLocale = 'settings_ui_locale';
   static const _kBridgeTranslation = 'settings_bridge_translation';
   static const _kTargetTranslation = 'settings_target_translation';
+  static const _kShowTransliteration = 'settings_show_transliteration';
   static const _kShowStress = 'settings_show_stress';
   static const _kTtsSpeed = 'settings_tts_speed';
   static const _kDailyXpGoal = 'settings_daily_xp_goal';
@@ -199,7 +200,7 @@ class PreferencesService {
       uiLocaleCode: prefs.getString(_kUiLocale) ?? 'en',
       bridgeTranslationId: prefs.getString(_kBridgeTranslation) ?? 'BSB',
       targetTranslationId: normalizedTarget,
-      showTransliteration: false,
+      showTransliteration: prefs.getBool(_kShowTransliteration) ?? false,
       showStressMarks: prefs.getBool(_kShowStress) ?? true,
       ttsSpeed: prefs.getDouble(_kTtsSpeed) ?? 1.0,
       dailyXpGoal: prefs.getInt(_kDailyXpGoal) ?? 50,
@@ -218,6 +219,7 @@ class PreferencesService {
       prefs.setString(_kUiLocale, state.uiLocaleCode),
       prefs.setString(_kBridgeTranslation, state.bridgeTranslationId),
       prefs.setString(_kTargetTranslation, state.targetTranslationId),
+      prefs.setBool(_kShowTransliteration, state.showTransliteration),
       prefs.setBool(_kShowStress, state.showStressMarks),
       prefs.setDouble(_kTtsSpeed, state.ttsSpeed),
       prefs.setInt(_kDailyXpGoal, state.dailyXpGoal),
