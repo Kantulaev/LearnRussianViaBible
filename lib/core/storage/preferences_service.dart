@@ -150,7 +150,7 @@ class AppSettingsState {
       uiLocaleCode: uiLocaleCode ?? this.uiLocaleCode,
       bridgeTranslationId: bridgeTranslationId ?? this.bridgeTranslationId,
       targetTranslationId: targetTranslationId ?? this.targetTranslationId,
-      showTransliteration: false,
+      showTransliteration: showTransliteration ?? this.showTransliteration,
       showStressMarks: showStressMarks ?? this.showStressMarks,
       ttsSpeed: ttsSpeed ?? this.ttsSpeed,
       dailyXpGoal: dailyXpGoal ?? this.dailyXpGoal,
