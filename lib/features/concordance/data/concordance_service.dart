@@ -3,7 +3,6 @@ import 'package:flutter/foundation.dart';
 import '../../../core/language/russian_stemmer.dart';
 import '../../../core/language/russian_tokenizer.dart';
 import '../../../core/storage/app_database.dart';
-import '../../bible_api/data/starter_seed.dart';
 
 /// A single concordance match with parallel target + bridge verses and the
 /// exact surface word form matched.
@@ -52,12 +51,6 @@ class ConcordanceService {
     if (stem.length < 3) return const [];
 
     var targetChapters = await _db.getAllOfflineChapters(targetTranslationId);
-    if (targetChapters.isEmpty) {
-      final seed = StarterSeed.getGenesisStarterChapter(targetTranslationId);
-      if (seed != null) {
-        targetChapters = [seed];
-      }
-    }
 
     // Load bridge chapters into a fast lookup map by (bookId, chapterNumber).
     final bridgeChapters = await _db.getAllOfflineChapters(bridgeTranslationId);
@@ -66,14 +59,6 @@ class ConcordanceService {
       bridgeByKey['${ch.bookId}_${ch.chapterNumber}'] = {
         for (final v in ch.verses) v.number: v.text,
       };
-    }
-    if (bridgeByKey.isEmpty) {
-      final bSeed = StarterSeed.getGenesisStarterChapter(bridgeTranslationId);
-      if (bSeed != null) {
-        bridgeByKey['${bSeed.bookId}_${bSeed.chapterNumber}'] = {
-          for (final v in bSeed.verses) v.number: v.text,
-        };
-      }
     }
 
     final candidates = <_ScoredMatch>[];

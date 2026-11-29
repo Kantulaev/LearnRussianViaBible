@@ -65,73 +65,74 @@ class BollsApiClient {
   };
 
   /// Standard 66-book USFM IDs indexed by Bolls 1-based book number (1..66).
-  static const List<({String id, String en, String ru})> canonicalBooks = [
-    (id: 'GEN', en: 'Genesis', ru: 'Бытие'),
-    (id: 'EXO', en: 'Exodus', ru: 'Исход'),
-    (id: 'LEV', en: 'Leviticus', ru: 'Левит'),
-    (id: 'NUM', en: 'Numbers', ru: 'Числа'),
-    (id: 'DEU', en: 'Deuteronomy', ru: 'Второзаконие'),
-    (id: 'JOS', en: 'Joshua', ru: 'Иисус Навин'),
-    (id: 'JDG', en: 'Judges', ru: 'Судьи'),
-    (id: 'RUT', en: 'Ruth', ru: 'Руфь'),
-    (id: '1SA', en: '1 Samuel', ru: '1 Царств'),
-    (id: '2SA', en: '2 Samuel', ru: '2 Царств'),
-    (id: '1KI', en: '1 Kings', ru: '3 Царств'),
-    (id: '2KI', en: '2 Kings', ru: '4 Царств'),
-    (id: '1CH', en: '1 Chronicles', ru: '1 Паралипоменон'),
-    (id: '2CH', en: '2 Chronicles', ru: '2 Паралипоменон'),
-    (id: 'EZR', en: 'Ezra', ru: 'Ездра'),
-    (id: 'NEH', en: 'Nehemiah', ru: 'Неемия'),
-    (id: 'EST', en: 'Esther', ru: 'Есфирь'),
-    (id: 'JOB', en: 'Job', ru: 'Иов'),
-    (id: 'PSA', en: 'Psalms', ru: 'Псалтирь'),
-    (id: 'PRO', en: 'Proverbs', ru: 'Притчи'),
-    (id: 'ECC', en: 'Ecclesiastes', ru: 'Екклесиаст'),
-    (id: 'SNG', en: 'Song of Solomon', ru: 'Песнь Песней'),
-    (id: 'ISA', en: 'Isaiah', ru: 'Исаия'),
-    (id: 'JER', en: 'Jeremiah', ru: 'Иеремия'),
-    (id: 'LAM', en: 'Lamentations', ru: 'Плач Иеремии'),
-    (id: 'EZK', en: 'Ezekiel', ru: 'Иезекииль'),
-    (id: 'DAN', en: 'Daniel', ru: 'Даниил'),
-    (id: 'HOS', en: 'Hosea', ru: 'Осия'),
-    (id: 'JOL', en: 'Joel', ru: 'Иоиль'),
-    (id: 'AMO', en: 'Amos', ru: 'Амос'),
-    (id: 'OBA', en: 'Obadiah', ru: 'Авдий'),
-    (id: 'JON', en: 'Jonah', ru: 'Иона'),
-    (id: 'MIC', en: 'Micah', ru: 'Михей'),
-    (id: 'NAM', en: 'Nahum', ru: 'Наум'),
-    (id: 'HAB', en: 'Habakkuk', ru: 'Аввакум'),
-    (id: 'ZEP', en: 'Zephaniah', ru: 'Софония'),
-    (id: 'HAG', en: 'Haggai', ru: 'Аггей'),
-    (id: 'ZEC', en: 'Zechariah', ru: 'Захария'),
-    (id: 'MAL', en: 'Malachi', ru: 'Малахия'),
-    (id: 'MAT', en: 'Matthew', ru: 'От Матфея'),
-    (id: 'MRK', en: 'Mark', ru: 'От Марка'),
-    (id: 'LUK', en: 'Luke', ru: 'От Луки'),
-    (id: 'JHN', en: 'John', ru: 'От Иоанна'),
-    (id: 'ACT', en: 'Acts', ru: 'Деяния'),
-    (id: 'ROM', en: 'Romans', ru: 'Римлянам'),
-    (id: '1CO', en: '1 Corinthians', ru: '1 Коринфянам'),
-    (id: '2CO', en: '2 Corinthians', ru: '2 Коринфянам'),
-    (id: 'GAL', en: 'Galatians', ru: 'Галатам'),
-    (id: 'EPH', en: 'Ephesians', ru: 'Ефесянам'),
-    (id: 'PHP', en: 'Philippians', ru: 'Филиппийцам'),
-    (id: 'COL', en: 'Colossians', ru: 'Колоссянам'),
-    (id: '1TH', en: '1 Thessalonians', ru: '1 Фессалоникийцам'),
-    (id: '2TH', en: '2 Thessalonians', ru: '2 Фессалоникийцам'),
-    (id: '1TI', en: '1 Timothy', ru: '1 Тимофею'),
-    (id: '2TI', en: '2 Timothy', ru: '2 Тимофею'),
-    (id: 'TIT', en: 'Titus', ru: 'Титу'),
-    (id: 'PHM', en: 'Philemon', ru: 'Филимону'),
-    (id: 'HEB', en: 'Hebrews', ru: 'Евреям'),
-    (id: 'JAS', en: 'James', ru: 'Иакова'),
-    (id: '1PE', en: '1 Peter', ru: '1 Петра'),
-    (id: '2PE', en: '2 Peter', ru: '2 Петра'),
-    (id: '1JN', en: '1 John', ru: '1 Иоанна'),
-    (id: '2JN', en: '2 John', ru: '2 Иоанна'),
-    (id: '3JN', en: '3 John', ru: '3 Иоанна'),
-    (id: 'JUD', en: 'Jude', ru: 'Иуды'),
-    (id: 'REV', en: 'Revelation', ru: 'Откровение'),
+  static const List<({String id, String en, String ru, int chapters})>
+      canonicalBooks = [
+    (id: 'GEN', en: 'Genesis', ru: 'Бытие', chapters: 50),
+    (id: 'EXO', en: 'Exodus', ru: 'Исход', chapters: 40),
+    (id: 'LEV', en: 'Leviticus', ru: 'Левит', chapters: 27),
+    (id: 'NUM', en: 'Numbers', ru: 'Числа', chapters: 36),
+    (id: 'DEU', en: 'Deuteronomy', ru: 'Второзаконие', chapters: 34),
+    (id: 'JOS', en: 'Joshua', ru: 'Иисус Навин', chapters: 24),
+    (id: 'JDG', en: 'Judges', ru: 'Судьи', chapters: 21),
+    (id: 'RUT', en: 'Ruth', ru: 'Руфь', chapters: 4),
+    (id: '1SA', en: '1 Samuel', ru: '1 Царств', chapters: 31),
+    (id: '2SA', en: '2 Samuel', ru: '2 Царств', chapters: 24),
+    (id: '1KI', en: '1 Kings', ru: '3 Царств', chapters: 22),
+    (id: '2KI', en: '2 Kings', ru: '4 Царств', chapters: 25),
+    (id: '1CH', en: '1 Chronicles', ru: '1 Паралипоменон', chapters: 29),
+    (id: '2CH', en: '2 Chronicles', ru: '2 Паралипоменон', chapters: 36),
+    (id: 'EZR', en: 'Ezra', ru: 'Ездра', chapters: 10),
+    (id: 'NEH', en: 'Nehemiah', ru: 'Неемия', chapters: 13),
+    (id: 'EST', en: 'Esther', ru: 'Есфирь', chapters: 10),
+    (id: 'JOB', en: 'Job', ru: 'Иов', chapters: 42),
+    (id: 'PSA', en: 'Psalms', ru: 'Псалтирь', chapters: 150),
+    (id: 'PRO', en: 'Proverbs', ru: 'Притчи', chapters: 31),
+    (id: 'ECC', en: 'Ecclesiastes', ru: 'Екклесиаст', chapters: 12),
+    (id: 'SNG', en: 'Song of Solomon', ru: 'Песнь Песней', chapters: 8),
+    (id: 'ISA', en: 'Isaiah', ru: 'Исаия', chapters: 66),
+    (id: 'JER', en: 'Jeremiah', ru: 'Иеремия', chapters: 52),
+    (id: 'LAM', en: 'Lamentations', ru: 'Плач Иеремии', chapters: 5),
+    (id: 'EZK', en: 'Ezekiel', ru: 'Иезекииль', chapters: 48),
+    (id: 'DAN', en: 'Daniel', ru: 'Даниил', chapters: 12),
+    (id: 'HOS', en: 'Hosea', ru: 'Осия', chapters: 14),
+    (id: 'JOL', en: 'Joel', ru: 'Иоиль', chapters: 3),
+    (id: 'AMO', en: 'Amos', ru: 'Амос', chapters: 9),
+    (id: 'OBA', en: 'Obadiah', ru: 'Авдий', chapters: 1),
+    (id: 'JON', en: 'Jonah', ru: 'Иона', chapters: 4),
+    (id: 'MIC', en: 'Micah', ru: 'Михей', chapters: 7),
+    (id: 'NAM', en: 'Nahum', ru: 'Наум', chapters: 3),
+    (id: 'HAB', en: 'Habakkuk', ru: 'Аввакум', chapters: 3),
+    (id: 'ZEP', en: 'Zephaniah', ru: 'Софония', chapters: 3),
+    (id: 'HAG', en: 'Haggai', ru: 'Аггей', chapters: 2),
+    (id: 'ZEC', en: 'Zechariah', ru: 'Захария', chapters: 14),
+    (id: 'MAL', en: 'Malachi', ru: 'Малахия', chapters: 4),
+    (id: 'MAT', en: 'Matthew', ru: 'От Матфея', chapters: 28),
+    (id: 'MRK', en: 'Mark', ru: 'От Марка', chapters: 16),
+    (id: 'LUK', en: 'Luke', ru: 'От Луки', chapters: 24),
+    (id: 'JHN', en: 'John', ru: 'От Иоанна', chapters: 21),
+    (id: 'ACT', en: 'Acts', ru: 'Деяния', chapters: 28),
+    (id: 'ROM', en: 'Romans', ru: 'Римлянам', chapters: 16),
+    (id: '1CO', en: '1 Corinthians', ru: '1 Коринфянам', chapters: 16),
+    (id: '2CO', en: '2 Corinthians', ru: '2 Коринфянам', chapters: 13),
+    (id: 'GAL', en: 'Galatians', ru: 'Галатам', chapters: 6),
+    (id: 'EPH', en: 'Ephesians', ru: 'Ефесянам', chapters: 6),
+    (id: 'PHP', en: 'Philippians', ru: 'Филиппийцам', chapters: 4),
+    (id: 'COL', en: 'Colossians', ru: 'Колоссянам', chapters: 4),
+    (id: '1TH', en: '1 Thessalonians', ru: '1 Фессалоникийцам', chapters: 5),
+    (id: '2TH', en: '2 Thessalonians', ru: '2 Фессалоникийцам', chapters: 3),
+    (id: '1TI', en: '1 Timothy', ru: '1 Тимофею', chapters: 6),
+    (id: '2TI', en: '2 Timothy', ru: '2 Тимофею', chapters: 4),
+    (id: 'TIT', en: 'Titus', ru: 'Титу', chapters: 3),
+    (id: 'PHM', en: 'Philemon', ru: 'Филимону', chapters: 1),
+    (id: 'HEB', en: 'Hebrews', ru: 'Евреям', chapters: 13),
+    (id: 'JAS', en: 'James', ru: 'Иакова', chapters: 5),
+    (id: '1PE', en: '1 Peter', ru: '1 Петра', chapters: 5),
+    (id: '2PE', en: '2 Peter', ru: '2 Петра', chapters: 3),
+    (id: '1JN', en: '1 John', ru: '1 Иоанна', chapters: 5),
+    (id: '2JN', en: '2 John', ru: '2 Иоанна', chapters: 1),
+    (id: '3JN', en: '3 John', ru: '3 Иоанна', chapters: 1),
+    (id: 'JUD', en: 'Jude', ru: 'Иуды', chapters: 1),
+    (id: 'REV', en: 'Revelation', ru: 'Откровение', chapters: 22),
   ];
 
   static String usfmForBookNumber(int bookNum) {
@@ -252,6 +253,90 @@ class BollsApiClient {
     } on DioException catch (e) {
       throw _mapDioError(e, 'Failed to fetch Bolls language catalog');
     }
+  }
+
+  /// Fetches a single chapter from Bolls API (`/get-text/{id}/{book}/{chapter}/`).
+  Future<BibleChapter> fetchChapter({
+    required String translationId,
+    required String bookId,
+    required int chapterNumber,
+    CancelToken? cancelToken,
+  }) async {
+    final normalizedBook = bookId.toUpperCase();
+    final bookNum = bookNumberForUsfm(normalizedBook);
+    final upperId = translationId.toUpperCase();
+    final isRus = upperId == 'BTI' ||
+        upperId == 'BTK' ||
+        upperId == 'SYNOD' ||
+        upperId == 'NRT' ||
+        upperId == 'CARS' ||
+        translationId.toLowerCase().startsWith('rus');
+    final meta = bookNum >= 1 && bookNum <= canonicalBooks.length
+        ? canonicalBooks[bookNum - 1]
+        : null;
+    final bookName = isRus ? (meta?.ru ?? normalizedBook) : (meta?.en ?? normalizedBook);
+
+    try {
+      final resp = await _dio.get<dynamic>(
+        '/get-text/$translationId/$bookNum/$chapterNumber/',
+        cancelToken: cancelToken,
+      );
+      final rawList = resp.data is String
+          ? jsonDecode(resp.data as String) as List<dynamic>
+          : resp.data as List<dynamic>;
+
+      final verses = <BibleVerse>[];
+      for (final raw in rawList) {
+        if (raw is! Map<String, dynamic>) continue;
+        final verseNum = (raw['verse'] as num?)?.toInt();
+        final text = cleanVerseText((raw['text'] ?? '').toString());
+        if (verseNum == null || text.isEmpty) continue;
+        verses.add(
+          BibleVerse(
+            bookId: normalizedBook,
+            chapterNumber: chapterNumber,
+            number: verseNum,
+            text: text,
+          ),
+        );
+      }
+      verses.sort((a, b) => a.number.compareTo(b.number));
+      return BibleChapter(
+        translationId: translationId,
+        bookId: normalizedBook,
+        bookName: bookName,
+        chapterNumber: chapterNumber,
+        verses: verses,
+        source: BibleDataSource.cachedStream,
+      );
+    } on DioException catch (e) {
+      throw _mapDioError(
+        e,
+        'Failed to fetch $translationId $normalizedBook $chapterNumber',
+      );
+    }
+  }
+
+  /// Parses raw Bolls `.zip` or `.json` bytes into [CompleteTranslationBundle].
+  static Future<CompleteTranslationBundle> parseTranslationBytes({
+    required String translationId,
+    required List<int> bytes,
+    required bool isZip,
+  }) {
+    if (kIsWeb) {
+      return Future.value(
+        _parseBollsBundleInIsolate((
+          translationId: translationId,
+          bytes: bytes,
+          isZip: isZip,
+        )),
+      );
+    }
+    return compute(_parseBollsBundleInIsolate, (
+      translationId: translationId,
+      bytes: bytes,
+      isZip: isZip,
+    ));
   }
 
   /// Downloads a single `.zip` (or `.json` fallback) translation bundle from

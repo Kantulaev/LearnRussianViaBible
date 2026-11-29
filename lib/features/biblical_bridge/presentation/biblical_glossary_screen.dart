@@ -207,7 +207,7 @@ class _BiblicalGlossaryScreenState extends State<BiblicalGlossaryScreen> {
                                   ),
                                   const SizedBox(height: 4),
                                   Text(
-                                    '${entry.transliteration} · ${entry.category.name.toUpperCase()}',
+                                    entry.category.name.toUpperCase(),
                                     style: Theme.of(context)
                                         .textTheme
                                         .labelSmall

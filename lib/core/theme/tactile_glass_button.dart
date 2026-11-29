@@ -82,56 +82,49 @@ class _TactileGlassButtonState extends State<TactileGlassButton> {
           duration: const Duration(milliseconds: 140),
           opacity: _enabled ? 1.0 : 0.48,
           child: AnimatedContainer(
-            duration: const Duration(milliseconds: 130),
+            duration: const Duration(milliseconds: 110),
             curve: Curves.easeOutCubic,
             transform: Matrix4.translationValues(0, offsetY, 0),
             width: widget.expand ? double.infinity : null,
-            padding: widget.padding,
+            padding: EdgeInsets.only(bottom: lipHeight),
             decoration: BoxDecoration(
               borderRadius: widget.borderRadius,
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Color.lerp(baseColor, Colors.white, 0.16)!,
-                  baseColor,
-                ],
-              ),
-              border: Border(
-                top: BorderSide(
-                  color: Colors.white.withValues(alpha: 0.45),
-                  width: 1.2,
-                ),
-                left: BorderSide(
-                  color: Colors.white.withValues(alpha: 0.28),
-                  width: 1.0,
-                ),
-                right: BorderSide(
-                  color: Colors.white.withValues(alpha: 0.22),
-                  width: 1.0,
-                ),
-                bottom: BorderSide(
-                  color: lipColor,
-                  width: lipHeight,
-                ),
-              ),
+              color: lipColor,
               boxShadow: [
                 if (_isHovered && _enabled)
                   BoxShadow(
-                    color: baseColor.withValues(alpha: 0.42),
-                    blurRadius: 18,
+                    color: baseColor.withValues(alpha: 0.36),
+                    blurRadius: 16,
                     offset: const Offset(0, 6),
                   ),
               ],
             ),
-            child: Center(
-              widthFactor: widget.expand ? null : 1.0,
-              child: DefaultTextStyle.merge(
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.w800,
+            child: Container(
+              padding: widget.padding,
+              decoration: BoxDecoration(
+                borderRadius: widget.borderRadius,
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Color.lerp(baseColor, Colors.white, 0.14)!,
+                    baseColor,
+                  ],
                 ),
-                child: widget.child,
+                border: Border.all(
+                  color: Colors.white.withValues(alpha: 0.22),
+                  width: 1.0,
+                ),
+              ),
+              child: Center(
+                widthFactor: widget.expand ? null : 1.0,
+                child: DefaultTextStyle.merge(
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontWeight: FontWeight.w800,
+                  ),
+                  child: widget.child,
+                ),
               ),
             ),
           ),

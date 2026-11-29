@@ -56,19 +56,6 @@ class AdaptiveVerseText extends StatelessWidget {
             height: 1.38,
           ),
         ),
-        if (transliteration != null && transliteration!.isNotEmpty) ...[
-          const SizedBox(height: 6),
-          Text(
-            transliteration!,
-            textAlign: textAlign,
-            softWrap: true,
-            style: TextStyle(
-              fontSize: (sizes.bridgeSize - 1.5).clamp(10.0, 14.0),
-              fontStyle: FontStyle.italic,
-              color: translitColor ?? glass.accentSapphire,
-            ),
-          ),
-        ],
         if (bridgeText.isNotEmpty) ...[
           const SizedBox(height: 8),
           Text(

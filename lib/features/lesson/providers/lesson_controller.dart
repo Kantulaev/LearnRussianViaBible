@@ -32,7 +32,7 @@ class LessonSessionState {
     this.xpEarned = 0,
     this.previousLevel = 1,
     this.newLevel = 1,
-    this.showTransliteration = true,
+    this.showTransliteration = false,
     this.showStressMarks = true,
     this.showHint = false,
     this.isMistakeReview = false,
@@ -142,7 +142,7 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
   LessonSessionState build() {
     final settings = ref.read(appSettingsProvider);
     return LessonSessionState(
-      showTransliteration: settings.showTransliteration,
+      showTransliteration: false,
       showStressMarks: settings.showStressMarks,
     );
   }
@@ -153,15 +153,10 @@ class LessonSessionNotifier extends Notifier<LessonSessionState> {
     _quickReviewQueue.clear();
     _graceFlameCtrl.reset();
     final settings = ref.read(appSettingsProvider);
-    final showTranslit = args.roundNumber >= 4
-        ? false
-        : (args.roundNumber <= 2
-            ? (settings.showTransliteration || args.unitNumber <= 4)
-            : settings.showTransliteration);
 
     state = LessonSessionState(
       isLoading: true,
-      showTransliteration: showTranslit,
+      showTransliteration: false,
       showStressMarks: settings.showStressMarks,
       isMistakeReview: args.isMistakeReview,
     );

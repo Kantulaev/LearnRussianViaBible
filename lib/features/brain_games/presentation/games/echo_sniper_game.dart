@@ -9,6 +9,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/audio/audio_providers.dart';
+import '../../../../core/audio/audio_service.dart';
 import '../../../../core/audio/ui_sound_service.dart';
 import '../../../../core/audio/wav_synth_generator.dart';
 import '../../../../core/theme/liquid_glass.dart';
@@ -262,46 +263,32 @@ class _EchoSniperGameViewState extends ConsumerState<EchoSniperGameView> {
                 ),
               ),
               const SizedBox(height: 10),
-              Row(
-                children: [
-                  Expanded(
-                    child: GlassButton(
-                      tintColor: MiniGameType.echoSniper.colorA,
-                      tintOpacity: 0.28,
-                      padding: const EdgeInsets.symmetric(vertical: 13),
-                      onPressed: () => _speakTarget(speed: 1.0),
-                      child: const Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Icon(LucideIcons.volume2, size: 18),
-                          SizedBox(width: 8),
-                          Text(
-                            'Replay Audio (Space)',
-                            style: TextStyle(fontWeight: FontWeight.w800),
-                          ),
-                        ],
+              SizedBox(
+                width: double.infinity,
+                child: GlassButton(
+                  tintColor: MiniGameType.echoSniper.colorA,
+                  tintOpacity: 0.28,
+                  padding: const EdgeInsets.symmetric(vertical: 13),
+                  onPressed: () {
+                    final target = _target;
+                    if (target == null) return;
+                    ref.read(audioServiceProvider).speakAutoSpeed(
+                      target.russian,
+                      languageCode: 'rus',
+                    );
+                  },
+                  child: const Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Icon(LucideIcons.volume2, size: 18),
+                      SizedBox(width: 8),
+                      Text(
+                        'Повторить звук (2-е нажатие медленнее)',
+                        style: TextStyle(fontWeight: FontWeight.w800),
                       ),
-                    ),
+                    ],
                   ),
-                  const SizedBox(width: 10),
-                  GlassButton(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 13,
-                    ),
-                    onPressed: () => _speakTarget(speed: 0.65),
-                    child: const Row(
-                      children: [
-                        Icon(LucideIcons.turtle, size: 18),
-                        SizedBox(width: 6),
-                        Text(
-                          '0.65x',
-                          style: TextStyle(fontWeight: FontWeight.w800),
-                        ),
-                      ],
-                    ),
-                  ),
-                ],
+                ),
               ),
             ],
           ),

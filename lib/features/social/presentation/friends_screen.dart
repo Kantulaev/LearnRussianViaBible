@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/theme/liquid_glass.dart';
 import '../../auth/providers/auth_provider.dart';
+import '../../share_cards/presentation/friends_verse_share_studio.dart';
 import '../data/social_models.dart';
 import '../providers/social_providers.dart';
 
@@ -43,6 +44,8 @@ class _FriendsScreenState extends ConsumerState<FriendsScreen> {
           padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
           sliver: SliverList.list(
             children: [
+              const FriendsVerseShareStudio(),
+              const SizedBox(height: 16),
               // Header + My Friend Code Card
               GlassCard(
                 elevated: true,

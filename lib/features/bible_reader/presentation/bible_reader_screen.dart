@@ -9,6 +9,7 @@ import '../../../core/language/russian_stress_service.dart';
 import '../../../core/language/russian_tokenizer.dart';
 import '../../../core/language/script_helper.dart';
 import '../../../core/l10n/generated/app_localizations.dart';
+import '../../../core/storage/preferences_service.dart';
 import '../../../core/theme/liquid_glass.dart';
 import '../../../core/widgets/stressed_russian_text.dart';
 import '../../../core/widgets/word_mini_pill.dart';
@@ -213,6 +214,8 @@ class BibleReaderScreen extends ConsumerWidget {
                           ),
                         ),
                         const SizedBox(width: 8),
+                        const StressMarkTogglePill(showLabel: true),
+                        const SizedBox(width: 8),
                         GlassButton(
                           padding: const EdgeInsets.symmetric(
                             horizontal: 12,
@@ -221,19 +224,21 @@ class BibleReaderScreen extends ConsumerWidget {
                           borderRadius: const BorderRadius.all(
                             Radius.circular(GlassTokens.radiusPill),
                           ),
-                          tintColor: selection.showTransliteration
-                              ? glass.accentSapphire
-                              : null,
-                          tintOpacity:
-                              selection.showTransliteration ? 0.24 : 0.0,
-                          onPressed: selNotifier.toggleTransliteration,
-                          child: Text(
-                            l10n.transliterationToggle,
-                            style: Theme.of(context).textTheme.labelSmall,
+                          tintColor: glass.accentSapphire,
+                          tintOpacity: 0.16,
+                          onPressed: () => _showReaderFontSheet(context, ref),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              const Icon(LucideIcons.type, size: 14),
+                              const SizedBox(width: 5),
+                              Text(
+                                'Шрифт / Aa',
+                                style: Theme.of(context).textTheme.labelSmall,
+                              ),
+                            ],
                           ),
                         ),
-                        const SizedBox(width: 8),
-                        const StressMarkTogglePill(showLabel: true),
                         const SizedBox(width: 8),
                         GlassButton(
                           padding: const EdgeInsets.symmetric(
@@ -755,15 +760,13 @@ class _ParallelVerseCardState extends ConsumerState<_ParallelVerseCard> {
     final glass = context.glass;
     final brightness = Theme.of(context).brightness;
     final pair = widget.pair;
+    final settings = ref.watch(appSettingsProvider);
     final showStress = ref.watch(showStressMarksProvider);
     final stressService = ref.watch(russianStressServiceProvider);
     final displayTarget = showStress
-        ? stressService.addStressToText(
-            widget.helper.applyStressMarks(pair.targetText),
-          )
+        ? stressService.addStressToText(pair.targetText)
         : RussianStressService.stripStress(pair.targetText);
     final tokens = RussianTokenizer.tokenize(displayTarget);
-    final translit = widget.helper.transliterate(pair.targetText);
     final grammarTags = widget.xrayEnabled
         ? _grammarAnalyzer.analyzeVerse(pair.targetText)
         : const <int, WordGrammarTag>{};
@@ -781,8 +784,9 @@ class _ParallelVerseCardState extends ConsumerState<_ParallelVerseCard> {
               if (trimmed.isEmpty) return const SizedBox.shrink();
               return Text(
                 trimmed,
-                style: AppTypography.scriptureStyle(
-                  fontSize: 18,
+                style: AppTypography.readerFontStyle(
+                  settings.russianFontFamily,
+                  fontSize: settings.russianFontSize,
                   color: glass.textSecondary,
                 ),
               );
@@ -866,11 +870,12 @@ class _ParallelVerseCardState extends ConsumerState<_ParallelVerseCard> {
                           ),
                           child: Text(
                             token.raw,
-                            style: AppTypography.scriptureStyle(
-                              fontSize: 18,
+                            style: AppTypography.readerFontStyle(
+                              settings.russianFontFamily,
+                              fontSize: settings.russianFontSize,
                               fontWeight: FontWeight.w600,
                               color: glass.textPrimary,
-                              height: 1.45,
+                              height: 1.48,
                             ),
                           ),
                         ),
@@ -883,26 +888,32 @@ class _ParallelVerseCardState extends ConsumerState<_ParallelVerseCard> {
             );
           }).toList(),
         ),
-        if (widget.showTransliteration && translit != pair.targetText) ...[
-          const SizedBox(height: 6),
-          Text(
-            translit,
-            style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: glass.accentSapphire,
-                  fontStyle: FontStyle.italic,
-                ),
-          ),
-        ],
       ],
+    );
+
+    final translations =
+        ref.watch(availableTranslationsProvider).asData?.value ?? const [];
+    var bridgeLangCode = 'eng';
+    for (final t in translations) {
+      if (t.id == settings.bridgeTranslationId) {
+        bridgeLangCode = t.language;
+        break;
+      }
+    }
+    final resolvedBridgeFont = ReaderFontRegistry.resolveFontFamily(
+      savedFamily: settings.bridgeFontFamily,
+      languageCode: bridgeLangCode,
+      translationId: settings.bridgeTranslationId,
     );
 
     final bridgeColumn = Text(
       pair.bridgeText,
-      style: Theme.of(context).textTheme.bodyLarge?.copyWith(
-            color: glass.textPrimary.withValues(alpha: 0.88),
-            fontSize: 17,
-            height: 1.5,
-          ),
+      style: AppTypography.readerFontStyle(
+        resolvedBridgeFont,
+        fontSize: settings.bridgeFontSize,
+        color: glass.textPrimary.withValues(alpha: 0.90),
+        height: 1.5,
+      ),
     );
 
     return GlassCard(
@@ -986,21 +997,10 @@ class _ParallelVerseCardState extends ConsumerState<_ParallelVerseCard> {
                 icon: LucideIcons.volume2,
                 size: 34,
                 iconSize: 16,
-                onPressed: () => widget.audioService.speak(
+                tooltip: '1x / 0.65x',
+                onPressed: () => widget.audioService.speakAutoSpeed(
                   pair.targetText,
                   languageCode: widget.targetLanguageCode,
-                  speed: 1.0,
-                ),
-              ),
-              const SizedBox(width: 6),
-              GlassIconButton(
-                icon: LucideIcons.turtle,
-                size: 34,
-                iconSize: 16,
-                onPressed: () => widget.audioService.speak(
-                  pair.targetText,
-                  languageCode: widget.targetLanguageCode,
-                  speed: 0.65,
                 ),
               ),
             ],
@@ -1042,4 +1042,162 @@ class _ParallelVerseCardState extends ConsumerState<_ParallelVerseCard> {
       ),
     );
   }
+}
+
+void _showReaderFontSheet(BuildContext context, WidgetRef ref) {
+  showModalBottomSheet<void>(
+    context: context,
+    backgroundColor: Colors.transparent,
+    isScrollControlled: true,
+    builder: (_) => Consumer(
+      builder: (ctx, sheetRef, _) {
+        final glass = ctx.glass;
+        final settings = sheetRef.watch(appSettingsProvider);
+        final notifier = sheetRef.read(appSettingsProvider.notifier);
+        final translations =
+            sheetRef.watch(availableTranslationsProvider).asData?.value ??
+                const <BibleTranslation>[];
+        var bridgeLangCode = 'eng';
+        var bridgeLangName = settings.bridgeTranslationId;
+        for (final t in translations) {
+          if (t.id == settings.bridgeTranslationId) {
+            bridgeLangCode = t.language;
+            bridgeLangName = t.languageName.isNotEmpty
+                ? '${t.languageName} (${t.id})'
+                : t.id;
+            break;
+          }
+        }
+        final bridgeFonts = ReaderFontRegistry.fontsFor(
+          languageCode: bridgeLangCode,
+          translationId: settings.bridgeTranslationId,
+        );
+        final activeBridgeFont = ReaderFontRegistry.resolveFontFamily(
+          savedFamily: settings.bridgeFontFamily,
+          languageCode: bridgeLangCode,
+          translationId: settings.bridgeTranslationId,
+        );
+
+        return Padding(
+          padding: const EdgeInsets.fromLTRB(12, 0, 12, 16),
+          child: GlassContainer(
+            elevated: true,
+            padding: const EdgeInsets.all(20),
+            child: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(LucideIcons.type, color: glass.accentSapphire),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'Шрифты и размер текста',
+                          style: AppTypography.uiHeading(
+                            fontSize: 18,
+                            color: glass.textPrimary,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 16),
+
+                  // 1. Russian Font & Size
+                  Text(
+                    'Русский (${settings.targetTranslationId}) · ${settings.russianFontSize.round()} pt',
+                    style: Theme.of(ctx).textTheme.labelLarge?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: glass.accentSapphire,
+                        ),
+                  ),
+                  Slider(
+                    value: settings.russianFontSize,
+                    min: 14,
+                    max: 32,
+                    divisions: 18,
+                    activeColor: glass.accentSapphire,
+                    onChanged: notifier.setRussianFontSize,
+                  ),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final f in ReaderFontRegistry.cyrillicAndLatin)
+                        GlassButton(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 8,
+                          ),
+                          tintColor: settings.russianFontFamily == f.id
+                              ? glass.accentSapphire
+                              : null,
+                          tintOpacity:
+                              settings.russianFontFamily == f.id ? 0.30 : 0.0,
+                          onPressed: () => notifier.setRussianFontFamily(f.id),
+                          child: Text(
+                            f.label,
+                            style: AppTypography.readerFontStyle(
+                              f.id,
+                              fontSize: 13,
+                              color: glass.textPrimary,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 18),
+
+                  // 2. Active Second Language Script-Specific Font & Size
+                  Text(
+                    'Второй язык ($bridgeLangName) · ${settings.bridgeFontSize.round()} pt',
+                    style: Theme.of(ctx).textTheme.labelLarge?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: glass.accentAmber,
+                        ),
+                  ),
+                  Slider(
+                    value: settings.bridgeFontSize,
+                    min: 12,
+                    max: 28,
+                    divisions: 16,
+                    activeColor: glass.accentAmber,
+                    onChanged: notifier.setBridgeFontSize,
+                  ),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      for (final f in bridgeFonts)
+                        GlassButton(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 8,
+                          ),
+                          tintColor: activeBridgeFont == f.id
+                              ? glass.accentAmber
+                              : null,
+                          tintOpacity: activeBridgeFont == f.id ? 0.30 : 0.0,
+                          onPressed: () => notifier.setBridgeFontFamily(f.id),
+                          child: Text(
+                            f.label,
+                            style: AppTypography.readerFontStyle(
+                              f.id,
+                              fontSize: 13,
+                              color: glass.textPrimary,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    ),
+  );
 }

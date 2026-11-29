@@ -4,7 +4,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:speech_to_text/speech_to_text.dart';
 
 import '../../../core/audio/audio_providers.dart';
-import '../../../core/language/script_helper.dart';
+import '../../../core/audio/audio_service.dart';
+import '../../../core/language/russian_stress_service.dart';
 import '../../../core/theme/liquid_glass.dart';
 import '../../learning_path/providers/progression_provider.dart';
 import '../data/pronunciation_evaluator.dart';
@@ -164,8 +165,8 @@ class _PronunciationCoachSheetState
   Widget build(BuildContext context) {
     final glass = context.glass;
     final audio = ref.read(audioServiceProvider);
-    final helper = ScriptHelperRegistry.forLanguage('rus');
-    final stressed = helper.applyStressMarks(widget.russianText);
+    final stressService = ref.watch(russianStressServiceProvider);
+    final stressed = stressService.addStressToText(widget.russianText);
     final eval = PronunciationEvaluator.evaluate(
       expectedText: stressed,
       recognizedText: _recognizedText,
@@ -198,15 +199,14 @@ class _PronunciationCoachSheetState
                     ),
                   ),
                   GlassIconButton(
-                    icon: LucideIcons.turtle,
+                    icon: LucideIcons.volume2,
                     size: 36,
                     iconSize: 16,
-                    tooltip: 'Listen slowly',
+                    tooltip: 'Прослушать (2-е нажатие медленнее)',
                     tintColor: glass.accentAmber,
-                    onPressed: () => audio.speak(
+                    onPressed: () => audio.speakAutoSpeed(
                       widget.russianText,
                       languageCode: 'rus',
-                      speed: 0.65,
                     ),
                   ),
                 ],
@@ -219,10 +219,9 @@ class _PronunciationCoachSheetState
                 children: [
                   for (final w in eval.words)
                     GestureDetector(
-                      onTap: () => audio.speak(
+                      onTap: () => audio.speakAutoSpeed(
                         w.cleanWord,
                         languageCode: 'rus',
-                        speed: 0.65,
                       ),
                       child: AnimatedContainer(
                         duration: const Duration(milliseconds: 200),
@@ -335,20 +334,106 @@ class _PronunciationCoachSheetState
                         ? glass.accentEmerald
                         : glass.accentAmber,
                     tintOpacity: 0.18,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Text(
-                          'Accuracy: ${eval.accuracyPercent}%',
-                          style: Theme.of(context)
-                              .textTheme
-                              .titleMedium
-                              ?.copyWith(fontWeight: FontWeight.w800),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          children: [
+                            _MetricBadge(
+                              label: 'Слова',
+                              value: '${eval.wordAccuracyPercent}%',
+                              color: glass.accentSapphire,
+                            ),
+                            _MetricBadge(
+                              label: 'Буквы',
+                              value: '${eval.letterAccuracyPercent}%',
+                              color: glass.accentViolet,
+                            ),
+                            _MetricBadge(
+                              label: 'Ударения',
+                              value: '${eval.stressAccuracyPercent}%',
+                              color: glass.accentAmber,
+                            ),
+                          ],
+                        ),
+                        if (_recognizedText.trim().isNotEmpty) ...[
+                          const SizedBox(height: 10),
+                          Text(
+                            'Услышано: «$_recognizedText»',
+                            textAlign: TextAlign.center,
+                            style: Theme.of(context)
+                                .textTheme
+                                .bodySmall
+                                ?.copyWith(color: glass.textSecondary),
+                          ),
+                        ],
+                        const SizedBox(height: 10),
+                        // Letter-by-letter & Stress visual trace
+                        Wrap(
+                          spacing: 10,
+                          runSpacing: 8,
+                          alignment: WrapAlignment.center,
+                          children: [
+                            for (final w in eval.words)
+                              if (w.letters.isNotEmpty)
+                                Container(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 8,
+                                    vertical: 4,
+                                  ),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(8),
+                                    color:
+                                        glass.innerSpecular.withValues(alpha: 0.35),
+                                  ),
+                                  child: Row(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      for (final l in w.letters)
+                                        Text(
+                                          l.isStressed
+                                              ? '${l.expectedChar.toUpperCase()}\u0301'
+                                              : l.expectedChar,
+                                          style: TextStyle(
+                                            fontSize: 14,
+                                            fontWeight: l.isStressed
+                                                ? FontWeight.w900
+                                                : FontWeight.w600,
+                                            decoration: l.isStressed
+                                                ? TextDecoration.underline
+                                                : null,
+                                            color: switch (l.quality) {
+                                              LetterMatchQuality.exact =>
+                                                glass.accentEmerald,
+                                              LetterMatchQuality.substituted =>
+                                                glass.accentAmber,
+                                              LetterMatchQuality.missed =>
+                                                glass.accentCoral,
+                                              LetterMatchQuality.pending =>
+                                                glass.textSecondary,
+                                            },
+                                          ),
+                                        ),
+                                      if (w.stressQuality ==
+                                          StressMatchQuality.shifted) ...[
+                                        const SizedBox(width: 4),
+                                        Icon(
+                                          LucideIcons.alertCircle,
+                                          size: 13,
+                                          color: glass.accentAmber,
+                                        ),
+                                      ],
+                                    ],
+                                  ),
+                                ),
+                          ],
                         ),
                         if (eval.accuracyPercent >= 85) ...[
-                          const SizedBox(width: 10),
+                          const SizedBox(height: 8),
                           Text(
-                            '+15 XP Bonus!',
+                            '+15 XP Бонус!',
+                            textAlign: TextAlign.center,
                             style: Theme.of(context)
                                 .textTheme
                                 .labelLarge
@@ -367,6 +452,44 @@ class _PronunciationCoachSheetState
           ),
         ),
       ),
+    );
+  }
+}
+
+class _MetricBadge extends StatelessWidget {
+  const _MetricBadge({
+    required this.label,
+    required this.value,
+    required this.color,
+  });
+
+  final String label;
+  final String value;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final glass = context.glass;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          value,
+          style: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w900,
+            color: color,
+          ),
+        ),
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: 11,
+            fontWeight: FontWeight.w700,
+            color: glass.textSecondary,
+          ),
+        ),
+      ],
     );
   }
 }

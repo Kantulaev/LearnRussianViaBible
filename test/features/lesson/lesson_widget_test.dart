@@ -39,27 +39,40 @@ void main() {
     );
     final audio = NoOpAudioService();
 
-    final eng = StarterSeed.getGenesisStarterChapter('BSB')!;
-    final rus = StarterSeed.getGenesisStarterChapter('rus_syn')!;
-    final preloaded = ParallelChapterData(
+    const preloaded = ParallelChapterData(
       bookId: 'GEN',
       chapterNumber: 1,
       bridgeTranslationId: 'BSB',
       targetTranslationId: 'rus_syn',
       bridgeBookName: 'Genesis',
       targetBookName: 'Бытие',
-      bridgeSource: BibleDataSource.starterSeed,
-      targetSource: BibleDataSource.starterSeed,
+      bridgeSource: BibleDataSource.offlineDownload,
+      targetSource: BibleDataSource.offlineDownload,
       verses: [
-        for (var i = 0; i < eng.verses.length; i++)
-          ParallelVersePair(
-            verseId: eng.verses[i].verseId,
-            bookId: 'GEN',
-            chapterNumber: 1,
-            verseNumber: eng.verses[i].number,
-            bridgeText: eng.verses[i].text,
-            targetText: rus.verses[i].text,
-          ),
+        ParallelVersePair(
+          verseId: 'GEN_1_1',
+          bookId: 'GEN',
+          chapterNumber: 1,
+          verseNumber: 1,
+          bridgeText: 'In the beginning God created the heavens and the earth.',
+          targetText: 'В начале сотворил Бог небо и землю.',
+        ),
+        ParallelVersePair(
+          verseId: 'GEN_1_2',
+          bookId: 'GEN',
+          chapterNumber: 1,
+          verseNumber: 2,
+          bridgeText: 'Now the earth was formless and void.',
+          targetText: 'Земля же была безвидна и пуста.',
+        ),
+        ParallelVersePair(
+          verseId: 'GEN_1_3',
+          bookId: 'GEN',
+          chapterNumber: 1,
+          verseNumber: 3,
+          bridgeText: 'And God said, Let there be light.',
+          targetText: 'И сказал Бог: да будет свет.',
+        ),
       ],
     );
 

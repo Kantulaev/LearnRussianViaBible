@@ -14,7 +14,6 @@ import '../../../core/widgets/app_logo.dart';
 import '../../bible_api/data/models/bible_models.dart';
 import '../../bible_api/data/starter_seed.dart';
 import '../../bible_api/providers/bible_providers.dart';
-import '../../daily_widget/presentation/daily_widget_preview_card.dart';
 
 /// Settings & HelloAO Bible Translation Manager screen.
 class SettingsScreen extends ConsumerStatefulWidget {
@@ -231,12 +230,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     ),
                     const SizedBox(height: 10),
                     _SettingsSwitchRow(
-                      label: l10n.defaultTranslitLabel,
-                      value: settings.showTransliteration,
-                      onChanged: settingsNotifier.setShowTransliteration,
-                    ),
-                    const SizedBox(height: 6),
-                    _SettingsSwitchRow(
                       label: l10n.defaultStressLabel,
                       value: settings.showStressMarks,
                       onChanged: settingsNotifier.setShowStressMarks,
@@ -364,8 +357,6 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   ],
                 ),
               ),
-              const SizedBox(height: 14),
-              const DailyWidgetPreviewCard(),
               const SizedBox(height: 14),
 
               // Active Language Pair + HelloAO Catalog Header

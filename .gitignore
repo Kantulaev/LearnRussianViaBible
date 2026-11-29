@@ -46,3 +46,19 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Firebase credentials, secrets, signing configs & local IDE settings
+.firebase/
+.firebaserc
+.env*
+android/app/google-services.json
+ios/Runner/GoogleService-Info.plist
+macos/Runner/GoogleService-Info.plist
+lib/firebase_options.dart
+android/key.properties
+*.jks
+*.keystore
+*.p12
+*service*account*.json
+.vscode/
+

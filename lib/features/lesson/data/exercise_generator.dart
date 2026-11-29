@@ -34,7 +34,7 @@ class ExerciseGenerator {
     required List<ParallelVersePair> chapterPool,
     required String targetLanguageCode,
     int unitNumber = 1,
-    int maxSteps = 6,
+    int maxSteps = 10,
     int? roundNumber,
     int totalRounds = 3,
   }) {

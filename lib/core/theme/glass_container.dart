@@ -142,14 +142,16 @@ class GlassCard extends StatelessWidget {
       child: child,
     );
 
-    if (onTap == null) return container;
+    if (onTap == null) return RepaintBoundary(child: container);
 
-    return MouseRegion(
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        onTap: onTap,
-        behavior: HitTestBehavior.opaque,
-        child: container,
+    return RepaintBoundary(
+      child: MouseRegion(
+        cursor: SystemMouseCursors.click,
+        child: GestureDetector(
+          onTap: onTap,
+          behavior: HitTestBehavior.opaque,
+          child: container,
+        ),
       ),
     );
   }

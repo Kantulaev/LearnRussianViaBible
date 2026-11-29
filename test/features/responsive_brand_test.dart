@@ -30,6 +30,8 @@ class _TestAuthService implements AuthService {
   @override
   Future<AuthUser> signInWithGoogle() async => _user;
   @override
+  Future<AuthUser> signInWithGoogleBrowser() async => _user;
+  @override
   Future<void> signOut() async {}
 }
 

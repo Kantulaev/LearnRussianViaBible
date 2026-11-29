@@ -277,11 +277,12 @@ class RussianStressService {
         return null;
       case 'стоит':
         if (prevWord != null &&
-            const {'сколько', 'чего', 'того', 'дорого', 'не'}.contains(prevWord)) {
+            const {'сколько', 'чего', 'того', 'дорого', 'не', 'ничего'}
+                .contains(prevWord)) {
           return 'сто\u0301ит';
         }
         if (prevWord != null &&
-            const {'он', 'она', 'кто', 'там', 'здесь', 'тут', 'рядом', 'перед'}
+            const {'он', 'она', 'кто', 'там', 'здесь', 'тут', 'рядом', 'перед', 'ибо'}
                 .contains(prevWord)) {
           return 'стои\u0301т';
         }
@@ -293,6 +294,64 @@ class RussianStressService {
         }
         if (nextWord == 'чем') return 'у\u0301же';
         return 'уже\u0301';
+      case 'потом':
+        if (prevWord != null &&
+            const {'с', 'омыт', 'кровавым', 'тяжелым', 'твоим'}.contains(prevWord)) {
+          return 'по\u0301том';
+        }
+        return 'пото\u0301м';
+      case 'пропасть':
+        if (prevWord != null &&
+            const {'не', 'чтобы', 'может', 'могут', 'должен'}.contains(prevWord)) {
+          return 'пропа\u0301сть';
+        }
+        return 'про\u0301пасть';
+      case 'помочь':
+        if (prevWord != null &&
+            const {'скорая', 'верная', 'большая', 'твоя', 'моя'}.contains(prevWord)) {
+          return 'по\u0301мочь';
+        }
+        return 'помо\u0301чь';
+      case 'дорога':
+        if (prevWord != null &&
+            const {'жизнь', 'истина', 'душа', 'память', 'кровь', 'была', 'очень'}
+                .contains(prevWord)) {
+          return 'дорога\u0301';
+        }
+        return 'доро\u0301га';
+      case 'святы':
+        return 'свя\u0301ты';
+      case 'муки':
+        if (prevWord != null &&
+            const {'мера', 'полная', 'пшеничной', 'чистой', 'немного', 'горсть'}
+                .contains(prevWord)) {
+          return 'муки\u0301';
+        }
+        return 'му\u0301ки';
+      case 'мира':
+        return 'ми\u0301ра';
+      case 'миру':
+        return 'ми\u0301ру';
+      case 'богов':
+        return 'бого\u0301в';
+      case 'боги':
+        return 'бо\u0301ги';
+      case 'тела':
+        if (prevWord != null && pluralDeterminers.contains(prevWord)) {
+          return 'тела\u0301';
+        }
+        return 'те\u0301ла';
+      case 'сердца':
+        if (prevWord != null && pluralDeterminers.contains(prevWord)) {
+          return 'сердца\u0301';
+        }
+        return 'се\u0301рдца';
+      case 'глаза':
+        if (prevWord != null &&
+            const {'одного', 'два', 'правого', 'левого', 'дурного'}.contains(prevWord)) {
+          return 'гла\u0301за';
+        }
+        return 'глаза\u0301';
       default:
         return null;
     }
@@ -307,8 +366,11 @@ class RussianStressService {
     }
     if (vowelIndices.length < 2) return null;
 
-    // 1. Perfective prefix вы- is almost always stressed.
-    if (lower.startsWith('вы') && vowelIndices.length >= 2) {
+    // 1. Perfective verb/participle prefix вы- is reliably stressed (except вы́->выходи́ть imperfective).
+    if (lower.startsWith('вы') &&
+        !lower.startsWith('высо') &&
+        !lower.startsWith('выраж') &&
+        vowelIndices.length >= 2) {
       return _insertAcuteAt(lower, vowelIndices[0]);
     }
 
@@ -324,33 +386,27 @@ class RussianStressService {
       }
     }
 
-    // 3. High-confidence Russian suffix & ending stress rules.
-    if (lower.endsWith('ой') && vowelIndices.length >= 2) {
-      return _insertAcuteAt(lower, vowelIndices.last);
-    }
-    for (final suffix in const ['ал', 'ял', 'ил', 'ел']) {
-      if (lower.length >= 4 && lower.endsWith(suffix)) {
-        return _insertAcuteAt(lower, vowelIndices.last);
-      }
-    }
+    // 3. High-confidence Russian suffix rules ONLY (removed buggy -ой / -ил / -ал guesses).
     for (final suffix in const ['ание', 'ение', 'яние']) {
       if (lower.endsWith(suffix) && vowelIndices.length >= 3) {
         return _insertAcuteAt(lower, vowelIndices[vowelIndices.length - 3]);
       }
     }
+    for (final suffix in const ['ировать', 'овать', 'евать']) {
+      if (lower.endsWith(suffix) && vowelIndices.length >= 2) {
+        return _insertAcuteAt(lower, vowelIndices[vowelIndices.length - 2]);
+      }
+    }
+    for (final suffix in const ['ость', 'есть']) {
+      if (lower.endsWith(suffix) && vowelIndices.length >= 2) {
+        return _insertAcuteAt(lower, vowelIndices[vowelIndices.length - 2]);
+      }
+    }
     for (final suffix in const [
-      'ать',
-      'ять',
-      'ить',
-      'еть',
-      'ти',
-      'овать',
-      'евать',
       'енный',
       'анный',
       'янный',
-      'овный',
-      'евный',
+      'ти',
     ]) {
       if (lower.endsWith(suffix) && vowelIndices.length >= 2) {
         final targetIdx = suffix.endsWith('ти')
@@ -360,7 +416,7 @@ class RussianStressService {
       }
     }
 
-    // 4. Statistical fallback: penultimate for 2-3 syllables, antepenultimate for 4+.
+    // 4. Conservative fallback: penultimate for 2-3 syllables, antepenultimate for 4+.
     final fallbackVowelPos = vowelIndices.length >= 4
         ? vowelIndices[vowelIndices.length - 3]
         : vowelIndices[vowelIndices.length - 2];

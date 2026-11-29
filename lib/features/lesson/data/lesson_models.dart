@@ -14,6 +14,7 @@ enum ExerciseType {
   verseDetective,
   trueFalseBlitz,
   vanishingEcho,
+  oddWordOut,
 }
 
 /// Base sealed class for dynamically generated parallel-verse exercises.
@@ -191,6 +192,20 @@ final class VanishingEchoExercise extends LessonExercise {
   final List<String> expectedTargetWords;
   final String expectedTargetText;
   final List<String> bankChips;
+}
+
+/// 10. Odd Word Out: spot the single intruding word that does not belong to the verse.
+final class OddWordOutExercise extends LessonExercise {
+  const OddWordOutExercise({
+    required super.id,
+    required super.versePair,
+    required this.options,
+    required this.intruderWord,
+    super.hintText,
+  }) : super(type: ExerciseType.oddWordOut);
+
+  final List<String> options;
+  final String intruderWord;
 }
 
 /// Arguments accepted by the `/lesson` route.

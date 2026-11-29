@@ -314,14 +314,6 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                                       ),
                                     ),
                                   ),
-                                _ToggleChip(
-                                  icon: LucideIcons.type,
-                                  label: l10n.transliterationToggle,
-                                  active: session.showTransliteration,
-                                  activeColor: glass.accentSapphire,
-                                  onTap: notifier.toggleTransliteration,
-                                ),
-                                const SizedBox(width: 8),
                                 const StressMarkTogglePill(),
                                 const SizedBox(width: 8),
                                 _ToggleChip(
@@ -634,6 +626,13 @@ class _LessonScreenState extends ConsumerState<LessonScreen> {
                     targetLanguageCode: session.targetLanguageCode,
                     audioService: audio,
                     showTransliteration: session.showTransliteration,
+                    showStressMarks: showStress,
+                    isLocked: session.isFeedbackVisible,
+                    onCheck: _handleGradedSubmit,
+                  ),
+                OddWordOutExercise() => OddWordOutLessonWidget(
+                    exercise: exercise,
+                    audioService: audio,
                     showStressMarks: showStress,
                     isLocked: session.isFeedbackVisible,
                     onCheck: _handleGradedSubmit,

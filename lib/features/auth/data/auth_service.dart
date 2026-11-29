@@ -13,6 +13,7 @@ abstract class AuthService {
   AuthUser? get currentUser;
 
   Future<AuthUser> signInWithGoogle();
+  Future<AuthUser> signInWithGoogleBrowser();
 
   Future<void> signOut();
 }
@@ -73,20 +74,35 @@ class FirebaseGoogleAuthService implements AuthService {
       } else if (defaultTargetPlatform == TargetPlatform.android ||
           defaultTargetPlatform == TargetPlatform.iOS ||
           defaultTargetPlatform == TargetPlatform.macOS) {
-        if (!_googleInitialized) {
-          await GoogleSignIn.instance.initialize();
-          _googleInitialized = true;
-        }
-        final googleUser = await GoogleSignIn.instance.authenticate();
-        final idToken = googleUser.authentication.idToken;
-        final authz = await googleUser.authorizationClient
-            .authorizationForScopes(const ['email', 'profile']);
+        try {
+          if (!_googleInitialized) {
+            await GoogleSignIn.instance.initialize();
+            _googleInitialized = true;
+          }
+          final googleUser = await GoogleSignIn.instance.authenticate();
+          final idToken = googleUser.authentication.idToken;
+          final authz = await googleUser.authorizationClient
+              .authorizationForScopes(const ['email', 'profile']);
 
-        final oauthCred = GoogleAuthProvider.credential(
-          idToken: idToken,
-          accessToken: authz?.accessToken,
-        );
-        credential = await _auth.signInWithCredential(oauthCred);
+          final oauthCred = GoogleAuthProvider.credential(
+            idToken: idToken,
+            accessToken: authz?.accessToken,
+          );
+          credential = await _auth.signInWithCredential(oauthCred);
+        } catch (e) {
+          // On Android devices without certified GMS (e.g. Huawei HarmonyOS/EMUI),
+          // native GoogleSignIn fails with "账号异常" / Play Services errors.
+          // Fall back to Firebase browser-based OAuth flow.
+          if (defaultTargetPlatform == TargetPlatform.android) {
+            final provider = GoogleAuthProvider()
+              ..addScope('email')
+              ..addScope('profile')
+              ..setCustomParameters({'prompt': 'select_account'});
+            credential = await _auth.signInWithProvider(provider);
+          } else {
+            rethrow;
+          }
+        }
       } else {
         // Windows/Linux desktop fallback via Firebase provider OAuth if supported.
         try {
@@ -138,6 +154,37 @@ class FirebaseGoogleAuthService implements AuthService {
   }
 
   @override
+  Future<AuthUser> signInWithGoogleBrowser() async {
+    try {
+      final provider = GoogleAuthProvider()
+        ..addScope('email')
+        ..addScope('profile')
+        ..setCustomParameters({'prompt': 'select_account'});
+      final credential = kIsWeb
+          ? await _auth.signInWithPopup(provider)
+          : await _auth.signInWithProvider(provider);
+      final firebaseUser = credential.user;
+      if (firebaseUser == null || !_isGoogleUser(firebaseUser)) {
+        await _auth.signOut();
+        throw const AuthServiceException(AuthFailureKind.nonGoogleRejected);
+      }
+      return _mapFirebaseUser(firebaseUser)!;
+    } on AuthServiceException {
+      rethrow;
+    } on FirebaseAuthException catch (e) {
+      if (e.code == 'canceled' || e.code == 'user-cancelled') {
+        throw const AuthServiceException(AuthFailureKind.cancelled);
+      }
+      throw AuthServiceException(
+        AuthFailureKind.unknown,
+        '${e.code}: ${e.message ?? ''}'.trim(),
+      );
+    } catch (e) {
+      throw AuthServiceException(AuthFailureKind.unknown, e.toString());
+    }
+  }
+
+  @override
   Future<void> signOut() async {
     if (!kIsWeb &&
         (defaultTargetPlatform == TargetPlatform.android ||
@@ -179,6 +226,9 @@ class FakeAuthService implements AuthService {
     _controller.add(_current);
     return _current!;
   }
+
+  @override
+  Future<AuthUser> signInWithGoogleBrowser() => signInWithGoogle();
 
   @override
   Future<void> signOut() async {

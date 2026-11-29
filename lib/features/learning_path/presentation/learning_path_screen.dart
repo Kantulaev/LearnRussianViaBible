@@ -15,9 +15,6 @@ import '../../../core/widgets/biblical_mascot_rig.dart';
 import '../../bible_api/providers/bible_providers.dart';
 import '../../lesson/data/lesson_models.dart';
 import '../../memorizer/providers/memorizer_provider.dart';
-import '../../study_tracks/data/study_track_models.dart';
-import '../../study_tracks/presentation/study_track_switcher.dart';
-import '../../study_tracks/providers/study_tracks_provider.dart';
 import '../data/curriculum.dart';
 import '../data/progression_models.dart';
 import '../providers/progression_provider.dart';
@@ -38,6 +35,7 @@ class _LearningPathScreenState extends ConsumerState<LearningPathScreen> {
   final GlobalKey _activeNodeKey = GlobalKey();
   final GlobalKey _popoverKey = GlobalKey();
   String? _selectedLessonId;
+  int? _selectedLevelUnit; // 1..6 = A0..C1, null = All levels
   bool _didInitialScroll = false;
 
   @override
@@ -51,12 +49,21 @@ class _LearningPathScreenState extends ConsumerState<LearningPathScreen> {
         Scrollable.ensureVisible(
           ctx,
           alignment: 0.36,
-          duration: const Duration(milliseconds: 420),
+          duration: const Duration(milliseconds: 320),
           curve: Curves.easeOutCubic,
         );
       }
     });
   }
+
+  static const _levelTags = <(int unit, String shortLabel)>[
+    (1, 'A0'),
+    (2, 'A1'),
+    (3, 'A2'),
+    (4, 'B1'),
+    (5, 'B2'),
+    (6, 'C1'),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -65,8 +72,6 @@ class _LearningPathScreenState extends ConsumerState<LearningPathScreen> {
     final progressionNotifier = ref.read(progressionProvider.notifier);
     final settings = ref.watch(appSettingsProvider);
     final translationsAsync = ref.watch(availableTranslationsProvider);
-    final tracksAsync = ref.watch(studyTracksProvider);
-    final activeTrackId = ref.watch(activeStudyTrackIdProvider);
     final deck = ref.watch(memorizerDeckProvider);
     final dueCount = deck.where((c) => c.isDue).length;
 
@@ -74,8 +79,12 @@ class _LearningPathScreenState extends ConsumerState<LearningPathScreen> {
     final bridgeShort = _shortNameFor(translations, settings.bridgeTranslationId);
     final targetShort = _shortNameFor(translations, settings.targetTranslationId);
 
-    final tracks = tracksAsync.asData?.value ?? const <StudyTrack>[];
-    final activeUnits = _resolveUnits(activeTrackId);
+    final allUnits = LearningCurriculum.units;
+    final activeUnits = _selectedLevelUnit == null
+        ? allUnits
+        : allUnits
+            .where((u) => u.unitNumber == _selectedLevelUnit)
+            .toList(growable: false);
     final activeUnit = activeUnits.isNotEmpty ? activeUnits.first : null;
 
     // Identify the primary active node across visible units for auto-scroll.
@@ -92,22 +101,27 @@ class _LearningPathScreenState extends ConsumerState<LearningPathScreen> {
     }
 
     return CustomScrollView(
+      physics: const BouncingScrollPhysics(
+        parent: AlwaysScrollableScrollPhysics(),
+      ),
       slivers: [
         SliverPadding(
           padding: const EdgeInsets.fromLTRB(16, 14, 16, 8),
           sliver: SliverToBoxAdapter(
-            child: GlassHudBar(
-              progression: progression,
-              dailyGoal: settings.dailyXpGoal,
-              bridgeShortName: bridgeShort,
-              targetShortName: targetShort,
-              onTapLanguagePair: () => context.go('/settings'),
-              onTapShields: () => _showGraceShieldsDialog(
-                context,
+            child: RepaintBoundary(
+              child: GlassHudBar(
                 progression: progression,
+                dailyGoal: settings.dailyXpGoal,
+                bridgeShortName: bridgeShort,
+                targetShortName: targetShort,
+                onTapLanguagePair: () => context.go('/settings'),
+                onTapShields: () => _showGraceShieldsDialog(
+                  context,
+                  progression: progression,
+                ),
+                onTapAvatar: () => context.go('/profile'),
               ),
-              onTapAvatar: () => context.go('/profile'),
-            ).animate().fadeIn(duration: 280.ms).slideY(begin: -0.05, end: 0),
+            ),
           ),
         ),
         SliverPadding(
@@ -126,20 +140,69 @@ class _LearningPathScreenState extends ConsumerState<LearningPathScreen> {
                         ),
                   ),
                 ),
-                if (tracks.isNotEmpty) ...[
-                  StudyTrackSwitcher(
-                    tracks: tracks,
-                    activeTrackId: activeTrackId,
-                    completedLessonIds: progression.completedLessons.keys.toSet(),
-                    onSelectTrack: (id) {
-                      setState(() => _selectedLessonId = null);
-                      ref
-                          .read(activeStudyTrackIdProvider.notifier)
-                          .selectTrack(id);
-                    },
+                // Fast CEFR A0..C1 Level Switcher (keeps 120 FPS & puts C1 1 tap away)
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      GlassButton(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 7,
+                        ),
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(GlassTokens.radiusPill),
+                        ),
+                        tintColor: _selectedLevelUnit == null
+                            ? glass.accentSapphire
+                            : null,
+                        tintOpacity: _selectedLevelUnit == null ? 0.28 : 0.0,
+                        onPressed: () => setState(() {
+                          _selectedLevelUnit = null;
+                          _selectedLessonId = null;
+                        }),
+                        child: Text(
+                          'Все (A0–C1)',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w800,
+                            color: glass.textPrimary,
+                          ),
+                        ),
+                      ),
+                      for (final tag in _levelTags) ...[
+                        const SizedBox(width: 6),
+                        GlassButton(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 7,
+                          ),
+                          borderRadius: const BorderRadius.all(
+                            Radius.circular(GlassTokens.radiusPill),
+                          ),
+                          tintColor: _selectedLevelUnit == tag.$1
+                              ? GlassTokens.unitColorFor(tag.$1)
+                              : null,
+                          tintOpacity:
+                              _selectedLevelUnit == tag.$1 ? 0.30 : 0.0,
+                          onPressed: () => setState(() {
+                            _selectedLevelUnit = tag.$1;
+                            _selectedLessonId = null;
+                          }),
+                          child: Text(
+                            tag.$2,
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w900,
+                              color: glass.textPrimary,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
-                  const SizedBox(height: 8),
-                ],
+                ),
+                const SizedBox(height: 10),
                 Row(
                   children: [
                     Expanded(
@@ -218,36 +281,45 @@ class _LearningPathScreenState extends ConsumerState<LearningPathScreen> {
             ),
           ),
         ),
-        for (final unit in activeUnits) ...[
-          SliverPadding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
-            sliver: SliverToBoxAdapter(
-              child: _UnitHeaderCard(unit: unit),
-            ),
-          ),
-          SliverPadding(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
-            sliver: SliverToBoxAdapter(
-              child: _SnakeUnitTrail(
-                unit: unit,
-                progression: progression,
-                progressionNotifier: progressionNotifier,
-                selectedLessonId: _selectedLessonId,
-                primaryActiveId: primaryActiveId,
-                activeNodeKey: _activeNodeKey,
-                popoverKey: _popoverKey,
-                onToggleSelect: (lesson) => _toggleNodePopover(lesson),
-                onLockedTap: (lesson) => _showLockedHint(context, lesson),
-                onLaunchRound: (lesson, roundNumber) => _launchLessonRound(
-                  context,
-                  lesson: lesson,
-                  roundNumber: roundNumber,
-                ),
-                onTapChest: () => _handleChestTap(context, unit),
+        SliverList.builder(
+          itemCount: activeUnits.length,
+          itemBuilder: (context, idx) {
+            final unit = activeUnits[idx];
+            return RepaintBoundary(
+              key: ValueKey('unit_trail_${unit.unitNumber}'),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
+                    child: _UnitHeaderCard(unit: unit),
+                  ),
+                  Padding(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+                    child: _SnakeUnitTrail(
+                      unit: unit,
+                      progression: progression,
+                      progressionNotifier: progressionNotifier,
+                      selectedLessonId: _selectedLessonId,
+                      primaryActiveId: primaryActiveId,
+                      activeNodeKey: _activeNodeKey,
+                      popoverKey: _popoverKey,
+                      onToggleSelect: (lesson) => _toggleNodePopover(lesson),
+                      onLockedTap: (lesson) => _showLockedHint(context, lesson),
+                      onLaunchRound: (lesson, roundNumber) => _launchLessonRound(
+                        context,
+                        lesson: lesson,
+                        roundNumber: roundNumber,
+                      ),
+                      onTapChest: () => _handleChestTap(context, unit),
+                    ),
+                  ),
+                ],
               ),
-            ),
-          ),
-        ],
+            );
+          },
+        ),
         SliverPadding(
           padding: EdgeInsets.only(
             bottom: mobileNavScrollBottomPadding(context) + 24,
@@ -255,22 +327,6 @@ class _LearningPathScreenState extends ConsumerState<LearningPathScreen> {
         ),
       ],
     );
-  }
-
-  List<CurriculumUnit> _resolveUnits(String activeTrackId) {
-    final units = LearningCurriculum.units;
-    switch (activeTrackId) {
-      case 'track_a1':
-        return units.sublist(0, math.min(3, units.length));
-      case 'track_a2':
-        return units.length >= 6 ? units.sublist(3, 6) : units;
-      case 'track_b1':
-        return units.length >= 8 ? units.sublist(6, 8) : units;
-      case 'track_b2':
-        return units.length >= 10 ? units.sublist(8, 10) : units;
-      default:
-        return units;
-    }
   }
 
   void _jumpToActiveNode() {
@@ -482,79 +538,88 @@ class _UnitHeaderCard extends StatelessWidget {
     final glass = context.glass;
     final accent = unit.accentColor(glass);
 
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      decoration: BoxDecoration(
-        color: Color.lerp(Colors.white, accent, 0.12),
-        borderRadius: const BorderRadius.all(Radius.circular(20)),
-        border: Border.all(color: accent.withValues(alpha: 0.34), width: 1.5),
-        boxShadow: [
-          BoxShadow(
-            color: accent.withValues(alpha: 0.10),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
+    return RepaintBoundary(
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        decoration: BoxDecoration(
+          color: Color.lerp(
+            glass.surfaceFillElevated,
+            accent,
+            glass.isDark ? 0.16 : 0.12,
           ),
-        ],
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 38,
-            height: 38,
-            decoration: BoxDecoration(
-              borderRadius: const BorderRadius.all(Radius.circular(12)),
-              color: accent,
-            ),
-            alignment: Alignment.center,
-            child: Text(
-              'U${unit.unitNumber}',
-              style: const TextStyle(
-                fontWeight: FontWeight.w900,
-                fontSize: 13.5,
-                color: Colors.white,
-              ),
-            ),
+          borderRadius: const BorderRadius.all(Radius.circular(20)),
+          border: Border.all(
+            color: accent.withValues(alpha: glass.isDark ? 0.44 : 0.34),
+            width: 1.4,
           ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  unit.title,
-                  style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w800,
-                        color: glass.textPrimary,
-                      ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  '${unit.cefrLabel} · ${unit.lessons.length} nodes',
-                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                        color: glass.textSecondary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                ),
-              ],
+          boxShadow: [
+            BoxShadow(
+              color: glass.shadowColor,
+              blurRadius: 10,
+              offset: const Offset(0, 4),
             ),
-          ),
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-            decoration: BoxDecoration(
-              color: Colors.white.withValues(alpha: 0.85),
-              borderRadius: const BorderRadius.all(Radius.circular(999)),
-              border: Border.all(color: accent.withValues(alpha: 0.25)),
-            ),
-            child: Text(
-              '${unit.lessons.first.totalRounds} rounds/node',
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w800,
+          ],
+        ),
+        child: Row(
+          children: [
+            Container(
+              width: 38,
+              height: 38,
+              decoration: BoxDecoration(
+                borderRadius: const BorderRadius.all(Radius.circular(12)),
                 color: accent,
               ),
+              alignment: Alignment.center,
+              child: Text(
+                'U${unit.unitNumber}',
+                style: const TextStyle(
+                  fontWeight: FontWeight.w900,
+                  fontSize: 13.5,
+                  color: Colors.white,
+                ),
+              ),
             ),
-          ),
-        ],
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    unit.title,
+                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w800,
+                          color: glass.textPrimary,
+                        ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    '${unit.cefrLabel} · ${unit.lessons.length} тем',
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                          color: glass.textSecondary,
+                          fontWeight: FontWeight.w600,
+                        ),
+                  ),
+                ],
+              ),
+            ),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+              decoration: BoxDecoration(
+                color: glass.surfaceFillTop,
+                borderRadius: const BorderRadius.all(Radius.circular(999)),
+                border: Border.all(color: accent.withValues(alpha: 0.35)),
+              ),
+              child: Text(
+                '${unit.lessons.first.totalRounds} раунда',
+                style: TextStyle(
+                  fontSize: 11,
+                  fontWeight: FontWeight.w800,
+                  color: accent,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -648,6 +713,7 @@ class _SnakeUnitTrail extends StatelessWidget {
                       centers: centers,
                       completedFlags: completedFlags,
                       accentColor: accent,
+                      upcomingTrackColor: glass.borderMid,
                     ),
                   ),
                 ),
@@ -702,10 +768,10 @@ class _SnakeUnitTrail extends StatelessWidget {
                                 vertical: 5,
                               ),
                               decoration: BoxDecoration(
-                                color: Colors.white.withValues(
+                                color: glass.surfaceFillElevated.withValues(
                                   alpha: state == LessonNodeState.locked
-                                      ? 0.65
-                                      : 0.94,
+                                      ? 0.72
+                                      : 0.96,
                                 ),
                                 borderRadius: const BorderRadius.all(
                                   Radius.circular(12),
@@ -713,8 +779,8 @@ class _SnakeUnitTrail extends StatelessWidget {
                                 border: Border.all(
                                   color: isSelected ||
                                           state == LessonNodeState.active
-                                      ? accent.withValues(alpha: 0.45)
-                                      : const Color(0xFFE2D7C8),
+                                      ? accent.withValues(alpha: 0.48)
+                                      : glass.borderMid,
                                 ),
                               ),
                               child: Text(
@@ -729,8 +795,8 @@ class _SnakeUnitTrail extends StatelessWidget {
                                   fontWeight: FontWeight.w800,
                                   height: 1.15,
                                   color: state == LessonNodeState.locked
-                                      ? const Color(0xFF938779)
-                                      : const Color(0xFF231F20),
+                                      ? glass.textSecondary
+                                      : glass.textPrimary,
                                 ),
                               ),
                             ),
@@ -846,6 +912,7 @@ class _InlineNodePopoverCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final glass = context.glass;
     final total = lesson.totalRounds.clamp(1, 5);
     final isMastered = completedRounds >= total ||
         nodeState == LessonNodeState.completed ||
@@ -855,15 +922,15 @@ class _InlineNodePopoverCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: glass.surfaceFillElevated,
         borderRadius: const BorderRadius.all(Radius.circular(22)),
         border: Border.all(
-          color: accentColor.withValues(alpha: 0.42),
+          color: accentColor.withValues(alpha: 0.45),
           width: 1.5,
         ),
         boxShadow: [
           BoxShadow(
-            color: const Color(0xFF231F20).withValues(alpha: 0.12),
+            color: glass.shadowColor,
             blurRadius: 18,
             offset: const Offset(0, 8),
           ),
@@ -883,7 +950,7 @@ class _InlineNodePopoverCard extends StatelessWidget {
                       lesson.title,
                       style: Theme.of(context).textTheme.titleSmall?.copyWith(
                             fontWeight: FontWeight.w900,
-                            color: const Color(0xFF231F20),
+                            color: glass.textPrimary,
                           ),
                     ),
                     const SizedBox(height: 2),
@@ -899,7 +966,7 @@ class _InlineNodePopoverCard extends StatelessWidget {
               ),
               IconButton(
                 visualDensity: VisualDensity.compact,
-                icon: const Icon(LucideIcons.x, size: 18),
+                icon: Icon(LucideIcons.x, size: 18, color: glass.textSecondary),
                 onPressed: onClose,
               ),
             ],
@@ -919,7 +986,7 @@ class _InlineNodePopoverCard extends StatelessWidget {
                           ? (isMastered
                               ? const Color(0xFFD99B26)
                               : accentColor)
-                          : const Color(0xFFE7DDD0),
+                          : glass.borderMid,
                     ),
                   ),
                 ),
@@ -932,8 +999,8 @@ class _InlineNodePopoverCard extends StatelessWidget {
                   fontSize: 11.5,
                   fontWeight: FontWeight.w800,
                   color: isMastered
-                      ? const Color(0xFFB47812)
-                      : const Color(0xFF5D5347),
+                      ? const Color(0xFFD99B26)
+                      : glass.textSecondary,
                 ),
               ),
             ],
@@ -942,7 +1009,7 @@ class _InlineNodePopoverCard extends StatelessWidget {
           Text(
             _stageTitle(nextRound, total),
             style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                  color: const Color(0xFF6B6053),
+                  color: glass.textSecondary,
                   fontWeight: FontWeight.w600,
                 ),
           ),
@@ -978,11 +1045,13 @@ class SnakePathPainter extends CustomPainter {
     required this.centers,
     required this.completedFlags,
     required this.accentColor,
+    required this.upcomingTrackColor,
   });
 
   final List<Offset> centers;
   final List<bool> completedFlags;
   final Color accentColor;
+  final Color upcomingTrackColor;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -1005,7 +1074,7 @@ class SnakePathPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 5.0
       ..strokeCap = StrokeCap.round
-      ..color = const Color(0xFFE2D7C8);
+      ..color = upcomingTrackColor;
 
     for (var i = 0; i < centers.length - 1; i++) {
       final p1 = centers[i];

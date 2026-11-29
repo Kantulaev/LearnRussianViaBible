@@ -12,7 +12,7 @@ class BibleReaderSelection {
     this.bookId = 'GEN',
     this.chapterNumber = 1,
     this.sideBySide = true,
-    this.showTransliteration = true,
+    this.showTransliteration = false,
     this.showStressMarks = true,
     this.xrayEnabled = false,
     this.selectedXRayCase,

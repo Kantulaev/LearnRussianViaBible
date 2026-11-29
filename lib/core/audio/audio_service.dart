@@ -13,6 +13,35 @@ abstract class AudioService {
   Future<void> dispose();
 }
 
+/// Extension adding seamless double-tap slow playback without separate turtle buttons:
+/// 1st tap plays normal (1.0x); 2nd tap on the same phrase plays slowly (0.65x).
+extension AudioAutoSpeed on AudioService {
+  static String? _lastKey;
+  static bool _nextSlow = false;
+  static DateTime? _lastTapAt;
+
+  Future<void> speakAutoSpeed(
+    String text, {
+    required String languageCode,
+    double slowSpeed = 0.65,
+  }) {
+    final key = '$languageCode|${text.trim()}';
+    final now = DateTime.now();
+    final isRepeat = _lastKey == key &&
+        _lastTapAt != null &&
+        now.difference(_lastTapAt!).inSeconds < 30;
+    final useSlow = isRepeat && _nextSlow;
+    _lastKey = key;
+    _lastTapAt = now;
+    _nextSlow = !useSlow;
+    return speak(
+      text,
+      languageCode: languageCode,
+      speed: useSlow ? slowSpeed : 1.0,
+    );
+  }
+}
+
 /// Maps ISO-639-3 HelloAO language codes (and 2-letter codes) to BCP-47 TTS locales.
 abstract final class LanguageLocaleMapper {
   static const Map<String, String> _iso3ToBcp47 = {

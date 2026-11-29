@@ -217,8 +217,8 @@ class _SnakeLessonNodeState extends State<SnakeLessonNode>
                 completedRounds: done,
                 activeColor: widget.accentColor,
                 trackColor: isLocked
-                    ? const Color(0xFFE2D7C8).withValues(alpha: 0.65)
-                    : const Color(0xFFE2D7C8),
+                    ? context.glass.borderMid.withValues(alpha: 0.65)
+                    : context.glass.borderHighlight,
                 isMastered: isMastered,
               ),
             ),
@@ -293,7 +293,7 @@ class _SnakeLessonNodeState extends State<SnakeLessonNode>
               ],
             ),
           ),
-          // Floating START / Round indicator above active node (inside hit-test bounds)
+          // Floating START / Round indicator above active node (static for 120 FPS perf)
           if (isActive)
             Positioned(
               top: 2,
@@ -301,15 +301,15 @@ class _SnakeLessonNodeState extends State<SnakeLessonNode>
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                 decoration: BoxDecoration(
-                  color: Colors.white,
+                  color: glass.surfaceFillElevated,
                   borderRadius: const BorderRadius.all(Radius.circular(12)),
                   border: Border.all(
-                    color: widget.accentColor.withValues(alpha: 0.45),
+                    color: widget.accentColor.withValues(alpha: 0.55),
                     width: 1.5,
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: glass.textPrimary.withValues(alpha: 0.12),
+                      color: glass.shadowColor,
                       blurRadius: 8,
                       offset: const Offset(0, 3),
                     ),
@@ -324,9 +324,7 @@ class _SnakeLessonNodeState extends State<SnakeLessonNode>
                     color: widget.accentColor,
                   ),
                 ),
-              )
-                  .animate(onPlay: (c) => c.repeat(reverse: true))
-                  .moveY(begin: 0, end: -4, duration: 900.ms),
+              ),
             ),
         ],
       ),
@@ -374,6 +372,7 @@ class SnakeTreasureChestNode extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final glass = context.glass;
     final readyToClaim = isUnitMastered && !isOpened;
     final Color faceColor;
     final Color lipColor;
@@ -391,13 +390,14 @@ class SnakeTreasureChestNode extends StatelessWidget {
       iconColor = Colors.white;
       icon = LucideIcons.gift;
     } else {
-      faceColor = const Color(0xFFE7DEC9);
-      lipColor = const Color(0xFFCBBFA6);
-      iconColor = const Color(0xFF9E9384);
+      faceColor =
+          glass.isDark ? glass.surfaceFillElevated : const Color(0xFFE7DEC9);
+      lipColor = glass.isDark ? glass.borderHighlight : const Color(0xFFCBBFA6);
+      iconColor = glass.textSecondary;
       icon = LucideIcons.gift;
     }
 
-    Widget chest = SizedBox(
+    final Widget chest = SizedBox(
       width: 78,
       height: 66,
       child: Stack(
@@ -456,7 +456,7 @@ class SnakeTreasureChestNode extends StatelessWidget {
                       fontWeight: FontWeight.w900,
                       color: isOpened || readyToClaim
                           ? Colors.white
-                          : const Color(0xFF7B7062),
+                          : glass.textSecondary,
                     ),
                   ),
                 ],
@@ -467,16 +467,12 @@ class SnakeTreasureChestNode extends StatelessWidget {
       ),
     );
 
-    if (readyToClaim) {
-      chest = chest
-          .animate(onPlay: (c) => c.repeat(reverse: true))
-          .scaleXY(begin: 1.0, end: 1.07, duration: 850.ms);
-    }
-
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: chest,
+    return RepaintBoundary(
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: chest,
+      ),
     );
   }
 }

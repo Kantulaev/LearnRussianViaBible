@@ -99,7 +99,6 @@ class _WordBreakdownSheetContentState
     final glass = context.glass;
     final helper = ScriptHelperRegistry.forLanguage(widget.languageCode);
     final stressed = helper.applyStressMarks(widget.word);
-    final translit = helper.transliterate(widget.word);
     final gloss = helper.quickGloss(widget.word);
     final isRussian = widget.languageCode.toLowerCase().startsWith('ru');
 
@@ -150,53 +149,13 @@ class _WordBreakdownSheetContentState
                     icon: LucideIcons.volume2,
                     tooltip: l10n.listenNormal,
                     tintColor: glass.accentSapphire,
-                    onPressed: () => widget.audioService.speak(
+                    onPressed: () => widget.audioService.speakAutoSpeed(
                       widget.word,
                       languageCode: widget.languageCode,
-                      speed: 1.0,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  GlassIconButton(
-                    icon: LucideIcons.turtle,
-                    tooltip: l10n.listenSlow,
-                    tintColor: glass.accentAmber,
-                    onPressed: () => widget.audioService.speak(
-                      widget.word,
-                      languageCode: widget.languageCode,
-                      speed: 0.65,
                     ),
                   ),
                 ],
               ),
-              if (translit != widget.word && translit.isNotEmpty) ...[
-                const SizedBox(height: 12),
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(GlassTokens.radiusSm),
-                    color: glass.innerSpecular.withValues(alpha: 0.12),
-                  ),
-                  child: Row(
-                    children: [
-                      Text(
-                        '${l10n.transliterationLabel}: ',
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: glass.textSecondary,
-                            ),
-                      ),
-                      Text(
-                        translit,
-                        style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                              fontWeight: FontWeight.w700,
-                              color: glass.accentSapphire,
-                            ),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
               if (gloss != null) ...[
                 const SizedBox(height: 10),
                 Container(

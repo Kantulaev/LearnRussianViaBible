@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:bible_game/core/language/script_helper.dart';
 import 'package:bible_game/features/bible_api/data/models/bible_models.dart';
-import 'package:bible_game/features/bible_api/data/starter_seed.dart';
 import 'package:bible_game/features/learning_path/data/progression_models.dart';
 import 'package:bible_game/features/lesson/data/exercise_generator.dart';
 import 'package:bible_game/features/lesson/data/lesson_models.dart';
@@ -42,37 +41,51 @@ void main() {
     late List<ParallelVersePair> starterPairs;
 
     setUp(() {
-      final eng = StarterSeed.getGenesisStarterChapter('BSB')!;
-      final rus = StarterSeed.getGenesisStarterChapter('rus_syn')!;
-      starterPairs = [
-        for (var i = 0; i < eng.verses.length; i++)
-          ParallelVersePair(
-            verseId: eng.verses[i].verseId,
-            bookId: 'GEN',
-            chapterNumber: 1,
-            verseNumber: eng.verses[i].number,
-            bridgeText: eng.verses[i].text,
-            targetText: rus.verses[i].text,
-          ),
+      starterPairs = const [
+        ParallelVersePair(
+          verseId: 'GEN_1_1',
+          bookId: 'GEN',
+          chapterNumber: 1,
+          verseNumber: 1,
+          bridgeText: 'In the beginning God created the heavens and the earth.',
+          targetText: 'В начале сотворил Бог небо и землю.',
+        ),
+        ParallelVersePair(
+          verseId: 'GEN_1_2',
+          bookId: 'GEN',
+          chapterNumber: 1,
+          verseNumber: 2,
+          bridgeText: 'Now the earth was formless and void.',
+          targetText: 'Земля же была безвидна и пуста.',
+        ),
+        ParallelVersePair(
+          verseId: 'GEN_1_3',
+          bookId: 'GEN',
+          chapterNumber: 1,
+          verseNumber: 3,
+          bridgeText: 'And God said, Let there be light.',
+          targetText: 'И сказал Бог: да будет свет.',
+        ),
       ];
     });
 
-    test('generates 6-7 exercises covering all 5 mechanics', () {
+    test('generates 10 non-repeating exercises covering all mechanics', () {
       final generator = ExerciseGenerator(random: Random(42));
       final exercises = generator.generateLesson(
         focusVerses: starterPairs,
         chapterPool: starterPairs,
         targetLanguageCode: 'rus',
-        maxSteps: 7,
+        maxSteps: 10,
       );
 
-      expect(exercises.length, inInclusiveRange(6, 7));
+      expect(exercises.length, 10);
       final types = exercises.map((e) => e.type).toSet();
+      expect(types.length, 10);
       expect(types, containsAll(ExerciseType.values));
 
       final cloze = exercises.whereType<ClozeExercise>().first;
       expect(cloze.maskedTargetText, contains('_____'));
-      expect(cloze.choices.length, 4);
+      expect(cloze.choices.length, inInclusiveRange(3, 4));
       expect(cloze.choices, contains(cloze.missingWord));
 
       final match = exercises.whereType<MatchingPairsExercise>().first;
@@ -125,7 +138,7 @@ void main() {
         chapterPool: spanishPairs,
         targetLanguageCode: 'spa',
       );
-      expect(exercises.length, inInclusiveRange(6, 7));
+      expect(exercises.length, 10);
       expect(exercises.map((e) => e.type).toSet(), containsAll(ExerciseType.values));
     });
 
@@ -149,9 +162,8 @@ void main() {
         targetLanguageCode: 'rus',
       );
 
-      expect(review.length, 2);
-      expect(review.first, isA<ClozeExercise>());
-      expect(review.last, isA<ListeningExercise>());
+      expect(review.length, 1);
+      expect(review.first, isA<WordBankExercise>());
     });
   });
 }

@@ -70,10 +70,6 @@ class WordMiniPillController {
       return fallbackGloss.trim();
     }
 
-    final translit = helper.transliterate(word);
-    if (translit.isNotEmpty && translit != word) {
-      return translit;
-    }
     return word;
   }
 

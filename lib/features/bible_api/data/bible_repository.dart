@@ -1,12 +1,17 @@
+import 'dart:async';
+import 'dart:math' as math;
+
 import 'package:dio/dio.dart';
+import 'package:flutter/services.dart';
 
 import '../../../core/storage/app_database.dart';
 import 'bolls_api_client.dart';
 import 'models/bible_models.dart';
 import 'starter_seed.dart';
 
-/// Repository coordinating offline full-Bible DB (single-file Bolls ZIP/JSON),
-/// streamed chapter cache, and minimal Genesis 1:1–5 starter seed fallback.
+/// Repository coordinating bundled local JSON Bibles (`assets/bible/BTI.zip` &
+/// `assets/bible/BSB.zip`), downloaded offline translations, and live chapter
+/// streaming + caching with zero hardcoded fallback verses.
 class BibleRepository {
   BibleRepository({
     required BollsApiClient apiClient,
@@ -19,6 +24,60 @@ class BibleRepository {
   final AppDatabase _db;
 
   static const Duration _catalogTtl = Duration(days: 7);
+  static const Map<String, String> _bundledAssetByTranslationId = {
+    'BTI': 'assets/bible/BTI.zip',
+    'BSB': 'assets/bible/BSB.zip',
+  };
+
+  final Map<String, CompleteTranslationBundle> _bundledBundles = {};
+  final Map<String, Future<CompleteTranslationBundle?>> _bundleLoads = {};
+  final Map<String, BibleChapter> _memoryChapters = {};
+  final math.Random _random = math.Random();
+
+  Future<CompleteTranslationBundle?> _ensureBundledLoaded(
+    String translationId,
+  ) async {
+    final upper = translationId.toUpperCase();
+    final assetPath = _bundledAssetByTranslationId[upper];
+    if (assetPath == null) return null;
+
+    final existing = _bundledBundles[upper];
+    if (existing != null) return existing;
+
+    final inflight = _bundleLoads[upper];
+    if (inflight != null) return inflight;
+
+    final future = () async {
+      try {
+        final data = await rootBundle.load(assetPath);
+        final bytes = data.buffer.asUint8List(
+          data.offsetInBytes,
+          data.lengthInBytes,
+        );
+        final bundle = await BollsApiClient.parseTranslationBytes(
+          translationId: translationId,
+          bytes: bytes,
+          isZip: true,
+        );
+        _bundledBundles[upper] = bundle;
+        for (final ch in bundle.chapters) {
+          _memoryChapters[AppDatabase.chapterKey(
+            translationId,
+            ch.bookId,
+            ch.chapterNumber,
+          )] = ch;
+        }
+        return bundle;
+      } catch (_) {
+        return null;
+      } finally {
+        _bundleLoads.remove(upper);
+      }
+    }();
+
+    _bundleLoads[upper] = future;
+    return future;
+  }
 
   Future<List<BibleTranslation>> getAvailableTranslations({
     bool forceRefresh = false,
@@ -58,16 +117,24 @@ class BibleRepository {
     bool forceRefresh = false,
     CancelToken? cancelToken,
   }) async {
+    final bundled = await _ensureBundledLoaded(translationId);
+    if (bundled != null && bundled.books.isNotEmpty) {
+      return bundled.books;
+    }
+
     final cached = await _db.getBooks(translationId);
-    if (cached != null && cached.isNotEmpty) {
+    if (cached != null && cached.length >= 60) {
       return cached;
     }
     return StarterSeed.defaultBooksFor(translationId);
   }
 
-  /// Resolves a chapter strictly from local JSON storage (no per-chapter API calls):
-  /// 1. Full offline translation store (downloaded ZIP -> JSON in Settings)
-  /// 2. Minimal Genesis 1:1–5 starter seed fallback so first launch works immediately
+  /// Resolves a chapter strictly from local bundled/offline JSON or live Bolls
+  /// chapter JSON streaming (zero hardcoded fallback verses):
+  /// 1. In-memory bundled/session cache
+  /// 2. Bundled `assets/bible/BTI.zip` / `BSB.zip`
+  /// 3. Downloaded full offline translation store
+  /// 4. Streamed chapter cache -> live Bolls `/get-text/` JSON API
   Future<BibleChapter> getChapter({
     required String translationId,
     required String bookId,
@@ -76,24 +143,55 @@ class BibleRepository {
     CancelToken? cancelToken,
   }) async {
     final normalizedBook = bookId.toUpperCase();
+    final memKey =
+        AppDatabase.chapterKey(translationId, normalizedBook, chapterNumber);
 
-    // 1. Downloaded offline JSON translation.
-    final offline = await _db.getOfflineChapter(
-      translationId,
-      normalizedBook,
-      chapterNumber,
+    final memHit = _memoryChapters[memKey];
+    if (memHit != null) return memHit;
+
+    // Load bundled full Bible JSON if this is BTI or BSB.
+    await _ensureBundledLoaded(translationId);
+    final afterBundle = _memoryChapters[memKey];
+    if (afterBundle != null) return afterBundle;
+
+    // Downloaded offline JSON translation.
+    try {
+      final offline = await _db.getOfflineChapter(
+        translationId,
+        normalizedBook,
+        chapterNumber,
+      );
+      if (offline != null) {
+        _memoryChapters[memKey] = offline;
+        return offline;
+      }
+    } catch (_) {}
+
+    // Streamed chapter cache.
+    try {
+      final streamed = await _db.getStreamedChapter(
+        translationId,
+        normalizedBook,
+        chapterNumber,
+      );
+      if (streamed != null) {
+        _memoryChapters[memKey] = streamed;
+        return streamed;
+      }
+    } catch (_) {}
+
+    // Live fetch from Bolls API for any non-bundled language / translation.
+    final fetched = await _apiClient.fetchChapter(
+      translationId: translationId,
+      bookId: normalizedBook,
+      chapterNumber: chapterNumber,
+      cancelToken: cancelToken,
     );
-    if (offline != null) return offline;
-
-    // 2. Minimal starter seed fallback for Genesis 1:1-5.
-    if (normalizedBook == 'GEN' && chapterNumber == 1) {
-      final seed = StarterSeed.getGenesisStarterChapter(translationId);
-      if (seed != null) return seed;
-    }
-
-    throw BibleApiException(
-      'Translation $translationId is not downloaded yet. Please download it in Settings.',
-    );
+    _memoryChapters[memKey] = fetched;
+    try {
+      await _db.saveStreamedChapter(fetched);
+    } catch (_) {}
+    return fetched;
   }
 
   /// Fetches bridge and target chapters concurrently and aligns every verse
@@ -155,6 +253,50 @@ class BibleRepository {
       bridgeSource: bridge.source,
       targetSource: target.source,
     );
+  }
+
+  /// Picks a true random verse across the entire bundled/loaded 66-book Bible
+  /// (1,189 chapters, 31,000+ verses).
+  Future<ParallelVersePair?> getRandomParallelVerse({
+    String bridgeTranslationId = 'BSB',
+    String targetTranslationId = 'BTI',
+  }) async {
+    final bti = await _ensureBundledLoaded(targetTranslationId);
+    final chapters = bti?.chapters;
+    if (chapters != null && chapters.isNotEmpty) {
+      for (var attempt = 0; attempt < 8; attempt++) {
+        final randomCh = chapters[_random.nextInt(chapters.length)];
+        if (randomCh.verses.isEmpty) continue;
+        final randomVerse =
+            randomCh.verses[_random.nextInt(randomCh.verses.length)];
+        try {
+          final parallel = await getParallelChapter(
+            bridgeTranslationId: bridgeTranslationId,
+            targetTranslationId: targetTranslationId,
+            bookId: randomCh.bookId,
+            chapterNumber: randomCh.chapterNumber,
+          );
+          for (final p in parallel.verses) {
+            if (p.verseNumber == randomVerse.number) {
+              return p;
+            }
+          }
+        } catch (_) {}
+      }
+    }
+
+    // Fallback using canonical books + live chapter fetch if non-bundled pair.
+    final bookMeta = BollsApiClient.canonicalBooks[
+        _random.nextInt(BollsApiClient.canonicalBooks.length)];
+    final chNum = 1 + _random.nextInt(bookMeta.chapters);
+    final parallel = await getParallelChapter(
+      bridgeTranslationId: bridgeTranslationId,
+      targetTranslationId: targetTranslationId,
+      bookId: bookMeta.id,
+      chapterNumber: chNum,
+    );
+    if (parallel.verses.isEmpty) return null;
+    return parallel.verses[_random.nextInt(parallel.verses.length)];
   }
 
   Future<DownloadedTranslationInfo> downloadTranslationOffline(

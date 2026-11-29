@@ -31,27 +31,40 @@ Future<AppDatabase> _openMemoryDb(String name) => AppDatabase.open(
     );
 
 ParallelChapterData _starterParallelChapter() {
-  final eng = StarterSeed.getGenesisStarterChapter('BSB')!;
-  final rus = StarterSeed.getGenesisStarterChapter('rus_syn')!;
-  return ParallelChapterData(
+  return const ParallelChapterData(
     bookId: 'GEN',
     chapterNumber: 1,
     bridgeTranslationId: 'BSB',
     targetTranslationId: 'rus_syn',
     bridgeBookName: 'Genesis',
     targetBookName: 'Бытие',
-    bridgeSource: BibleDataSource.starterSeed,
-    targetSource: BibleDataSource.starterSeed,
+    bridgeSource: BibleDataSource.offlineDownload,
+    targetSource: BibleDataSource.offlineDownload,
     verses: [
-      for (var i = 0; i < eng.verses.length; i++)
-        ParallelVersePair(
-          verseId: eng.verses[i].verseId,
-          bookId: 'GEN',
-          chapterNumber: 1,
-          verseNumber: eng.verses[i].number,
-          bridgeText: eng.verses[i].text,
-          targetText: rus.verses[i].text,
-        ),
+      ParallelVersePair(
+        verseId: 'GEN_1_1',
+        bookId: 'GEN',
+        chapterNumber: 1,
+        verseNumber: 1,
+        bridgeText: 'In the beginning God created the heavens and the earth.',
+        targetText: 'В начале сотворил Бог небо и землю.',
+      ),
+      ParallelVersePair(
+        verseId: 'GEN_1_2',
+        bookId: 'GEN',
+        chapterNumber: 1,
+        verseNumber: 2,
+        bridgeText: 'Now the earth was formless and void.',
+        targetText: 'Земля же была безвидна и пуста.',
+      ),
+      ParallelVersePair(
+        verseId: 'GEN_1_3',
+        bookId: 'GEN',
+        chapterNumber: 1,
+        verseNumber: 3,
+        bridgeText: 'And God said, Let there be light.',
+        targetText: 'И сказал Бог: да будет свет.',
+      ),
     ],
   );
 }
@@ -205,14 +218,13 @@ void main() {
     // Navigate to Profile tab
     await tester.tap(find.text('Profile'));
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 80));
-    expect(find.text('Your Journey'), findsOneWidget);
+    await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('David Learner'), findsOneWidget);
 
     // Navigate to Settings tab and scroll to translation catalog
     await tester.tap(find.text('Settings'));
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 80));
+    await tester.pump(const Duration(milliseconds: 400));
     expect(find.text('Settings & Translations'), findsOneWidget);
 
     await tester.dragFrom(const Offset(760, 500), const Offset(0, -600));

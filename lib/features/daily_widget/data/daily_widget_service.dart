@@ -6,7 +6,6 @@ import 'package:home_widget/home_widget.dart';
 
 import '../../../core/language/script_helper.dart';
 import '../../bible_api/data/bible_repository.dart';
-import '../../bible_api/data/starter_seed.dart';
 import 'daily_verse_model.dart';
 
 @immutable
@@ -104,12 +103,8 @@ class DailyWidgetService {
     }
 
     if (ruText.isEmpty || enText.isEmpty) {
-      final ruSeed = StarterSeed.getGenesisStarterChapter(targetTranslationId);
-      final enSeed = StarterSeed.getGenesisStarterChapter(bridgeTranslationId);
-      ruText = ruSeed?.verses.first.text ??
-          'В начале сотворил Бог небо и землю.';
-      enText = enSeed?.verses.first.text ??
-          'In the beginning God created the heavens and the earth.';
+      ruText = entry.verseId;
+      enText = entry.theme;
     }
 
     final helper = ScriptHelperRegistry.forLanguage('rus');

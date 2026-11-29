@@ -45,196 +45,91 @@ class LessonGenerator {
       }
     }
 
-    ParallelVersePair v(int index) => focusVerses[index % focusVerses.length];
+    ParallelVersePair v(int index) =>
+        focusVerses[(index + (roundNumber - 1) * 2) % focusVerses.length];
     final clampedRound = roundNumber.clamp(1, math.max(5, totalRounds));
 
-    switch (clampedRound) {
-      case 1:
-        addUnique(
-          VerseDiscoveryExercise(
-            id: 'r1_disc_${v(0).verseId}',
+    // Build all 10 distinct non-repeating mechanics across this node's verses!
+    // Every round delivers 10 unique exercise types with ZERO repetition.
+    final builders = <LessonExercise Function()>[
+      () => VerseDiscoveryExercise(
+            id: 'r${clampedRound}_disc_${v(0).verseId}',
             versePair: v(0),
-            hintText:
-                '${v(0).bookId} ${v(0).chapterNumber}:${v(0).verseNumber}',
+            hintText: '${v(0).bookId} ${v(0).chapterNumber}:${v(0).verseNumber}',
           ),
-        );
-        addUnique(
-          _buildMatchingPairs(
+      () => _buildMatchingPairs(
             focusVerses: focusVerses,
             chapterPool: nodePool,
             helper: helper,
             unitNumber: unitNumber,
-            skipMatches: 0,
-            idPrefix: 'r1_match',
+            skipMatches: (clampedRound - 1).toInt() * 2,
+            idPrefix: 'r${clampedRound}_match',
           ),
-        );
-        addUnique(
-          _buildListening(
-            pair: v(0),
+      () => _buildListening(
+            pair: v(1),
             chapterPool: nodePool,
             unitNumber: unitNumber,
-            idPrefix: 'r1_lst',
+            vocabPool: vocabPool,
+            useChipAssembly: clampedRound >= 4,
+            hideEnglishUntilAnswered: clampedRound >= 5,
+            idPrefix: 'r${clampedRound}_lst',
           ),
-        );
-        final blitzTarget = focusVerses.length > 1 ? v(1) : v(0);
-        addUnique(
-          _buildTrueFalseBlitz(
-            pair: blitzTarget,
+      () => _buildTrueFalseBlitz(
+            pair: v(2),
             nodeVerses: focusVerses,
-            idPrefix: 'r1_tf',
+            idPrefix: 'r${clampedRound}_tf',
           ),
-        );
-      case 2:
-        addUnique(
-          _buildListening(
-            pair: v(1),
-            chapterPool: nodePool,
-            unitNumber: unitNumber,
-            idPrefix: 'r2_lst',
-          ),
-        );
-        addUnique(
-          _buildCloze(
-            pair: v(0),
+      () => _buildCloze(
+            pair: v(3),
             vocabPool: vocabPool,
             unitNumber: unitNumber,
-            idPrefix: 'r2_clz',
+            choiceCountOverride: clampedRound <= 2 ? 3 : 4,
+            idPrefix: 'r${clampedRound}_clz',
           ),
-        );
-        addUnique(
-          _buildWordBank(
-            pair: v(2),
+      () => _buildWordBank(
+            pair: v(4),
             vocabPool: vocabPool,
             unitNumber: unitNumber,
-            distractorLimitOverride: 1,
-            idPrefix: 'r2_wb',
+            distractorLimitOverride: clampedRound <= 2 ? 1 : 2,
+            idPrefix: 'r${clampedRound}_wb',
           ),
-        );
-        addUnique(
-          _buildMatchingPairs(
+      () => _buildOddWordOut(
+            pair: v(5),
             focusVerses: focusVerses,
-            chapterPool: nodePool,
+            idPrefix: 'r${clampedRound}_odd',
+          ),
+      () => _buildScrollScramble(
+            pair: v(6),
             helper: helper,
-            unitNumber: unitNumber,
-            skipMatches: 3,
-            idPrefix: 'r2_match',
+            focusVerses: focusVerses,
+            idPrefix: 'r${clampedRound}_scr',
           ),
-        );
-      case 3:
-        addUnique(
-          _buildWordBank(
-            pair: v(0),
+      () => _buildVerseDetective(
+            pair: v(7),
             vocabPool: vocabPool,
-            unitNumber: unitNumber,
-            distractorLimitOverride: unitNumber <= 2 ? 1 : 2,
-            idPrefix: 'r3_wb',
+            idPrefix: 'r${clampedRound}_det',
           ),
-        );
-        addUnique(
-          _buildCloze(
-            pair: v(1),
+      () => _buildVanishingEcho(
+            pair: v(8),
             vocabPool: vocabPool,
-            unitNumber: unitNumber,
-            choiceCountOverride: unitNumber <= 2 ? 3 : 4,
-            idPrefix: 'r3_clz',
+            distractorLimit: clampedRound <= 2 ? 1 : 2,
+            idPrefix: 'r${clampedRound}_echo',
           ),
-        );
-        addUnique(
-          _buildListening(
-            pair: v(2),
-            chapterPool: nodePool,
-            unitNumber: unitNumber,
-            idPrefix: 'r3_lst',
-          ),
-        );
-        if (unitNumber <= 2) {
-          addUnique(
-            _buildScrollScramble(
-              pair: v(1),
-              helper: helper,
-              focusVerses: focusVerses,
-              idPrefix: 'r3_scr',
-            ),
-          );
-        } else {
-          addUnique(
-            _buildVerseDetective(
-              pair: v(1),
-              vocabPool: vocabPool,
-              idPrefix: 'r3_det',
-            ),
-          );
-        }
-      case 4:
-        addUnique(
-          _buildWordBank(
-            pair: v(1),
-            vocabPool: vocabPool,
-            unitNumber: unitNumber,
-            distractorLimitOverride: 2,
-            idPrefix: 'r4_wb',
-          ),
-        );
-        addUnique(
-          _buildVerseDetective(
-            pair: v(0),
-            vocabPool: vocabPool,
-            idPrefix: 'r4_det',
-          ),
-        );
-        addUnique(
-          _buildCloze(
-            pair: v(2),
-            vocabPool: vocabPool,
-            unitNumber: unitNumber,
-            choiceCountOverride: 4,
-            idPrefix: 'r4_clz',
-          ),
-        );
-        addUnique(
-          _buildVanishingEcho(
-            pair: v(2),
-            vocabPool: vocabPool,
-            distractorLimit: 2,
-            idPrefix: 'r4_echo',
-          ),
-        );
-      default: // Round 5 Mastery Finale
-        addUnique(
-          _buildVanishingEcho(
-            pair: v(1),
-            vocabPool: vocabPool,
-            distractorLimit: 2,
-            idPrefix: 'r5_echo',
-          ),
-        );
-        addUnique(
-          _buildWordBank(
-            pair: v(2),
-            vocabPool: vocabPool,
-            unitNumber: unitNumber,
-            distractorLimitOverride: 2,
-            idPrefix: 'r5_wb',
-          ),
-        );
-        addUnique(
-          _buildVerseDetective(
-            pair: v(0),
-            vocabPool: vocabPool,
-            idPrefix: 'r5_det',
-          ),
-        );
-        addUnique(
-          _buildListening(
-            pair: v(1),
-            chapterPool: nodePool,
-            unitNumber: unitNumber,
-            vocabPool: vocabPool,
-            useChipAssembly: true,
-            hideEnglishUntilAnswered: true,
-            idPrefix: 'r5_lst',
-          ),
-        );
+    ];
+
+    // Rotate order dynamically by round while keeping Discovery / warm-up early
+    // on Round 1 and active recall mechanics leading on later rounds.
+    if (clampedRound >= 2) {
+      final first = builders.removeAt(0);
+      builders.add(first); // move Discovery later as review check
+    }
+    if (clampedRound >= 3) {
+      final second = builders.removeAt(0);
+      builders.insert(builders.length - 1, second);
+    }
+
+    for (final build in builders) {
+      addUnique(build());
     }
 
     return exercises;
@@ -247,7 +142,7 @@ class LessonGenerator {
     required List<ParallelVersePair> chapterPool,
     required String targetLanguageCode,
     int unitNumber = 1,
-    int maxSteps = 6,
+    int maxSteps = 10,
     int? roundNumber,
     int totalRounds = 3,
   }) {
@@ -266,21 +161,18 @@ class LessonGenerator {
     final helper = ScriptHelperRegistry.forLanguage(targetLanguageCode);
     final vocabPool = _collectVocabulary(chapterPool);
     final usedTypes = <ExerciseType>{};
-    final usedPairs = <(ExerciseType, String)>{};
     final exercises = <LessonExercise>[];
 
     void addUnique(LessonExercise ex) {
-      final pairKey = (ex.type, ex.versePair.verseId);
-      if (usedTypes.contains(ex.type) || usedPairs.contains(pairKey)) return;
-      usedTypes.add(ex.type);
-      usedPairs.add(pairKey);
-      exercises.add(ex);
+      if (usedTypes.add(ex.type)) {
+        exercises.add(ex);
+      }
     }
 
     ParallelVersePair verseAt(int preferredIdx) =>
         focusVerses[preferredIdx % focusVerses.length];
 
-    // Step 1: Verse Discovery (Verse 0)
+    // Step 1: Verse Discovery
     addUnique(
       VerseDiscoveryExercise(
         id: 'disc_${verseAt(0).verseId}',
@@ -291,7 +183,17 @@ class LessonGenerator {
     );
     if (exercises.length >= maxSteps) return exercises;
 
-    // Step 2: Matching Pairs (across lesson verses)
+    // Step 2: Word Bank Assembly
+    addUnique(
+      _buildWordBank(
+        pair: verseAt(1),
+        vocabPool: vocabPool,
+        unitNumber: unitNumber,
+      ),
+    );
+    if (exercises.length >= maxSteps) return exercises;
+
+    // Step 3: Matching Pairs
     addUnique(
       _buildMatchingPairs(
         focusVerses: focusVerses,
@@ -302,29 +204,20 @@ class LessonGenerator {
     );
     if (exercises.length >= maxSteps) return exercises;
 
-    // Step 3: Listening Choice
+    // Step 4: Listening
     addUnique(
       _buildListening(
-        pair: verseAt(1),
+        pair: verseAt(2),
         chapterPool: chapterPool,
         unitNumber: unitNumber,
+        vocabPool: vocabPool,
       ),
     );
     if (exercises.length >= maxSteps) return exercises;
 
-    // Step 4: Cloze Blank (preserving adjacent commas)
+    // Step 5: Cloze Blank
     addUnique(
       _buildCloze(
-        pair: verseAt(2),
-        vocabPool: vocabPool,
-        unitNumber: unitNumber,
-      ),
-    );
-    if (exercises.length >= maxSteps) return exercises;
-
-    // Step 5: Word Bank Assembly
-    addUnique(
-      _buildWordBank(
         pair: verseAt(3),
         vocabPool: vocabPool,
         unitNumber: unitNumber,
@@ -332,24 +225,51 @@ class LessonGenerator {
     );
     if (exercises.length >= maxSteps) return exercises;
 
-    // Step 6: Finale
-    final finalePair = verseAt(focusVerses.length - 1);
-    if (unitNumber <= 2) {
-      addUnique(
-        _buildScrollScramble(
-          pair: finalePair,
-          helper: helper,
-          focusVerses: focusVerses,
-        ),
-      );
-    } else {
-      addUnique(
-        _buildVerseDetective(
-          pair: finalePair,
-          vocabPool: vocabPool,
-        ),
-      );
-    }
+    // Step 6: True/False Blitz
+    addUnique(
+      _buildTrueFalseBlitz(
+        pair: verseAt(4),
+        nodeVerses: focusVerses,
+      ),
+    );
+    if (exercises.length >= maxSteps) return exercises;
+
+    // Step 7: Odd Word Out
+    addUnique(
+      _buildOddWordOut(
+        pair: verseAt(5),
+        focusVerses: focusVerses,
+      ),
+    );
+    if (exercises.length >= maxSteps) return exercises;
+
+    // Step 8: Scroll Scramble
+    addUnique(
+      _buildScrollScramble(
+        pair: verseAt(6),
+        helper: helper,
+        focusVerses: focusVerses,
+      ),
+    );
+    if (exercises.length >= maxSteps) return exercises;
+
+    // Step 9: Verse Detective
+    addUnique(
+      _buildVerseDetective(
+        pair: verseAt(7),
+        vocabPool: vocabPool,
+      ),
+    );
+    if (exercises.length >= maxSteps) return exercises;
+
+    // Step 10: Vanishing Echo
+    addUnique(
+      _buildVanishingEcho(
+        pair: verseAt(8),
+        vocabPool: vocabPool,
+        distractorLimit: 2,
+      ),
+    );
 
     return exercises;
   }
@@ -826,6 +746,48 @@ class LessonGenerator {
       correctWord: correctClean,
       repairOptions: repairs,
       hintText: 'Spot the word that does not belong, then replace it',
+    );
+  }
+
+  OddWordOutExercise _buildOddWordOut({
+    required ParallelVersePair pair,
+    required List<ParallelVersePair> focusVerses,
+    String idPrefix = 'odd',
+  }) {
+    final belongWords = <String>[];
+    final seen = <String>{};
+    for (final v in [pair, ...focusVerses]) {
+      for (final tok in PunctuationAwareTokenizer.tokenize(v.targetText)) {
+        final clean = PunctuationAwareTokenizer.cleanForLookup(tok).toLowerCase();
+        if (clean.length >= 3 && seen.add(clean)) {
+          belongWords.add(clean);
+          if (belongWords.length >= 3) break;
+        }
+      }
+      if (belongWords.length >= 3) break;
+    }
+    while (belongWords.length < 3) {
+      const filler = ['свет', 'слово', 'любовь'];
+      belongWords.add(filler[belongWords.length]);
+    }
+    const intruders = [
+      'паровоз',
+      'чемодан',
+      'трамвай',
+      'молоток',
+      'кастрюля',
+      'телефон',
+    ];
+    final intruder = intruders
+        .firstWhere((w) => !seen.contains(w), orElse: () => 'паровоз');
+    final options = <String>[...belongWords.take(3), intruder]..shuffle(_random);
+
+    return OddWordOutExercise(
+      id: '${idPrefix}_${pair.verseId}',
+      versePair: pair,
+      options: options,
+      intruderWord: intruder,
+      hintText: '${pair.bookId} ${pair.chapterNumber}:${pair.verseNumber} · «${pair.bridgeText}»',
     );
   }
 

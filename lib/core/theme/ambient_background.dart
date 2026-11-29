@@ -26,9 +26,9 @@ class AmbientBackground extends StatelessWidget {
             end: Alignment.bottomCenter,
             colors: theme.isDark
                 ? const [
-                    Color(0xFF221D1A),
-                    Color(0xFF1A1614),
-                    Color(0xFF171311),
+                    Color(0xFF0E131C),
+                    Color(0xFF0A0D13),
+                    Color(0xFF080A0F),
                   ]
                 : const [
                     Color(0xFFFFFDF9),

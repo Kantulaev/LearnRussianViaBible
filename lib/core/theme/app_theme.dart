@@ -49,6 +49,161 @@ abstract final class AppTypography {
       letterSpacing: letterSpacing,
     );
   }
+
+  /// Dynamic typography preset for Bible Reader (independent for Russian and any 2nd language/script).
+  static TextStyle readerFontStyle(
+    String familyId, {
+    double fontSize = 18,
+    FontWeight fontWeight = FontWeight.w500,
+    Color? color,
+    double height = 1.5,
+  }) {
+    return switch (familyId) {
+      'Lora' => GoogleFonts.lora(
+          fontSize: fontSize,
+          fontWeight: fontWeight,
+          color: color,
+          height: height,
+        ),
+      'Nunito' => GoogleFonts.nunito(
+          fontSize: fontSize,
+          fontWeight: fontWeight,
+          color: color,
+          height: height,
+        ),
+      'Merriweather' => GoogleFonts.merriweather(
+          fontSize: fontSize,
+          fontWeight: fontWeight,
+          color: color,
+          height: height,
+        ),
+      'Inter' => GoogleFonts.inter(
+          fontSize: fontSize,
+          fontWeight: fontWeight,
+          color: color,
+          height: height,
+        ),
+      'PT Serif' => GoogleFonts.ptSerif(
+          fontSize: fontSize,
+          fontWeight: fontWeight,
+          color: color,
+          height: height,
+        ),
+      // Chinese
+      'Noto Sans SC' => GoogleFonts.notoSansSc(
+          fontSize: fontSize,
+          fontWeight: fontWeight,
+          color: color,
+          height: height,
+        ),
+      'Noto Serif SC' => GoogleFonts.notoSerifSc(
+          fontSize: fontSize,
+          fontWeight: fontWeight,
+          color: color,
+          height: height,
+        ),
+      'ZCOOL XiaoWei' => GoogleFonts.zcoolXiaoWei(
+          fontSize: fontSize,
+          fontWeight: fontWeight,
+          color: color,
+          height: height,
+        ),
+      'Ma Shan Zheng' => GoogleFonts.maShanZheng(
+          fontSize: fontSize,
+          fontWeight: fontWeight,
+          color: color,
+          height: height,
+        ),
+      // Japanese
+      'Noto Sans JP' => GoogleFonts.notoSansJp(
+          fontSize: fontSize,
+          fontWeight: fontWeight,
+          color: color,
+          height: height,
+        ),
+      'Noto Serif JP' => GoogleFonts.notoSerifJp(
+          fontSize: fontSize,
+          fontWeight: fontWeight,
+          color: color,
+          height: height,
+        ),
+      'M PLUS Rounded 1c' => GoogleFonts.mPlusRounded1c(
+          fontSize: fontSize,
+          fontWeight: fontWeight,
+          color: color,
+          height: height,
+        ),
+      // Korean
+      'Noto Sans KR' => GoogleFonts.notoSansKr(
+          fontSize: fontSize,
+          fontWeight: fontWeight,
+          color: color,
+          height: height,
+        ),
+      'Noto Serif KR' => GoogleFonts.notoSerifKr(
+          fontSize: fontSize,
+          fontWeight: fontWeight,
+          color: color,
+          height: height,
+        ),
+      'Nanum Gothic' => GoogleFonts.nanumGothic(
+          fontSize: fontSize,
+          fontWeight: fontWeight,
+          color: color,
+          height: height,
+        ),
+      'Gowun Batang' => GoogleFonts.gowunBatang(
+          fontSize: fontSize,
+          fontWeight: fontWeight,
+          color: color,
+          height: height,
+        ),
+      // Arabic
+      'Cairo' => GoogleFonts.cairo(
+          fontSize: fontSize,
+          fontWeight: fontWeight,
+          color: color,
+          height: height,
+        ),
+      'Amiri' => GoogleFonts.amiri(
+          fontSize: fontSize,
+          fontWeight: fontWeight,
+          color: color,
+          height: height,
+        ),
+      'Noto Naskh Arabic' => GoogleFonts.notoNaskhArabic(
+          fontSize: fontSize,
+          fontWeight: fontWeight,
+          color: color,
+          height: height,
+        ),
+      'Tajawal' => GoogleFonts.tajawal(
+          fontSize: fontSize,
+          fontWeight: fontWeight,
+          color: color,
+          height: height,
+        ),
+      // Hebrew
+      'Frank Ruhl Libre' => GoogleFonts.frankRuhlLibre(
+          fontSize: fontSize,
+          fontWeight: fontWeight,
+          color: color,
+          height: height,
+        ),
+      'Heebo' => GoogleFonts.heebo(
+          fontSize: fontSize,
+          fontWeight: fontWeight,
+          color: color,
+          height: height,
+        ),
+      _ => GoogleFonts.rubik(
+          fontSize: fontSize,
+          fontWeight: fontWeight,
+          color: color,
+          height: height,
+        ),
+    };
+  }
 }
 
 /// Light ("Sunlit Linen & Olive Grove") and Dark ("Evening Candlelight")
@@ -87,14 +242,37 @@ abstract final class AppTheme {
 
     return baseTheme.copyWith(
       textTheme: textTheme,
+      canvasColor: glass.meshBase,
+      cardColor: glass.surfaceFillTop,
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
         elevation: 0,
         scrolledUnderElevation: 0,
         foregroundColor: glass.textPrimary,
       ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: glass.surfaceFillElevated,
+        surfaceTintColor: Colors.transparent,
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: glass.surfaceFillElevated,
+        surfaceTintColor: Colors.transparent,
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: glass.textPrimary,
+          side: BorderSide(color: glass.borderHighlight, width: 1.0),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(GlassTokens.radiusMd),
+          ),
+        ),
+      ),
       iconTheme: IconThemeData(color: glass.textPrimary),
-      dividerColor: glass.borderMid,
+      dividerColor: Colors.transparent,
+      dividerTheme: DividerThemeData(
+        color: glass.borderMid.withValues(alpha: 0.45),
+        thickness: 0.8,
+      ),
     );
   }
 }

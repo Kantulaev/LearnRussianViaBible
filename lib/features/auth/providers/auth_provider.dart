@@ -52,12 +52,18 @@ class AuthController extends Notifier<AuthActionState> {
   @override
   AuthActionState build() => const AuthActionState();
 
-  Future<bool> signInWithGoogle() async {
+  Future<bool> signInWithGoogle() =>
+      _performSignIn(() => ref.read(authServiceProvider).signInWithGoogle());
+
+  Future<bool> signInWithGoogleBrowser() => _performSignIn(
+      () => ref.read(authServiceProvider).signInWithGoogleBrowser());
+
+  Future<bool> _performSignIn(Future<AuthUser> Function() signInFn) async {
     if (state.isSigningIn) return false;
     state = const AuthActionState(isSigningIn: true);
 
     try {
-      final user = await ref.read(authServiceProvider).signInWithGoogle();
+      final user = await signInFn();
       final telemetry = ref.read(firebaseTelemetryProvider);
       await telemetry.setUserIdentity(user.uid);
       await telemetry.logLoginGoogle();

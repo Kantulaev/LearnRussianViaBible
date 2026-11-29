@@ -141,32 +141,16 @@ class _ListeningExerciseWidgetState extends State<ListeningExerciseWidget> {
                 borderRadius: const BorderRadius.all(
                   Radius.circular(GlassTokens.radiusPill),
                 ),
-                onPressed: () => _play(1.0),
+                onPressed: () => widget.audioService.speakAutoSpeed(
+                  widget.exercise.audioText,
+                  languageCode: widget.targetLanguageCode,
+                ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const Icon(LucideIcons.volume2, size: 22),
                     const SizedBox(width: 8),
                     Text(l10n.listenNormal),
-                  ],
-                ),
-              ),
-              const SizedBox(width: 12),
-              GlassButton(
-                tintColor: glass.accentAmber,
-                tintOpacity: 0.28,
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
-                borderRadius: const BorderRadius.all(
-                  Radius.circular(GlassTokens.radiusPill),
-                ),
-                onPressed: () => _play(0.65),
-                child: Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(LucideIcons.turtle, size: 20),
-                    const SizedBox(width: 8),
-                    Text(l10n.listenSlow),
                   ],
                 ),
               ),

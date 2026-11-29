@@ -148,7 +148,6 @@ class AppDatabase {
         'books': books.map((b) => b.toJson()).toList(),
       });
 
-      // Remove any existing offline chapters for this translation before writing.
       await _offlineChapterStore.delete(
         txn,
         finder: Finder(
@@ -156,21 +155,28 @@ class AppDatabase {
         ),
       );
 
-      for (final ch in chapters) {
-        final key = chapterKey(ch.translationId, ch.bookId, ch.chapterNumber);
-        await _offlineChapterStore.record(key).put(txn, ch.toStorageJson());
-      }
-
-      // Prune redundant streamed chapters for this translation to save space.
       await _streamedChapterStore.delete(
         txn,
         finder: Finder(
           filter: Filter.equals('translationId', info.translationId),
         ),
       );
-
-      await _offlineMetaStore.record(info.translationId).put(txn, info.toJson());
     });
+
+    // Chunked writes prevent IndexedDB transaction timeouts on iOS Safari.
+    const chunkSize = 120;
+    for (var i = 0; i < chapters.length; i += chunkSize) {
+      final end = (i + chunkSize < chapters.length) ? i + chunkSize : chapters.length;
+      await _db.transaction((txn) async {
+        for (var j = i; j < end; j++) {
+          final ch = chapters[j];
+          final key = chapterKey(ch.translationId, ch.bookId, ch.chapterNumber);
+          await _offlineChapterStore.record(key).put(txn, ch.toStorageJson());
+        }
+      });
+    }
+
+    await _offlineMetaStore.record(info.translationId).put(_db, info.toJson());
   }
 
   Future<BibleChapter?> getOfflineChapter(

@@ -97,6 +97,7 @@ flutter:
   # Lightweight app data assets (kept minimal for fast web/mobile startup).
   assets:
     - assets/data/
+    - assets/bible/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

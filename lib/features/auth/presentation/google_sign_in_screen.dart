@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -151,6 +152,16 @@ class GoogleSignInScreen extends ConsumerWidget {
                           ],
                         ),
                       ),
+                      if (!kIsWeb) ...[
+                        const SizedBox(height: 10),
+                        OutlinedButton.icon(
+                          onPressed: authState.isSigningIn
+                              ? null
+                              : notifier.signInWithGoogleBrowser,
+                          icon: const Icon(Icons.open_in_browser_rounded, size: 18),
+                          label: const Text('Войти через браузер (Google)'),
+                        ),
+                      ],
                       if (errorMessage != null) ...[
                         const SizedBox(height: 14),
                         GlassContainer(

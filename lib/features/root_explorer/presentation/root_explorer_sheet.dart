@@ -191,7 +191,7 @@ class _RootExplorerSheetState extends ConsumerState<_RootExplorerSheet> {
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            '${member.transliteration} — ${member.englishMeaning}',
+                            member.englishMeaning,
                             style: Theme.of(context)
                                 .textTheme
                                 .bodyMedium

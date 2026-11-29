@@ -3,7 +3,6 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/language/russian_stress_service.dart';
-import '../../../core/language/script_helper.dart';
 import '../../../core/theme/liquid_glass.dart';
 import '../../../core/widgets/adaptive_verse_text.dart';
 import '../../../core/widgets/biblical_avatar_rig.dart';
@@ -134,13 +133,10 @@ class _ShareCardStudioSheetState
     final progression = ref.watch(progressionProvider);
     final avatarConfig = ref.watch(avatarConfigProvider);
     final stressService = ref.watch(russianStressServiceProvider);
-    final helper = ScriptHelperRegistry.forLanguage('rus');
     final displayRu = _showStress
-        ? stressService.addStressToText(
-            helper.applyStressMarks(widget.russianText),
-          )
+        ? stressService.addStressToText(widget.russianText)
         : RussianStressService.stripStress(widget.russianText);
-    final translit = helper.transliterate(widget.russianText);
+    const String? translit = null;
 
     return DraggableScrollableSheet(
       initialChildSize: 0.85,

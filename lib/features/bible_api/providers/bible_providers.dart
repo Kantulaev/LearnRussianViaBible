@@ -69,7 +69,7 @@ class AppSettingsNotifier extends Notifier<AppSettingsState> {
       _update(state.copyWith(targetTranslationId: translationId));
 
   Future<void> setShowTransliteration(bool value) =>
-      _update(state.copyWith(showTransliteration: value));
+      _update(state.copyWith(showTransliteration: false));
 
   Future<void> setShowStressMarks(bool value) =>
       _update(state.copyWith(showStressMarks: value));
@@ -79,6 +79,18 @@ class AppSettingsNotifier extends Notifier<AppSettingsState> {
 
   Future<void> setDailyXpGoal(int goal) =>
       _update(state.copyWith(dailyXpGoal: goal));
+
+  Future<void> setRussianFontFamily(String family) =>
+      _update(state.copyWith(russianFontFamily: family));
+
+  Future<void> setRussianFontSize(double size) =>
+      _update(state.copyWith(russianFontSize: size.clamp(14.0, 32.0)));
+
+  Future<void> setBridgeFontFamily(String family) =>
+      _update(state.copyWith(bridgeFontFamily: family));
+
+  Future<void> setBridgeFontSize(double size) =>
+      _update(state.copyWith(bridgeFontSize: size.clamp(12.0, 28.0)));
 }
 
 final appSettingsProvider =

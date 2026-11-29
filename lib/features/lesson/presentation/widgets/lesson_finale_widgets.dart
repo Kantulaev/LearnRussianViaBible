@@ -875,3 +875,118 @@ class _VanishingEchoLessonWidgetState extends State<VanishingEchoLessonWidget> {
     ).animate().fadeIn(duration: 220.ms);
   }
 }
+
+/// 10. Odd Word Out mini-game inside Lesson flow: pick the word that doesn't belong.
+class OddWordOutLessonWidget extends ConsumerStatefulWidget {
+  const OddWordOutLessonWidget({
+    super.key,
+    required this.exercise,
+    required this.audioService,
+    required this.showStressMarks,
+    required this.isLocked,
+    required this.onCheck,
+  });
+
+  final OddWordOutExercise exercise;
+  final AudioService audioService;
+  final bool showStressMarks;
+  final bool isLocked;
+  final void Function({required bool isCorrect, required String correctAnswer})
+      onCheck;
+
+  @override
+  ConsumerState<OddWordOutLessonWidget> createState() =>
+      _OddWordOutLessonWidgetState();
+}
+
+class _OddWordOutLessonWidgetState extends ConsumerState<OddWordOutLessonWidget> {
+  String? _selected;
+
+  @override
+  void didUpdateWidget(covariant OddWordOutLessonWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.exercise.id != widget.exercise.id) {
+      _selected = null;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final glass = context.glass;
+    final ex = widget.exercise;
+
+    return GlassCard(
+      tintColor: glass.accentAmber,
+      tintOpacity: 0.14,
+      padding: const EdgeInsets.all(18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(LucideIcons.sparkles, size: 18, color: glass.accentAmber),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Найди лишнее слово (не из этого стиха):',
+                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                ),
+              ),
+              GlassIconButton(
+                icon: LucideIcons.volume2,
+                size: 36,
+                iconSize: 16,
+                onPressed: () => widget.audioService.speakAutoSpeed(
+                  ex.versePair.targetText,
+                  languageCode: 'rus',
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          Text(
+            ex.versePair.bridgeText,
+            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: glass.textSecondary,
+                ),
+          ),
+          const SizedBox(height: 18),
+          GridView.count(
+            crossAxisCount: 2,
+            mainAxisSpacing: 10,
+            crossAxisSpacing: 10,
+            childAspectRatio: 2.3,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            children: [
+              for (final opt in ex.options)
+                GlassButton(
+                  tintColor: _selected == opt ? glass.accentAmber : glass.accentSapphire,
+                  tintOpacity: _selected == opt ? 0.34 : 0.12,
+                  onPressed: widget.isLocked
+                      ? null
+                      : () {
+                          setState(() => _selected = opt);
+                          widget.onCheck(
+                            isCorrect: opt == ex.intruderWord,
+                            correctAnswer: ex.intruderWord,
+                          );
+                        },
+                  child: Text(
+                    opt,
+                    style: AppTypography.scriptureStyle(
+                      fontSize: 17,
+                      fontWeight: FontWeight.w700,
+                      color: glass.textPrimary,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
+    ).animate().fadeIn(duration: 200.ms);
+  }
+}

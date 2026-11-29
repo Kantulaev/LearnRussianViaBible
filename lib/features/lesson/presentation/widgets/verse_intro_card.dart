@@ -6,6 +6,7 @@ import '../../../../core/language/script_helper.dart';
 import '../../../../core/l10n/generated/app_localizations.dart';
 import '../../../../core/theme/liquid_glass.dart';
 import '../../../../core/widgets/word_mini_pill.dart';
+import '../../../pronunciation/presentation/pronunciation_coach_sheet.dart';
 import '../../data/lesson_models.dart';
 
 /// 1. Verse Discovery card: presents parallel verse (Bridge + Target) with
@@ -53,7 +54,6 @@ class _VerseIntroCardState extends State<VerseIntroCard> {
         ? helper.applyStressMarks(pair.targetText)
         : pair.targetText;
     final tokens = helper.tokenizePreservingLayout(displayTarget);
-    final translit = helper.transliterate(pair.targetText);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -100,28 +100,28 @@ class _VerseIntroCardState extends State<VerseIntroCard> {
                   ),
                   const Spacer(),
                   GlassIconButton(
+                    icon: LucideIcons.mic,
+                    size: 38,
+                    iconSize: 18,
+                    tooltip: 'Проверить произношение',
+                    tintColor: glass.accentEmerald,
+                    onPressed: () => showPronunciationCoachSheet(
+                      context,
+                      russianText: pair.targetText,
+                      reference:
+                          '${pair.bookId} ${pair.chapterNumber}:${pair.verseNumber}',
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  GlassIconButton(
                     icon: LucideIcons.volume2,
                     size: 38,
                     iconSize: 18,
                     tooltip: l10n.listenNormal,
                     tintColor: glass.accentSapphire,
-                    onPressed: () => widget.audioService.speak(
+                    onPressed: () => widget.audioService.speakAutoSpeed(
                       pair.targetText,
                       languageCode: widget.targetLanguageCode,
-                      speed: 1.0,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  GlassIconButton(
-                    icon: LucideIcons.turtle,
-                    size: 38,
-                    iconSize: 18,
-                    tooltip: l10n.listenSlow,
-                    tintColor: glass.accentAmber,
-                    onPressed: () => widget.audioService.speak(
-                      pair.targetText,
-                      languageCode: widget.targetLanguageCode,
-                      speed: 0.65,
                     ),
                   ),
                 ],
@@ -192,18 +192,6 @@ class _VerseIntroCardState extends State<VerseIntroCard> {
                   );
                 }).toList(),
               ),
-              if (widget.showTransliteration &&
-                  translit != pair.targetText) ...[
-                const SizedBox(height: 14),
-                Text(
-                  translit,
-                  style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                        color: glass.accentSapphire,
-                        fontStyle: FontStyle.italic,
-                        height: 1.45,
-                      ),
-                ),
-              ],
             ],
           ),
         ),
